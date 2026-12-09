@@ -1,0 +1,243 @@
+{
+  "scope": "One preliminary source distribution; full synthetic task sector and two discrete spill points; direct light only.",
+  "yaw_domain_deg": [
+    -20,
+    20
+  ],
+  "illustrative_allowance_deg": 5,
+  "cases": [
+    {
+      "aim": -15,
+      "taskMin": 12.87379289,
+      "taskId": "T(155,47.5)",
+      "spillMax": 4.76070463,
+      "spillId": "S1",
+      "nominal_limiting_failures": [
+        "T(155,47.5)"
+      ],
+      "state": "nominal fails",
+      "component": null,
+      "symmetric_deg": null,
+      "allowance": "fails at nominal"
+    },
+    {
+      "aim": -9,
+      "taskMin": 14.7862642,
+      "taskId": "T(155,47.5)",
+      "spillMax": 6.82992997,
+      "spillId": "S1",
+      "nominal_limiting_failures": [],
+      "state": "bounded component",
+      "positive_symmetric_tolerance_supported": true,
+      "component": [
+        -10.52549463,
+        1.94362069
+      ],
+      "minus_deg": 1.52549463,
+      "plus_deg": 10.94362069,
+      "symmetric_deg": 1.52549463,
+      "domain_limited_sides": [
+        false,
+        false
+      ],
+      "allowance": "fails within allowance"
+    },
+    {
+      "aim": -5,
+      "taskMin": 17.40226517,
+      "taskId": "T(155,47.5)",
+      "spillMax": 8.66494422,
+      "spillId": "S1",
+      "nominal_limiting_failures": [],
+      "state": "bounded component",
+      "positive_symmetric_tolerance_supported": true,
+      "component": [
+        -10.52549463,
+        1.94362069
+      ],
+      "minus_deg": 5.52549463,
+      "plus_deg": 6.94362069,
+      "symmetric_deg": 5.52549463,
+      "domain_limited_sides": [
+        false,
+        false
+      ],
+      "allowance": "passes throughout"
+    },
+    {
+      "aim": 0,
+      "taskMin": 20.61107732,
+      "taskId": "T(155,47.5)",
+      "spillMax": 11.37359611,
+      "spillId": "S1",
+      "nominal_limiting_failures": [],
+      "state": "bounded component",
+      "positive_symmetric_tolerance_supported": true,
+      "component": [
+        -10.52549463,
+        1.94362069
+      ],
+      "minus_deg": 10.52549463,
+      "plus_deg": 1.94362069,
+      "symmetric_deg": 1.94362069,
+      "domain_limited_sides": [
+        false,
+        false
+      ],
+      "allowance": "fails within allowance"
+    },
+    {
+      "aim": 15,
+      "taskMin": 16.67474169,
+      "taskId": "T(145,47.5)",
+      "spillMax": 17.41719448,
+      "spillId": "S1",
+      "nominal_limiting_failures": [
+        "S1"
+      ],
+      "state": "nominal fails",
+      "component": null,
+      "symmetric_deg": null,
+      "allowance": "fails at nominal"
+    }
+  ],
+  "boundaries": [
+    {
+      "yaw": -10.52549463,
+      "receptor": "T(155,47.5)",
+      "illuminance_lx": 14
+    },
+    {
+      "yaw": 1.94362069,
+      "receptor": "S1",
+      "illuminance_lx": 12.5
+    }
+  ],
+  "allowed_nominal_for_full_allowance": [
+    [
+      -5.52549463,
+      -3.05637931
+    ]
+  ],
+  "ordinary_angle_samples": {
+    "0.25": {
+      "count": 161,
+      "ranges": [
+        [
+          -10.5,
+          1.75
+        ]
+      ]
+    },
+    "0.05": {
+      "count": 801,
+      "ranges": [
+        [
+          -10.5,
+          1.9
+        ]
+      ]
+    }
+  },
+  "sample_classification_disagreements": 0,
+  "conservative_for_cd_rounding": [
+    [
+      -10.52453751,
+      1.94299818
+    ]
+  ],
+  "optimistic_for_cd_rounding": [
+    [
+      -10.52645175,
+      1.9442432
+    ]
+  ],
+  "spatial_grids": {
+    "coarse": {
+      "task_count": 9,
+      "candidate": [
+        [
+          -10.52549463,
+          1.94362069
+        ]
+      ],
+      "ordinary": [
+        [
+          -10.52549463,
+          1.94362069
+        ]
+      ],
+      "max_nominal_lux_difference": 0
+    },
+    "0.5": {
+      "task_count": 231,
+      "candidate": [
+        [
+          -10.52549463,
+          1.94362069
+        ]
+      ],
+      "ordinary": [
+        [
+          -10.52549463,
+          1.94362069
+        ]
+      ],
+      "max_nominal_lux_difference": 0
+    },
+    "0.25": {
+      "task_count": 861,
+      "candidate": [
+        [
+          -10.52549463,
+          1.94362069
+        ]
+      ],
+      "ordinary": [
+        [
+          -10.52549463,
+          1.94362069
+        ]
+      ],
+      "max_nominal_lux_difference": 0
+    }
+  },
+  "continuous_sector_model_check": {
+    "constraints": [
+      {
+        "gamma_deg": 42.5,
+        "required_cd": 2235.70942012
+      },
+      {
+        "gamma_deg": 45,
+        "required_cd": 2534.27070377
+      },
+      {
+        "gamma_deg": 47.5,
+        "required_cd": 2905.74816057
+      }
+    ],
+    "task_only": [
+      [
+        -10.52549463,
+        20
+      ]
+    ],
+    "spill_only": [
+      [
+        -20,
+        1.94362069
+      ]
+    ],
+    "jointly": [
+      [
+        -10.52549463,
+        1.94362069
+      ]
+    ]
+  },
+  "independent_hand_roots_deg": [
+    -10.52549463,
+    1.94362069
+  ]
+}

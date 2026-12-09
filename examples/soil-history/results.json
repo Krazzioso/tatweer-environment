@@ -1,0 +1,241 @@
+{
+  "sahin2002": {
+    "bed_L": 21.20575041,
+    "pore_L": 10.5180522,
+    "dry_mass_kg": 28.83982056,
+    "cec_mol_charge": 6.20056142,
+    "initial_exchange_Na_mol": 2.82745601,
+    "gypsum_max_mol_charge": 0.31364167,
+    "gypsum_max_Na_equivalent_g": 7.21054986,
+    "gypsum_max_ESP_points": 5.05827858,
+    "arms": {
+      "equal": {
+        "applied_L": 22.61946711,
+        "final_exchange_Na_mol": 1.25871397,
+        "apparent_exchange_Na_drop_mol": 1.56874204,
+        "apparent_exchange_Na_drop_g": 36.06501867
+      },
+      "increasing": {
+        "applied_L": 22.61946711,
+        "final_exchange_Na_mol": 1.09749937,
+        "apparent_exchange_Na_drop_mol": 1.72995664,
+        "apparent_exchange_Na_drop_g": 39.77130518
+      },
+      "decreasing": {
+        "applied_L": 22.61946711,
+        "final_exchange_Na_mol": 1.68035214,
+        "apparent_exchange_Na_drop_mol": 1.14710386,
+        "apparent_exchange_Na_drop_g": 26.37165397
+      }
+    },
+    "increasing_vs": {
+      "equal": {
+        "K_cm_h": {
+          "delta": 0.019,
+          "exceeds_reported_lsd": true
+        },
+        "other_retained_Na_break_even_mol": 0.1612146,
+        "other_retained_Na_break_even_g": 3.7062865,
+        "break_even_divided_by_gypsum_charge": 0.51400886,
+        "equivalent_mmol_L_if_at_saturation_and_all_dissolved": 15.32741935
+      },
+      "decreasing": {
+        "K_cm_h": {
+          "delta": 0.017,
+          "exceeds_reported_lsd": true
+        },
+        "other_retained_Na_break_even_mol": 0.58285277,
+        "other_retained_Na_break_even_g": 13.39965121,
+        "break_even_divided_by_gypsum_charge": 1.85833972,
+        "equivalent_mmol_L_if_at_saturation_and_all_dissolved": 55.41451613
+      }
+    }
+  },
+  "sahin2003": {
+    "treatment_water_L": 3.53429174,
+    "nominal_gypsum_g": {
+      "equal": 2.99943559,
+      "increasing": 3.00022098,
+      "decreasing": 3.00022098
+    },
+    "decreasing_gypsum_Ca_and_SO4_mmol_each": 17.42582075,
+    "listed_base_water_mmol": {
+      "Ca": 2.82743339,
+      "Mg": 1.06028752,
+      "Na": 1.06028752,
+      "K": 0.35342917,
+      "HCO3": 4.59457926
+    },
+    "unlisted_balancing_negative_charge_mmolc": 4.59457926,
+    "by_time": [
+      {
+        "hour": 2,
+        "lsd_cm_h": 0.023,
+        "decreasing_minus_equal": {
+          "delta": 0.017,
+          "exceeds_reported_lsd": false
+        },
+        "decreasing_minus_increasing": {
+          "delta": 0.027,
+          "exceeds_reported_lsd": true
+        },
+        "decreasing_minus_incorporated": {
+          "delta": 0.04,
+          "exceeds_reported_lsd": true
+        }
+      },
+      {
+        "hour": 6,
+        "lsd_cm_h": 0.02,
+        "decreasing_minus_equal": {
+          "delta": 0.013,
+          "exceeds_reported_lsd": false
+        },
+        "decreasing_minus_increasing": {
+          "delta": 0.018,
+          "exceeds_reported_lsd": false
+        },
+        "decreasing_minus_incorporated": {
+          "delta": 0.033,
+          "exceeds_reported_lsd": true
+        }
+      },
+      {
+        "hour": 12,
+        "lsd_cm_h": 0.017,
+        "decreasing_minus_equal": {
+          "delta": 0.011,
+          "exceeds_reported_lsd": false
+        },
+        "decreasing_minus_increasing": {
+          "delta": 0.014,
+          "exceeds_reported_lsd": false
+        },
+        "decreasing_minus_incorporated": {
+          "delta": 0.028,
+          "exceeds_reported_lsd": true
+        }
+      },
+      {
+        "hour": 24,
+        "lsd_cm_h": 0.016,
+        "decreasing_minus_equal": {
+          "delta": 0.009,
+          "exceeds_reported_lsd": false
+        },
+        "decreasing_minus_increasing": {
+          "delta": 0.012,
+          "exceeds_reported_lsd": false
+        },
+        "decreasing_minus_incorporated": {
+          "delta": 0.025,
+          "exceeds_reported_lsd": true
+        }
+      }
+    ],
+    "measured_water_closure": null,
+    "measured_Na_closure": null
+  },
+  "adeyemo": {
+    "midpoint_rel_K": 0.69,
+    "terminal_inlet_only_minimax_error_rel_K": 0.11
+  },
+  "yacine": {
+    "cells": 9,
+    "by_path": [
+      {
+        "step_SAR": 5,
+        "same_feed_MAE": 1.02166667,
+        "last_K_MAE": 0.10666667
+      },
+      {
+        "step_SAR": 15,
+        "same_feed_MAE": 1.51,
+        "last_K_MAE": 0.36
+      },
+      {
+        "step_SAR": 30,
+        "same_feed_MAE": 1.18,
+        "last_K_MAE": 0.14
+      }
+    ],
+    "cm_h": {
+      "same_feed": {
+        "MAE": 1.14777778,
+        "RMSE": 1.30206247,
+        "trajectory_weighted_MAE": 1.23722222
+      },
+      "last_K": {
+        "MAE": 0.16666667,
+        "RMSE": 0.2008316,
+        "trajectory_weighted_MAE": 0.20222222
+      }
+    }
+  },
+  "shainberg_SAR20_relative_K_change": {
+    "Fallbrook": -0.6,
+    "Pachappa": 0,
+    "Gila": -0.3
+  },
+  "agra": {
+    "source_budgets": {
+      "T3": {
+        "B_mm": 210,
+        "S_mm": 210
+      },
+      "T4": {
+        "B_mm": 210,
+        "S_mm": 210
+      },
+      "T9": {
+        "B_mm": 210,
+        "S_mm": 210
+      },
+      "T10": {
+        "B_mm": 210,
+        "S_mm": 210
+      }
+    },
+    "yield_t_ha": {
+      "T3_minus_T4": [
+        {
+          "delta": 0.39,
+          "exceeds_reported_lsd": true
+        },
+        {
+          "delta": 0.5,
+          "exceeds_reported_lsd": true
+        }
+      ],
+      "T3_minus_T10": [
+        {
+          "delta": 0.32,
+          "exceeds_reported_lsd": false
+        },
+        {
+          "delta": 0.2,
+          "exceeds_reported_lsd": false
+        }
+      ],
+      "T9_minus_T10": [
+        {
+          "delta": 0.47,
+          "exceeds_reported_lsd": true
+        },
+        {
+          "delta": 0.23,
+          "exceeds_reported_lsd": false
+        }
+      ]
+    },
+    "surface_EC_T3_minus_T4_dS_m": 2.85
+  },
+  "frozen_I01": {
+    "model_net_salt_added_g_m2": [
+      5,
+      7
+    ],
+    "extra_water_retained_mm": 2,
+    "tie_drainage_mm": 1.4
+  }
+}
