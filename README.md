@@ -2,7 +2,7 @@
 
 **Milestone 3 · Environment track · 15 December 2026**
 
-[See the demonstration and run the simulator](DEMO.md) · [Standalone application](Aiming.html) · [Calculation and data](examples/lighting-tolerance/README.md)
+**[Open the live simulator](https://krazzioso.github.io/tatweer-environment/)** · [Try four settings and see the results](DEMO.md) · [Offline copy](Aiming.html) · [Calculation and data](examples/lighting-tolerance/README.md)
 
 A light can be aimed correctly on paper and still spill too much light beyond a path after installation. Choose an angle for one fixture and check every possible installed angle within a stated tolerance. The simulator explains which requirement rules out a setting and when no choice works.
 
@@ -10,7 +10,7 @@ We selected the outdoor lighting example from Check-in 2 for this working protot
 
 ---
 
-# Check-in 2 | Environment first work
+# Check-in 2 | Environment first work (archived as of 9 December)
 
 Khalifa Nasser and Mansoor Eisa · Grade 12, ATS Bani Yas · Personal student project  
 Tatweer Hackathon Edition 2 · Environment track · Liwa and wider Al Dhafra · 9 December 2026 UAE
