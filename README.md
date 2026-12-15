@@ -1,3 +1,15 @@
+# Outdoor lighting in Al Dhafra | Team Broll
+
+**Milestone 3 · Environment track · 15 December 2026**
+
+[See the demonstration and run the simulator](DEMO.md) · [Standalone application](Aiming.html) · [Calculation and data](examples/lighting-tolerance/README.md)
+
+A light can be aimed correctly on paper and still spill too much light beyond a path after installation. Choose an angle for one fixture and check every possible installed angle within a stated tolerance. The simulator explains which requirement rules out a setting and when no choice works.
+
+We selected the outdoor lighting example from Check-in 2 for this working prototype. The proposed use is planning lighting near an Al Dhafra waterfront path. The layout, light limits and installation errors are synthetic. We have no field measurements or evidence of ecological benefit at a real site.
+
+---
+
 # Check-in 2 | Environment first work
 
 Khalifa Nasser and Mansoor Eisa · Grade 12, ATS Bani Yas · Personal student project  
