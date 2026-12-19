@@ -2,6 +2,8 @@
 
 [Open the two-lamp simulator](https://krazzioso.github.io/tatweer-environment/Guide.html) · [Watch the 86-second demo](https://krazzioso.github.io/tatweer-environment/Film.html) · [Download English captions](Broll-EN.srt)
 
+The [Liwa camp](https://krazzioso.github.io/tatweer-environment/Liwa.html) is the main example. The film uses a separate waterfront to demonstrate how two lamps interact. The farm letter documents feedback on where to restrict spill along access roads.
+
 ## You can check one record. Which one?
 
 1. In **1 Proposal**, the edge exceeds its limit if the two lamp labels there were reversed. The path record is assumed correct for the first three steps.
@@ -34,6 +36,7 @@ The direct-light calculation and grid use preliminary fixture data. Neither repr
 2. Choose **Lowest light**. The main grid’s dimmest point gets 4.090 lux. Divide it by the 13.551 lux average and the ratio is 0.30182. That meets the example target of 0.30.
 3. Choose **Least even**. The dimmest point moves to an end and brightens to 4.137 lux. The average climbs faster, to 13.921 lux. Now the ratio is 0.29721. Checking just the first installation would miss this failure.
 4. Choose **5 m**. Only the mounting height changes. The lowest main-grid ratio becomes 0.34561. The same poles and lamp outputs meet all four example limits on all three grids. Ask whether the mounting height can actually change.
+5. Choose **Criteria → Add 5 m check**. With building limits assumed across both ends of the walk, the 13 m spacing puts each pole 5.5 m from the nearest building. This optional horizontal check still fails with the lamps mounted 5 m high. [Policy, scope and assumptions](Layout-sources.md)
 
 Bringing both lamp outputs up in the same proportion leaves this ratio unchanged. Check how closely the lamps match, how accurately they can be aimed and whether the real site permits that height. The [calculation record](Layout-checks.md) explains the sampled limits and the independent checks.
 

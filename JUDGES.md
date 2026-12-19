@@ -45,6 +45,14 @@ Re-aiming reduces peak direct spill by **1.04 lux** at the same tolerance. The p
 2. **Zero direct spill.** Under **Challenge the example**, select **I need zero direct spill**. The verdict and printable summary switch to **Hold**. The lamp meets the example cap, but 12.07 lux still lights the boundary. Discuss shielding, lamp position or operating hours. Restore **Check the proposed boundary**.
 3. **Installation error.** Switch back to **±5°**. At −6.8° the path can fall to 13.68 lux and spill can reach 13.23 lux. No aim on the dial passes.
 
+## Why a 5 m pole can still miss a 5 m limit
+
+In the separate [24 m walk](https://krazzioso.github.io/tatweer-environment/Layout.html), select **Inspect → Try the 13 m example → 5 m**. Raising the lamps from 4.5 m to 5 m solves the example’s uniformity problem. Now choose **Criteria → Add 5 m check**.
+
+The optional check models the [Abu Dhabi Dark Sky Policy’s proximity provision](Layout-sources.md). If buildings start at the two ends of the route, two poles centred 13 m apart each sit **(24 − 13) ÷ 2 = 5.5 m** from the nearest building. Raising them changes the lighting. It cannot shorten that horizontal distance.
+
+A reviewer must confirm the building footprints, site classification and applicable requirements. This exercise does not assess colour temperature, shielding, motion controls or curfew.
+
 ## What Broll adds to a lighting review
 
 A lighting designer tried our one-lamp simulator and suggested checking multiple fixtures and boundary spill. We built a [two-lamp exercise](https://krazzioso.github.io/tatweer-environment/Guide.html) that asks **which record is worth checking first** when a proposal can fail at the edge.
@@ -61,22 +69,17 @@ A lighting designer tried our one-lamp simulator and suggested checking multiple
 
 [Existing lighting tools](Broll-Tools-and-Alternatives.md) already support aiming and spill analysis. A prepared worksheet can reproduce these numbers. Broll compares what each possible answer would let the reviewer do **before anyone requests a record**. Here the edge record can settle the original proposal. The path record reveals a replacement when both labels are uncertain. We have no evidence of faster or better decisions.
 
-The **film** uses the same two-lamp inputs as the Guide. For the 10.2% comparison, the path labels are known and the edge order stays unknown. Start at A 56% and B 14%, then try A 58% and B off. Choose **2 Setting → Try the film setting → Preferred**. The path lower bound stays at 15.7528 lux. The upper bound at one simulated edge point falls from 11.9686 to 10.7532 lux, a 10.2% drop. Both settings pass for either edge order. The percentage describes light at that point. It gives no estimate of energy savings.
+The **film** uses a fictional waterfront, separate from the camp. It uses the same two-lamp inputs as the Guide. For the 10.2% comparison, the path labels are known and the edge order stays unknown. Start at A 56% and B 14%, then try A 58% and B off. Choose **2 Setting → Try the film setting → Preferred**. The path lower bound stays at 15.7528 lux. The upper bound at one simulated edge point falls from 11.9686 to 10.7532 lux, a 10.2% drop. Both settings pass for either edge order. The percentage describes light at that point. It gives no estimate of energy savings.
 
-## What people tried
+## How professional feedback changed Broll
 
-In [our account of the early trials](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/README.md#L32), one tester struggled with technical language and the other asked for a drawing. We simplified the verdicts and added a diagram to the two-lamp exercise.
+**When should an installer rethink the layout?** A lighting designer tried our original one-lamp simulator and asked when to adjust the angle, tighten installation tolerances or reconsider the design. The designer also suggested testing multiple fixtures and spill at the boundary. That led to the [two-lamp exercise](https://krazzioso.github.io/tatweer-environment/Guide.html). In Liwa, going from ±5° to ±3° brings back 15 choices. If the installer cannot achieve ±3°, those choices cannot justify the installation.
 
-We recruited adults new to lighting for a [four-case comparison](https://github.com/Krazzioso/tatweer-environment/blob/main/Comparison.md). Twelve anonymous sessions used both views. Five more starts had no answers. Each completed session contributed four decisions. We cannot verify unique identities.
+**Where could two readings miss spill?** A second technical reviewer examined the original simulator and recommended checking a wider area near the walkway, vegetation and possible habitat. The reviewer also asked us to distinguish light reaching the ground from light escaping upwards.
 
-| Correct responses | Earlier Broll | Prepared worksheet |
-|---|---:|---:|
-| Decision and reason | 4/24 | 4/24 |
-| Decision alone | 9/24 | 13/24 |
-| Power-cut case, decision alone | 1/6 | 5/6 |
-| Other three cases, decision alone | 8/18 | 8/18 |
+We added a [96-location inspection grid](https://krazzioso.github.io/tatweer-environment/Liwa.html) and a separate continuous boundary check. Choose **Reset → Inspect the 96 locations → Installed 0° → Ground**. The data support only 48 of the 96 ground readings. The other 48 remain unknown. Neither plane measures upward emission or skyglow.
 
-The bottom two rows split the 24 decisions per view. They show where the gap arose. They cannot tell us why. We [redesigned the screen](https://krazzioso.github.io/tatweer-environment/Evidence.html) with new numbers and side-by-side readings. [Try 98%, then 99%](https://krazzioso.github.io/tatweer-environment/Restart.html). Restart spill rises from 12.4156 to 12.5423 lux, crossing 12.5. The night reading stays fixed. The redesign awaits a fresh user test.
+These are anonymous summaries of feedback on the original simulator. [Review the changes](https://krazzioso.github.io/tatweer-environment/Evidence.html) or [check the earlier worksheet comparison and limitations](Comparison.md).
 
 ## What runs and what is simulated
 
@@ -117,7 +120,7 @@ flowchart TD
     L["Fixed or peak angle"] --> M
 ```
 
-- **Liwa inputs.** Each row of the [preliminary lamp table](https://github.com/Krazzioso/tatweer-environment/blob/main/examples/lighting-tolerance/input.json) gives one bearing and three intensity values in candela. The [model](https://github.com/Krazzioso/tatweer-environment/blob/main/Liwa.html#L262-L361) interpolates between the 69 values and accounts for distance and incidence angle. [Source and limitations](https://github.com/Krazzioso/tatweer-environment/blob/main/SOURCES.md#L21-L23).
+- **Liwa inputs.** Each row of the [preliminary lamp table](https://github.com/Krazzioso/tatweer-environment/blob/main/examples/lighting-tolerance/input.json) gives one bearing and three intensity values in candela. The [model](https://github.com/Krazzioso/tatweer-environment/blob/main/Liwa.html#L262-L361) interpolates between the 69 values and accounts for distance and incidence angle. [Source and limitations](https://github.com/Krazzioso/tatweer-environment/blob/main/SOURCES.md#lighting-tolerance).
 - **Liwa result.** The entire installation error interval must fit inside the passing range. In this example the [suggested aim](https://github.com/Krazzioso/tatweer-environment/blob/main/Liwa.html#L397-L406) is the middle choice on the passing dial. The [inspection grid](https://github.com/Krazzioso/tatweer-environment/blob/main/Liwa.html#L509-L553) shows one angle separately. **Installed 0° → Ground · 0 m** leaves 48 of 96 locations outside the extract. Unknown readings cannot establish darkness. The vertical cap applies only to upright receivers.
 - **Two lamps.** Each row holds full-output lux from A and B, plus a label order. [The solver](https://github.com/Krazzioso/tatweer-environment/blob/main/Guide.html#L195-L237) checks 101 × 101 whole-percent pairs against every remaining order and ±3% output variation. It prefers the pair with the largest clearance to the nearer limit. [The records panel](https://github.com/Krazzioso/tatweer-environment/blob/main/Guide.html#L289-L308) compares both possible answers for each unknown row. These readings are invented.
 - **Restart.** [The model](https://github.com/Krazzioso/tatweer-environment/blob/main/Restart.html#L33-L43) uses a different pair of invented lamp contributions. Both operating states must pass.

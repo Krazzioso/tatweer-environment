@@ -1,10 +1,12 @@
-# Reproduce the soil-history comparison
+# Archived check-in 2 · Soil investigation
+
+This earlier investigation is preserved for reproducibility. Broll’s [lighting simulator](../../README.md) runs independently.
 
 From the portable folder root, run:
 
 ```sh
-node examples/soil-history/run.cjs
-node examples/soil-history/run.cjs --verify
+node archive/soil-history/run.cjs
+node archive/soil-history/run.cjs --verify
 ```
 
 Built-in Node.js modules only. See the [sources and assumptions](../../SOURCES.md#soil-history). The first command prints all derived quantities as JSON. The second recomputes and checks the saved output, including the closure identities and the buffered null. Neither command alters a file. Output numbers are rounded to eight decimals for reproducibility. Scientific precision follows the source tables.
