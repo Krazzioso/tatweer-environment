@@ -187,7 +187,7 @@ h1{text-wrap:pretty}
 <div class="panel"><h3>Which record is worth checking?</h3>
 <p class="small">Start with both unknown. Check one row and leave the other unknown. Each cell shows passing pairs and the preferred setting, if one exists.</p>
 <table class="branch" aria-label="Outcomes of checking only one record"><thead><tr><th>Check</th><th>As listed</th><th>Reversed</th></tr></thead><tbody id="branchRows"></tbody></table>
-<p id="lesson"></p>
+<p id="lesson"></p><details id="wrongDetail"><summary>Could either list work if we guessed wrong?</summary><p id="wrongList"></p></details>
 </div><button id="back">Back to the original proposal</button>
 </section>
 </div>
@@ -307,6 +307,24 @@ function records(){
  $('outcome').innerHTML='<small>Scenario · P '+names[p].toLowerCase()+' · E '+names[e].toLowerCase()+'</small><h2 class="'+(b?'pass':'fail')+'">'+(b?'Prefer '+pair(b):'Hold · no common pair')+'</h2><p><b>'+count+'</b> · Night only · ±3%</p><p style="margin-top:8px">'+reason+'</p>';
  put('announce',$('outcome').innerText);math(b,p,e);
 }
+// Evaluate even the brightest possible path if a setting came from the other list.
+function comparePathLists(){
+ let peak=0,used=0;
+ for(let a=0;a<=100;a++)for(let b=0;b<=100;b++){
+  for(const order of [1,2]){
+   const r=check(a,b,order,0);
+   if(!r.ok)continue;
+   // pl and pr use 97% output. Recover full contributions for the other order.
+   const high=(order===1?r.pr:r.pl)/97*103;
+   peak=Math.max(peak,high);used++;
+  }
+ }
+ const n=solve(1,0).count;
+ if(used===2*n&&n&&peak<P){
+  put('lesson','Ask which lamp gave the 28 lux path reading. Each answer gives '+n+' whole-percent pairs. The two lists share none.');
+  put('wrongList','No. Suppose the path labels are the opposite of what we assumed. Even at +3% output on both lamps, the highest path reading across all '+n+' whole-percent pairs on the wrong list is '+lx(peak)+' lx. The minimum required is '+(P/10000)+' lx.');
+ }
+}
 function go(i,move=true){
  step=i;const x=steps[i],lab=i===3;
  $('review').className=lab?'records':'';
@@ -331,7 +349,7 @@ $('next').onclick=()=>{if(step===2)p=e=0;go(step+1)};
 $('a').oninput=$('b').oninput=()=>preview(test(+$('a').value,+$('b').value));
 $('bothUnknown').onclick=()=>{p=e=0;records()};
 $('back').onclick=()=>go(0);
-$('reset').onclick=()=>{p=e=0;$('math').open=false;go(0)};
-rowControls();go(0,false);
+$('reset').onclick=()=>{p=e=0;$('math').open=false;$('wrongDetail').open=false;go(0)};
+rowControls();comparePathLists();go(0,false);
 </script>
 </body></html>

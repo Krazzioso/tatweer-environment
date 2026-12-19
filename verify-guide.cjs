@@ -17,3 +17,11 @@ if(!start||start.path!==best.path||best.path!==157528||start.peak!==119686||best
 const atFilmMinimum=good.filter(s=>s.path===start.path);
 if(atFilmMinimum.length!==3||atFilmMinimum.map(s=>s.a+'/'+s.b).join(',')!=='56/14,57/7,58/0')throw Error('Film alternatives');
 console.log(grid.length+' pairs, '+good.length+' pass. Of those, '+matches.length+' have a lower-spill alternative at their own path minimum. Three pairs match the film minimum. In the film comparison, the upper bound at the edge falls by '+(100*(start.peak-best.peak)/start.peak).toFixed(1)+'%.');
+
+// For each known path order, maximise the opposite path reading at +3% on both lamps.
+for(const [pairs,asListed] of [[good,true],[pathReversed,false]]){
+ const bestWrong=Math.max(...pairs.map(({a,b})=>103*(asListed?4*a+28*b:28*a+4*b)));
+ const lead=Math.min(...pairs.map(({a,b})=>asListed?a-b:b-a));
+ if(bestWrong!==114536 || lead!==14)throw Error('Wrong-label bound changed');
+ console.log(pairs.length+' passing commands. Reverse the path labels and at most '+bestWrong/10000+' lx reaches the path, even at +3%.');
+}

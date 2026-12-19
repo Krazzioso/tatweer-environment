@@ -143,7 +143,7 @@ function run(src,log){
  log('Negative controls rejected. Boundary',limit.continuous,limit.selectable);
  const ui=mount(src),go=k=>ui[k].onclick(),has=(k,s)=>test(ui[k].textContent.includes(s),k+' expected '+s);
  has('count','25 of 401');go('r0');has('reviewText','to dining');go('r2');has('reviewText','Dining to toilets');
- go('three');has('outcome','1.77');has('reviewText','S3');go('band');has('count','No selectable aim');has('coverage','S3 included');go('band');has('count','No selectable aim');
+ go('three');has('outcome','1.77');has('reviewText','S3');has('next','7.47°');has('next','10°');has('installed','7.47°');go('band');has('count','No selectable aim');has('coverage','S3 included');go('band');has('count','No selectable aim');
  go('narrow');has('count','25 of 401');has('coverage','S3 excluded');
  go('wide');has('count','No selectable aim');go('t3');has('count','15 of 401');has('outcome','fails');go('again');has('outcome','passes');
  has('outputVerdict','fails');has('outputVerdict','13.9778');has('outputAims','3 of 15');has('outputAims','-6.7°, -6.6°, -6.5°');
@@ -176,6 +176,51 @@ function run(src,log){
  go('reset');has('count','25 of 401');has('reviewText','tents to toilets');has('yawVal','0°');
  test(ui.edgeBox.hidden&&ui.again.hidden&&!ui.scan.open&&ui.objection.value==='open'&&!ui.reviewText.textContent.includes('Pause'),'reset');
  log('Simulated control and summary checks passed');
+ // Reproduce both homepage switches without adding a zero-error control.
+ // In the interface, selecting a snapshot must leave every decision intact.
+ const state=()=>JSON.stringify([ui.aim.value,ui.edge.value,ui.objection.value,
+  ...['t3','t5','two','three','band'].map(id=>ui[id].getAttribute('aria-pressed')),
+  ...['count','outcome','reviewText','min','max','outputVerdict','outputAims'].map(id=>ui[id].textContent)]);
+ function view(id,angle,active){
+  const before=state();go(id);
+  test(before===state(),'view changed the review '+id);
+  close(+ui.yaw.value,angle,'installed yaw '+id);
+  for(const [i,pair] of [['atAim','asAimed'],['atPeak','adverse'],['atZero','zero']].entries())
+   for(const k of pair)test(ui[k].getAttribute('aria-pressed')===String(active===i),'selected '+k);
+ }
+ for(const mode of ['two','three']){
+  go(mode);
+  for(const effect of [0,5]){
+   const d=M.judge(mode,mode==='two'?205:200,-5,effect),y=-5+effect;
+   view(effect?'atPeak':'atAim',y,effect?1:0);
+   const expected=mode==='two'?(effect?11.37:8.66):(effect?14.27:11.37);
+   test(+d.s.e.toFixed(2)===expected && d.state===(expected>12.5?'fail':'pass'),'reference state');
+   test(ui.readings.children.length===3,'preview size');
+   M.sites.forEach((p,i)=>{
+    const [name,bar,value,note]=ui.readings.children[i].children;
+    const on=mode==='three'||i<2,e=M.ray(p,y);
+    test(name.textContent===p.id&&value.textContent===(on?e.toFixed(2)+' lx':'—'),'point '+i);
+    test(note.textContent===(!on?'Excluded':e>12.5?'Over cap':'Within'),'cap '+i);
+    close(parseFloat(bar.children[0].style.width),on?5*e:0,'meter');
+   });
+   has('atPath',M.judge(mode,200,y,0).t.e.toFixed(2));
+   has('atMode',mode==='three'?'Fail':'Pass');
+  }
+ }
+ go('band');go('t3');has('yawVal','-2°');go('again');has('atBand','12.07');has('yawVal','-3.8°');
+ view('atZero',0,2);has('atPosition','Outside');has('snapshot','Outside');
+ go('back');has('yawVal','0°');go('openGrid');view('asAimed',-6.9,0);
+ go('forward');has('yawVal','-6.8°');go('t5');has('yawVal','-6.8°');
+ view('adverse',-1.8,1);go('t3');has('yawVal','-3.8°');
+ go('ground');has('gridMax','48 unknown');view('atAim',-6.8,0);has('gridMax','48 unknown');
+ go('narrow');has('coverage','S3 excluded');has('count','65 of 401');
+ view('zero',0,2);go('wide');has('count','15 of 401');go('vertical');
+ ui.yaw.value=-4;ui.yaw.oninput();go('back');has('yawVal','-4°');go('forward');
+ ui.objection.value='zero';ui.objection.onchange();view('asAimed',-6.8,0);view('atPeak',-3.8,1);
+ has('atMode','Hold');has('snapshot','Hold');has('reviewText','HOLD');test(ui.outputCheck.hidden,'hold output');
+ go('reset');has('count','25 of 401');has('yawVal','0°');has('gridMax','96 supported');
+ test(ui.atZero.getAttribute('aria-pressed')==='true'&&!ui.scan.open,'initial fixed view');
+ log('Four snapshot cases, tracking, fixed yaw, range verdict, Hold and reset passed');
 }
 
 function compareReference(html,source,log){
@@ -217,7 +262,7 @@ async function browser(path){
  const url=require('node:url').pathToFileURL(path).href,errors=[];
  const app=await chromium.launch({channel:'chrome',headless:true});
  try{
-  for(const [width,height] of [[320,568],[390,844],[1366,810]]){
+  for(const [width,height] of [[320,568],[360,640],[390,844],[768,1024],[821,768],[1366,810]]){
    const touch=width<500,p=await app.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch,offline:true});
    p.setDefaultTimeout(5000);
    p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(r.url()!==url)errors.push(r.url())});
@@ -228,6 +273,34 @@ async function browser(path){
     const over=await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('button,h1,h2,p,summary,#grid')].filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>n.id||n.tagName));
     if(over.length)throw Error(width+' overflow '+over);
    }
+   // Offline browser acceptance. Measure the opening layout before interaction.
+   const fold=await p.evaluate(()=>{
+    const ids=['three','atAim','atPeak','atZero','readings','out','t3'];
+    return Object.fromEntries(ids.map(id=>[id,Math.ceil(document.getElementById(id).getBoundingClientRect().bottom)]));
+   });
+   console.log('Viewport',width,height,'control bottoms',fold);
+   if(fold.atZero>height||fold.three>height||fold.readings>height)throw Error('Opening controls below fold');
+   const focus=async id=>{if(!await q(id).evaluate(n=>document.activeElement===n))throw Error('Focus '+id)};
+   const targets=async()=>{const small=await p.evaluate(()=>[...document.querySelectorAll('button,summary,input,select')]
+    .filter(n=>{const b=n.getBoundingClientRect();return b.height && (b.height<44 || b.width<32)})
+    .map(n=>n.id||n.tagName));if(small.length)throw Error('Small targets '+small.join())};
+   await check();await targets();await tap('three');
+   const summary=await q('reviewText').textContent();
+   await q('atAim').press('Enter');await focus('atAim');await has('readings','11.37');await has('atMode','Fail');
+   await p.keyboard.press('Tab');await focus('atPeak');await p.keyboard.press('Space');
+   await has('readings','14.27');await has('outcome','1.77');
+   if(summary!==await q('reviewText').textContent())throw Error('Preview changed print text');
+   await tap('mapLink');await focus('r1');await tap('r0');await tap('toTest');await focus('three');
+   await tap('band');await tap('t3');await tap('again');await focus('out');await has('atBand','12.07');
+   await tap('openGrid');await focus('scanHeading');await tap('asAimed');await has('yawVal','-6.8');
+   await tap('zero');await has('snapshot','Outside');await tap('adverse');await has('yawVal','-3.8');
+   await tap('ground');await has('gridMax','48 unknown');await check();await targets();
+   await q('objection').selectOption('zero');await tap('atAim');await has('reviewText','HOLD');
+   await p.emulateMedia({media:'print'});
+   if(!await q('reviewText').isVisible()||await q('preview').isVisible()||await q('scan').isVisible()||
+     await q('outputCheck').isVisible()||/passing aims|passes/i.test(await q('reviewText').innerText()))throw Error('Hold in print');
+   await p.emulateMedia({media:'screen'});await tap('reset');await has('yawVal','0°');
+   if((await q('atZero').getAttribute('aria-pressed'))!=='true')throw Error('Reset view');
    await has('count','25 of 401');await check();await tap('r2');await tap('three');await has('outcome','1.77');
    await tap('band');await has('coverage','S3 included');await has('count','No selectable aim');await tap('band');await has('count','No selectable aim');await tap('narrow');await has('count','25 of 401');await tap('wide');await tap('t3');await has('count','15 of 401');await has('outcome','fails');
    await tap('again');await has('outcome','passes');await check();

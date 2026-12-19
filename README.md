@@ -2,35 +2,41 @@
 
 **Team Broll · Tatweer Edition 2 · Environment · Al Dhafra**
 
-**[Judges’ walkthrough](JUDGES.md)** · [Start with Liwa](https://krazzioso.github.io/tatweer-environment/Liwa.html) · [Watch the two-lamp film · 1:23](https://krazzioso.github.io/tatweer-environment/Film.html)
+A Liwa camp operator wants guests to find their way between tents, dining and toilets while the dunes stay dark. With permission, we turned that question into a simulation.
 
-[Eight-slide pitch](Broll-Pitch.pdf) · [Existing tools, our contribution and AI use](Broll-Tools-and-Alternatives.md) · [Signed farm letter](evidence/Broll-Liwa-Farm-Letter.pdf)
+**[Try the two checks](https://krazzioso.github.io/tatweer-environment/)** · [Judges’ guide](JUDGES.md) · [Eight-slide pitch](Broll-Pitch.pdf) · [Signed farm letter](evidence/Broll-Liwa-Farm-Letter.pdf)
 
-A Liwa camp operator wants guests to find their way between tents, dining and toilets while keeping the dunes dark. We used that scenario with permission. Broll helps an operator and lighting reviewer decide where to check for spill and what to ask the installer before choosing an aim.
+## Can the crew fix it by turning the lamp?
 
-**Start with the camp.** The film uses a separate fictional waterfront to show how two lamps interact. The [farm letter](evidence/Broll-Liwa-Farm-Letter.pdf) records local feedback on access roads. All three raise the same question. Where should useful light stop?
+**At fixed output the crew needs 10° of room. The path and the boundary leave just 7.47°.**
 
-## Would two readings be enough?
+Try the **−5°** plan on the homepage. Switch off either check, then restore both.
 
-Choose **[Start with Liwa](https://krazzioso.github.io/tatweer-environment/Liwa.html) → Reset → Include S3**. The lamp stays put. S3 lies about 61 cm from S1, outside the original span. At ±5° installation error, adding S3 rules out all **25** previously passing aims. At an installed angle of 0°, S3 receives **14.27 lux** against a 12.5 lux example limit.
+- **Three points, exact aim.** Peak spill is 11.37 lux at S3. Pass.
+- **Two points, ±5° error.** Peak spill is 11.37 lux at S1. Pass.
+- **Three points, ±5° error.** The lamp can land at 0°. S3 receives **14.27 lux** against a 12.5 lux example cap. Fail.
 
-With S3 included, choose **Whole band → ±3° → Try -6.8° in the model**. Peak spill falls to 12.07 lux. Under **Challenge the example**, require zero direct spill. Both the verdict and printable summary switch to **Hold**. Meeting the cap still allows light where the operator wants none.
+In the [Liwa simulator](https://krazzioso.github.io/tatweer-environment/Liwa.html), start with **Reset → Include S3**. Extending the check about 61 cm beyond S1 cuts passing aims from **25 of 401 to zero**. Compare **As aimed → Peak spill**. The reading changes. The verdict still covers the full error range.
 
-## Would a 5 m pole pass the 5 m check?
+**What would change the decision?** Choose **Whole band → ±3°**. Now 15 aims work. Select **Try -6.8° in the model**. The path clears the 14 lux minimum by 0.26 lux. Under **Check all aim ranges**, a separate 2% output drop erases that margin. Only three aims survive ±2% output variation. Ask how the crew will verify both angle and output.
 
-Abu Dhabi’s [Dark Sky Policy](Layout-sources.md) includes a distance from the building limits. In the [24 m walk](https://krazzioso.github.io/tatweer-environment/Layout.html), choose **Inspect → Try the 13 m example → 5 m**. Raising the lamps meets the four example lighting limits. Now choose **Criteria → Add 5 m check**. Assuming buildings at both ends, each pole is still 5.5 m from the nearest building. The crew would have to check the footprint and reconsider the positions.
+If the operator needs darkness, select **Challenge the example → I need zero direct spill**. Even a passing lamp can light the boundary. The printable verdict switches to **Hold**.
 
-## Which record would you request first?
+## What would you ask the installer?
 
-In the [two-lamp exercise](https://krazzioso.github.io/tatweer-environment/Guide.html), a proposal can fail at the edge. For a replacement, choose **4 Records → Make both unknown**. The labels can flip independently on each row. Checking only the edge leaves no reliable setting. Checking the path first gives **278 choices per answer, with none in common**. The preferred lamp switches. A prepared worksheet can reproduce the numbers.
+A lighting designer tried our original simulator and asked when to re-aim a lamp or reconsider the layout. Their suggestion to model several lights led to a second question. **If the proposal can fail at the edge, is the edge record the first one you need?**
+
+In the separate [two-lamp example](https://krazzioso.github.io/tatweer-environment/Guide.html), choose **4 Records → Make both unknown**. Each row’s lamp labels could be reversed independently. To find a replacement, ask which lamp gave the 28 lux **path** reading. Checking only the edge leaves zero reliable settings. Either path answer gives **278 whole-percent pairs**, with **none in common**. Pick from the wrong list and the path falls below 12 lux even at 3% extra output. It needs 14.
+
+[Watch the two-lamp film · 1:23](https://krazzioso.github.io/tatweer-environment/Film.html) · [Existing tools, our contribution and AI use](Broll-Tools-and-Alternatives.md)
 
 ## Changes since Milestone 3
 
-A lighting designer tried our original one-lamp simulator and asked when to re-aim a lamp, tighten installation tolerances or rethink the layout. The designer suggested checking multiple lamps and spill at the boundary. We built the two-lamp exercise so a reviewer can test both lamps together and see which record to check first.
+A second technical reviewer asked about spill near paths and vegetation. We added ground and vertical views across 96 locations and a continuous boundary check over the full aim tolerance. An operator can challenge the assumptions and print a handover for a lighting reviewer.
 
-A second technical reviewer pointed out that two readings can miss spill elsewhere. They suggested a wider grid of ground and vertical readings near the path and vegetation. In the [Liwa exercise](https://krazzioso.github.io/tatweer-environment/Liwa.html), choose **Inspect the 96 locations** to examine one installed angle or **Whole band** to check the selected area across the full error range.
+A farm owner in Mahdar Shah recommended marking where light should stop beside access roads and comparing lamp angles. The [signed feedback](evidence/Broll-Liwa-Farm-Letter.pdf) documents that separate local collaboration. The camp and the waterfront shown in the film use fictional layouts.
 
-[How we used the feedback](https://krazzioso.github.io/tatweer-environment/Evidence.html)
+[How we used the feedback](https://krazzioso.github.io/tatweer-environment/Evidence.html) · [Try the 5 m building-distance check](JUDGES.md#why-a-5-m-pole-can-still-miss-a-5-m-limit)
 
 ## Run offline
 
