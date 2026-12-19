@@ -1,16 +1,23 @@
 # Broll in Liwa
 
-## What already exists
+## Which record is worth requesting?
 
-Lighting designers can use [DIALux](https://www.dialux.com/en-GB/outdoor-lighting) to place and aim lights and assess calculation surfaces. [ReluxObtrusiveLight](https://www.relux.com/knowledge-hub/knowledge-db/relux-obtrusive-light/vertical-measuring-surface) supports vertical measuring surfaces. A prepared spreadsheet can reproduce the calculations in our examples. We reviewed both packages’ documentation. We did not run either package or benchmark Broll against them.
+The crew has time to check one record. The proposed setting can fail at the edge of the lit area. Should the crew check the edge first?
 
-## What Broll adds
+In [Broll’s two-lamp exercise](https://krazzioso.github.io/tatweer-environment/Guide.html?case=records), the answer depends on the decision.
 
-Broll lets an operator and a lighting reviewer test which missing fact would change their next decision. In [Liwa](https://krazzioso.github.io/tatweer-environment/Liwa.html), adding one point outside the original span rules out all 25 previously passing aims at ±5° error. A tighter tolerance brings some choices back. If the operator needs zero direct spill, the printable summary puts the decision on hold even when the example cap is met.
+| Decision | Useful record | Reason |
+|---|---|---|
+| Keep the proposal when the path record is trusted | Edge | Reversing the edge labels changes the proposal from pass to fail. |
+| Find a replacement when either row can be reversed independently | Path | Both possible answers leave 278 settings each. Checking the edge alone leaves zero either way. |
 
-The [two-lamp exercise](https://krazzioso.github.io/tatweer-environment/Guide.html) separates two questions. Can we keep the proposed setting? If we trust the path record, the edge record settles that. Can we find a replacement when both records are uncertain? Suppose the lamp labels on each row can be reversed independently. Broll checks the consequences of both answers to each question before the reviewer requests a record. Checking the edge alone leaves zero reliable settings either way. Checking the path gives 278 settings per answer. The two lists share none.
+Broll evaluates both answers before the crew requests a record. The two sets of 278 settings share none. A single shared wiring swap would change the decision, because checking either row would resolve both. [Check the assumptions and arithmetic](JUDGES.md#what-broll-adds-to-a-lighting-review)
 
-For this replacement decision, the useful first question is which lamp produced the path reading. The original proposal failed at the edge, yet checking the edge first would still leave the operator without a reliable setting.
+## Where Broll fits
+
+[DIALux](https://www.dialux.com/en-GB/outdoor-lighting) supports outdoor layouts, aiming and calculation surfaces. [ReluxObtrusiveLight](https://www.relux.com/knowledge-hub/knowledge-db/relux-obtrusive-light/vertical-measuring-surface) supports vertical measuring surfaces. We compared their published features. A prepared worksheet can reproduce Broll’s arithmetic.
+
+Broll gives the operator and lighting reviewer a short exercise before a site study. In [Liwa](https://krazzioso.github.io/tatweer-environment/Liwa.html), they can move the boundary of the check, try a different aiming tolerance and print the resulting question for the installer. Choosing zero direct spill puts the example on hold even if the numerical cap is met.
 
 ## AI tools
 

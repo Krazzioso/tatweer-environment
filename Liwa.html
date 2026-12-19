@@ -315,9 +315,9 @@ h1{font-family:Georgia,serif;font-weight:500}.brand svg{margin-right:6px}.brand{
 <p id="windowNote"></p><p id="installed"></p><p id="robust"></p><p id="discrete"></p><p class="fine">All angles are degrees. Continuous ranges are closed and endpoints displayed approximately. Selectable aims are exact tenths. Decisions use unrounded values.</p>
 </div><div>
 <div id="outputCheck" style="padding:14px 16px 12px;border-left:3px solid #ffcf86;background:#0c2030;margin-bottom:22px">
-<h3>What if lamp output varies by ±2%?</h3>
-<p id="outputVerdict"></p><p id="outputAims"></p>
-<p class="fine">Separate test. The main verdict assumes fixed output. Here every intensity scales together from 98% to 102%. We keep the same aim error and check both extremes. The 2% is hypothetical.</p>
+<h3 id="outputTitle" tabindex="-1">What if lamp output varies by ±2%?</h3><p id="outputContext" class="fine"></p>
+<p id="outputVerdict" tabindex="-1"></p><p id="outputAims"></p><button type="button" id="outputTrial" class="main" style="margin:12px 0 2px" aria-controls="aim outputVerdict outputAims" hidden></button>
+<p class="fine">The main test holds output fixed. Here we vary all intensities together from 98% to 102% and keep the same aiming error. This is a simulated change.</p><button type="button" id="changeInputs">Back to lamp controls</button>
 </div>
 <h3>Where does the last choice disappear?</h3><p id="threshold"></p><p id="boundary"></p><p class="fine">The line is a test of what needs protection. Moving it to make a light pass would change the question.</p>
 <div class="options"><button id="leftLimit">202.5°</button><button id="betweenLimit">202.55°</button><button id="rightLimit">202.6°</button></div><p class="fine">Compare these starts at ±5° with the selected aim unchanged. The middle one tests whether a continuous solution is selectable.</p></div></div>
@@ -507,8 +507,8 @@ function render(){
  $('again').onclick=null;if(n&&!win){txt('again','Try '+deg(trial)+' in the model');$('again').onclick=()=>{$('aim').value=trial;render();$('out').focus({preventScroll:true});$('out').scrollIntoView({block:'nearest'})}}
  const key=$('objection').value;
  const skipped=!n&&d.feasible?' A continuous interval exists between dial steps.':'';
- txt('reviewText','Broll · Fictional Liwa camp\n'+walks[route]+' · '+asks[route]+'\nSeparate 8 m lamp test · '+area+' · '+n+' passing aims out of 401. '+result+skipped+'\n'+issues[key]+(key!=='open'?' What should we check first?':'')+' Fixed lamp output assumed. No site finding.');
- detail(mode,start,aim,tol,d);
+ txt('reviewText','Broll · Fictional Liwa camp\n'+walks[route]+' · '+asks[route]+'\nSeparate 8 m lamp test · '+area+' · '+n+' passing aims out of 401. '+result+skipped+'\n'+issues[key]+(key!=='open'?' What should we check first?':'')+' Fixed lamp output assumed.');
+ detail(mode,start,aim,tol,d); appendSensitivity(area,aim,d);
  const blocked=key!=='open';
  $('choiceNote').hidden=blocked;
  if(blocked){
@@ -572,17 +572,17 @@ function listed(a){return !a.length?'none':a.length===1?deg(a[0]):deg(a[0])+' to
 function assessOutput(m,start,aim,t,d){
  const blocked=$('objection').value!=='open';
  $('outputCheck').hidden=blocked;
- if(blocked){txt('outputVerdict','');txt('outputAims','');return}
+ if(blocked){txt('outputVerdict','');txt('outputAims','');offerTrial([],aim);return}
  const survives=v=>v.covered&&v.t.e*0.98>=task.min&&v.s.e*1.02<=spill.max;
  const kept=d.pass.filter(a=>survives(judge(m,start,a,t)));
- const low=d.t.e*0.98,high=d.s.e*1.02;
- const lost=low<task.min||high>spill.max;
+ const low=d.t.e*0.98,high=d.s.e*1.02,lost=low<task.min||high>spill.max;
  const verdict=lost?'fails':d.covered?'passes':'is unresolved';
  const why=(!d.covered?' Only part of the angle range is covered.':'')+
-  (d.covered||lost?' Path low '+low.toFixed(4)+' lx. Peak spill '+high.toFixed(4)+' lx.':'');
+  (d.covered||lost?' Path low '+low.toFixed(4)+' lx (min 14). Peak spill '+high.toFixed(4)+' lx (max 12.5).':'');
  txt('outputVerdict',deg(aim)+' with ±'+t+'° error '+verdict+'.'+why);
  txt('outputAims',d.pass.length?'Aims remaining from the fixed-output test · '+kept.length+' of '+d.pass.length+
   (kept.length>0&&kept.length<=5?' · '+kept.map(a=>deg(a)).join(', '):'')+'.':'No aim passed at fixed output, so none can pass this test.');
+ offerTrial(kept,aim);
 }
 function audit(m,start,aim,t,d){
  assessOutput(m,start,aim,t,d);
@@ -708,5 +708,45 @@ for(const [id,target,focus] of [['openGrid','scan','scanHeading'],['openLimits',
 $('mapLink').onclick=()=>jump('walks','r'+route);
 $('toTest').onclick=()=>jump('test',mode);
 
+// Compare the nearest passing dial step under the same two error allowances.
+// A fresh render clears the return action whenever a model control changes.
+function offerTrial(kept,aim){
+ const button=$('outputTrial');
+ button.hidden=true;button.onclick=null;button.textContent='';
+ if(!kept.length||kept.includes(aim))return;
+ const steps=a=>Math.abs(Math.round(a*10)-Math.round(aim*10));
+ const next=kept.reduce((best,a)=>steps(a)<steps(best)?a:best);
+ function apply(a){
+  $('aim').value=a;render();
+  $('outputVerdict').focus({preventScroll:true});
+  $('outputCheck').scrollIntoView({block:'nearest'});
+ }
+ button.hidden=false;
+ button.textContent='Try '+deg(next)+' · nearest passing aim';
+ button.onclick=()=>{
+  apply(next);
+  button.hidden=false;
+  button.textContent='Return to '+deg(aim);
+  button.onclick=()=>apply(aim);
+ };
+}
+// Keep the output check separate from the main fixed-output verdict in print.
+function appendSensitivity(area,aim,d){
+ if($('objection').value!=='open'){
+  txt('outputContext','');return;
+ }
+ const status={pass:'passes',fail:'fails',unknown:'is unresolved'}[d.state]||'is unresolved';
+ txt('outputContext','Liwa · '+area+'. At fixed output, '+deg(aim)+' '+status+'.');
+ const s=$('reviewText').textContent;
+ txt('reviewText',s+'\nSeparate ±2% output test · '+$('outputVerdict').textContent);
+}
+$('changeInputs').onclick=()=>jump('test',mode);
 reset();
+// These are the same controls as Include S3 → Whole band → ±3° → -6.8°.
+if(window.location && window.location.search==='?case=output'){
+ mode='band';tol=3;$('edge').value=200;$('aim').value=-6.8;
+ $('what').open=true;render();
+ $('outputTitle').focus({preventScroll:true});
+ $('outputCheck').scrollIntoView({block:'center'});
+}
 </script></body></html>

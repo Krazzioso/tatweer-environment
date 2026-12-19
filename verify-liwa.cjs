@@ -147,6 +147,11 @@ function run(src,log){
  go('narrow');has('count','25 of 401');has('coverage','S3 excluded');
  go('wide');has('count','No selectable aim');go('t3');has('count','15 of 401');has('outcome','fails');go('again');has('outcome','passes');
  has('outputVerdict','fails');has('outputVerdict','13.9778');has('outputAims','3 of 15');has('outputAims','-6.7°, -6.6°, -6.5°');
+ has('reviewText','Separate ±2% output test');has('reviewText','13.9778');
+ test(!ui.outputTrial.hidden,'offer a passing dial step');has('outputTrial','-6.7');
+ go('outputTrial');has('aimVal','-6.7');has('outputVerdict','passes');has('outputTrial','Return');
+ has('reviewText','14.0419');has('reviewText','12.3695');has('outputAims','3 of 15');
+ go('outputTrial');has('aimVal','-6.8');has('outputVerdict','13.9778');
  go('forward');has('aimVal','-6.7');has('outputVerdict','passes');go('back');
  go('back');has('aimVal','-6.9');go('forward');has('aimVal','-6.8');
  go('openGrid');go('ground');has('gridMax','48 unknown');has('probeRead','Ground unknown');
@@ -161,7 +166,7 @@ function run(src,log){
  go('leftLimit');has('count','No selectable aim');go('betweenLimit');has('next','dial skips');has('reviewText','202.55°');go('rightLimit');has('count','1 of 401');
  for(const key of ['missing','zero','fixed','other']){
   ui.objection.value=key;ui.objection.onchange();has('count','Hold');has('reviewText','HOLD');has('reviewText','Pause');
-  test(ui.outputCheck.hidden&&!ui.outputAims.textContent,'no output suggestion while held');
+  test(ui.outputCheck.hidden&&!ui.outputAims.textContent&&ui.outputTrial.hidden&&!ui.outputTrial.onclick,'no output suggestion while held');
   test(ui.again.hidden&&ui.safe.hidden&&ui.choiceNote.hidden&&!ui.outcome.textContent.includes('passes'),'objection');
   go('r0');go('t3');has('count','Hold');has('reviewText','No site decision');
  }

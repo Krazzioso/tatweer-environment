@@ -2,53 +2,42 @@
 
 **Team Broll · Tatweer Edition 2 · Environment · Al Dhafra**
 
-A Liwa camp operator wants guests to find their way between tents, dining and toilets while the dunes stay dark. With permission, we turned that question into a simulation.
+A Liwa camp operator wants guests to see the paths between tents, dining and toilets while the dunes stay dark. We built Broll to help the operator and a lighting reviewer decide where to check for spill before anyone moves a lamp.
+
+**At ±5° of aiming error, checking about 61 cm farther rules out all 25 passing aims in the Liwa simulation.** The lamp, path and limits stay the same.
 
 **[Try the two checks](https://krazzioso.github.io/tatweer-environment/)** · [Judges’ guide](JUDGES.md) · [Eight-slide pitch](Broll-Pitch.pdf) · [Signed farm letter](evidence/Broll-Liwa-Farm-Letter.pdf)
 
 ## Can the crew fix it by turning the lamp?
 
-**At fixed output the crew needs 10° of room. The path and the boundary leave just 7.47°.**
+Start with the **−5°** plan. Switch off either check on the homepage, then restore both. The example caps vertical spill at **12.5 lux**.
 
-Try the **−5°** plan on the homepage. Switch off either check, then restore both.
+| Points checked | At exactly −5° | Peak with ±5° error |
+|---|---:|---:|
+| Two original points | 8.66 lux | 11.37 lux |
+| Include S3, about 61 cm beyond S1 | 11.37 lux | **14.27 lux** |
 
-- **Three points, exact aim.** Peak spill is 11.37 lux at S3. Pass.
-- **Two points, ±5° error.** Peak spill is 11.37 lux at S1. Pass.
-- **Three points, ±5° error.** The lamp can land at 0°. S3 receives **14.27 lux** against a 12.5 lux example cap. Fail.
+In the [Liwa simulator](https://krazzioso.github.io/tatweer-environment/Liwa.html), select **Include S3**. At ±5° the count falls from 25 of 401 to zero. At fixed output, the path and spill limits leave **7.47°** of room, even with a continuously adjustable lamp. The installer needs **10°**.
 
-In the [Liwa simulator](https://krazzioso.github.io/tatweer-environment/Liwa.html), start with **Reset → Include S3**. Extending the check about 61 cm beyond S1 cuts passing aims from **25 of 401 to zero**. Compare **As aimed → Peak spill**. The reading changes. The verdict still covers the full error range.
+[Compare two settings](https://krazzioso.github.io/tatweer-environment/Liwa.html?case=output) with S3 included across the whole band and a tighter ±3° tolerance. A reviewer favoured −6.8° over −5° for further investigation. Our replay shows why the installer should also check output. A 2% drop takes the path below its 14 lux minimum. Try **−6.7°**. One dial step raises the minimum from **13.98 to 14.04 lux**, with peak spill still below the cap.
 
-**What would change the decision?** Choose **Whole band → ±3°**. Now 15 aims work. Select **Try -6.8° in the model**. The path clears the 14 lux minimum by 0.26 lux. Under **Check all aim ranges**, a separate 2% output drop erases that margin. Only three aims survive ±2% output variation. Ask how the crew will verify both angle and output.
+## What changed after people tried Broll?
 
-If the operator needs darkness, select **Challenge the example → I need zero direct spill**. Even a passing lamp can light the boundary. The printable verdict switches to **Hold**.
+- **A lighting designer** suggested testing multiple lamps. In the [two-lamp exercise](https://krazzioso.github.io/tatweer-environment/Guide.html?case=records), the proposal can fail at the edge. If each record’s lamp labels can flip independently, checking the edge alone leaves zero reliable replacements. Ask which lamp gave the 28 lux path reading. Either answer gives **278 whole-percent settings**. The lists share none.
+- **A second technical reviewer** asked about spill near vegetation. We added a grid of 96 locations and a continuous boundary check. [Two reviewers described how they would use the update](JUDGES.md#follow-up-on-the-liwa-update) in preliminary reviews and camp planning.
+- **A farm owner in Mahdar Shah, Liwa** tried Broll and asked for a clearer view of spill. [See his access road and our response](https://krazzioso.github.io/tatweer-environment/Evidence.html#farm). The chart uses the camp simulation.
 
-## What would you ask the installer?
-
-A lighting designer tried our original simulator and asked when to re-aim a lamp or reconsider the layout. Their suggestion to model several lights led to a second question. **If the proposal can fail at the edge, is the edge record the first one you need?**
-
-In the separate [two-lamp example](https://krazzioso.github.io/tatweer-environment/Guide.html), choose **4 Records → Make both unknown**. Each row’s lamp labels could be reversed independently. To find a replacement, ask which lamp gave the 28 lux **path** reading. Checking only the edge leaves zero reliable settings. Either path answer gives **278 whole-percent pairs**, with **none in common**. Pick from the wrong list and the path falls below 12 lux even at 3% extra output. It needs 14.
-
-[Watch the two-lamp film · 1:23](https://krazzioso.github.io/tatweer-environment/Film.html) · [Existing tools, our contribution and AI use](Broll-Tools-and-Alternatives.md)
-
-## Changes since Milestone 3
-
-A second technical reviewer asked about spill near paths and vegetation. We added ground and vertical views across 96 locations and a continuous boundary check over the full aim tolerance. An operator can challenge the assumptions and print a handover for a lighting reviewer.
-
-[Two reviewers described how they would use the update](JUDGES.md#follow-up-on-the-liwa-update) for outdoor lighting reviews and camp planning. In [a comparison of two aims](JUDGES.md#a-reviewer-compares-two-aims), a reviewer favoured −6.8° for further investigation and recommended checks on site. Our replay shows why lamp output matters. A 2% drop takes the path below the minimum.
-
-A farm owner in Mahdar Shah [recommended marking where light should stop](evidence/Broll-Liwa-Farm-Letter.pdf) beside access roads. After trying the updated simulator, he asked for a clearer view of spill. See [his farm road, his feedback and the new comparison](JUDGES.md#local-collaboration). The comparison uses the fictional camp. The film uses a separate fictional waterfront.
-
-[How we used the feedback](https://krazzioso.github.io/tatweer-environment/Evidence.html) · [Try the 5 m building-distance check](JUDGES.md#why-a-5-m-pole-can-still-miss-a-5-m-limit)
+[Watch the two-lamp film · 1:23](https://krazzioso.github.io/tatweer-environment/Film.html) · [Existing tools and AI use](Broll-Tools-and-Alternatives.md) · [Abu Dhabi’s 5 m proximity check](JUDGES.md#why-a-5-m-pole-can-still-miss-a-5-m-limit)
 
 ## Run offline
 
 Choose **Code → Download ZIP**, extract it and open `index.html` with JavaScript enabled. The exercises run without an account or server. Keep `Broll.mp4` beside `Film.html` for offline playback. The film has English captions and a transcript. [Walkthroughs for all exercises](DEMO.md) · [Run the four Node.js checks](JUDGES.md#run-it-yourself)
 
-## Scope and sources
+## From simulation to a site review
 
-Choosing a camp route changes the discussion prompt. The fixed geometry places the lamp 8 m high. Its calculation uses a preliminary BEGA-attributed intensity extract. The two-lamp and restart readings are invented. The pole layout uses synthetic lamps. All layouts, limits and tolerances are illustrative.
+The operator can print a brief for the installer. If the operator requires zero direct spill, Broll puts the decision on **Hold**. A 12.5 lux cap still allows light across the boundary.
 
-An operator and reviewer can run Broll on an existing device with no software fee. A site review requires staff time, site access, agreed criteria, verified fixture and control records, professional modelling and calibrated measurements on the route and beyond the protected edge. Broll cannot import or approve a site. Safety, glare, reflections, upward light and compliance need separate assessment. We have no measured costs, savings, changes in sky brightness or wildlife outcomes.
+Broll runs on an existing device with no software fee. A [site trial](JUDGES.md#what-would-a-real-camp-need) needs staff time, verified fixture records and calibrated readings on the path and beyond its edge. All results here are simulations. The fixed Liwa layout uses preliminary lamp data. The two-lamp, restart and pole exercises use illustrative inputs.
 
 [One-lamp inputs and method](examples/lighting-tolerance/README.md) · [Layout calculations](Layout-checks.md) · [Layout references](Layout-sources.md) · [Sources and attribution](SOURCES.md) · [Licence](LICENSE)
 

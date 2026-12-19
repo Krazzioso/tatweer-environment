@@ -24,8 +24,14 @@ const at = (plane, tilt) => cd[c.indexOf(plane) * ng + g.indexOf(tilt)] * multip
 for (const [plane, ...values] of input.photometry.rows) {
   assert.deepEqual(values, input.photometry.gamma.map(tilt => at(plane, tilt)));
 }
-assert.deepEqual([at(90, 50), at(270, 50), at(155, 60)], [1501.3, 90.2, 6458.4]);
-assert.equal(Math.max(...cd), 6458.4);
+// The whole-file hashes above pin the original values. Check orientation
+// and peak location directly without embedding extra intensities here.
+assert.deepEqual(g, Array.from({length: ng}, (_, i) => 2.5 * i));
+assert.deepEqual(c, Array.from({length: nc}, (_, i) => 90 + 5 * i));
+assert.ok(cd.every(value => Number.isFinite(value) && value >= 0));
+assert.ok(at(90, 50) > at(270, 50));
+assert.equal(at(155, 60), Math.max(...cd));
+assert.equal(cd.filter(value => value === at(155, 60)).length, 1);
 const rad = Math.PI / 180;
 let halfFlux = 0;
 // Integrate I(C,gamma) sin(gamma) over each bilinear patch. Averaging

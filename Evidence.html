@@ -2,34 +2,74 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#081d23"><title>What we learned · Broll</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#15313b;font:17px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}header,footer,.night{background:#081d23;color:#f7f6ee}
-nav,main,.lead,.foot{width:min(92%,874px);margin:0 auto}nav,.foot{display:flex;gap:18px;align-items:center;padding:16px 0;flex-wrap:wrap}nav{border-bottom:1px solid #395054}a{color:#046358;text-underline-offset:4px;font-weight:620}a:focus-visible,summary:focus-visible{outline:3px solid #d68734;outline-offset:3px}nav a,footer a,.night a{color:#a8e7d8;font-size:15px}nav a:first-child{color:#ffce88;font-weight:750;font-size:23px;text-decoration:none;letter-spacing:-.7px;margin-right:auto}.lead{padding:34px 0 36px}h1,h2,h3,p,figure{margin:0}h1{font:500 clamp(39px,5vw,66px)/1.06 Georgia,serif;letter-spacing:-.04em;max-width:23ch;margin:10px 0 18px}.tag{letter-spacing:.14em;font-size:12px;font-weight:730;color:#a8e7d8;text-transform:uppercase}.lead p{color:#c2d7d7;max-width:66ch;font-size:clamp(16px,2vw,20px)}h2{font:500 clamp(29px,4vw,40px)/1.14 Georgia,serif;letter-spacing:-.03em;margin-bottom:18px}h3{font-size:18px;margin:16px 0 6px}main{padding:9px 0 28px}section{padding:30px 0;border-bottom:1px solid #c7d3d0}section:last-child{border:0}p+p,p+a,p+details,table+p{margin-top:14px}p{max-width:72ch}.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}table{width:100%;text-align:left;border-collapse:collapse;margin:20px 0 12px}td,th{padding:12px 10px;border-bottom:1px solid #becfcf}td,th:not(:first-child){text-align:right}tbody th{font-weight:480}tr:first-child td,tbody tr:first-child th{background:#deeee6;font-weight:700}thead th{font-size:14px;background:#16353f;color:white}summary{cursor:pointer;color:#12625b;font-weight:650}details{padding:12px 0}details p{margin-top:12px}small,.foot{font-size:14px}.foot{justify-content:space-between}video{width:100%;display:block;background:#061419;aspect-ratio:16/9;border-radius:14px;margin:20px 0 14px}.note{background:#ffeed2;padding:16px 19px;border-left:3px solid #c57e26;margin-top:20px}.cue{display:inline-block;font-weight:700;font-size:14px;color:#026053;margin-right:8px}li{margin-bottom:12px}
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#15313b;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"DejaVu Sans",sans-serif;font-variant-numeric:tabular-nums}header,footer,.night{background:#081d23;color:#f7f6ee}
+nav,main,.lead,.foot{width:min(92%,874px);margin:0 auto}nav,.foot{display:flex;gap:18px;align-items:center;padding:16px 0;flex-wrap:wrap}nav{border-bottom:1px solid #395054}a{color:#046358;text-underline-offset:4px;font-weight:620}a:focus-visible,summary:focus-visible{outline:3px solid #d68734;outline-offset:3px}nav a,footer a,.night a{color:#a8e7d8;font-size:15px}nav a:first-child{color:#ffce88;font-weight:750;font-size:23px;text-decoration:none;letter-spacing:-.7px;margin-right:auto}.lead{padding:34px 0 36px}h1,h2,h3,p,figure{margin:0}h1{font:500 clamp(39px,5vw,66px)/1.06 Georgia,serif;letter-spacing:-.04em;max-width:23ch;margin:10px 0 18px}.tag{letter-spacing:.14em;font-size:12px;font-weight:730;color:#a8e7d8;text-transform:uppercase}.lead p{color:#c2d7d7;max-width:66ch;font-size:clamp(16px,2vw,20px)}h2{font:500 clamp(29px,4vw,40px)/1.14 Georgia,serif;letter-spacing:-.03em;margin-bottom:18px}h3{font-size:18px;margin:16px 0 6px}main{padding:9px 0 28px}section{padding:30px 0;border-bottom:1px solid #c7d3d0}section:last-child{border:0}p+p,p+a,p+details,table+p{margin-top:14px}p{max-width:72ch}.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}table{width:100%;text-align:left;border-collapse:collapse;margin:20px 0 12px}td,th{padding:12px 10px;border-bottom:1px solid #becfcf}td,th:not(:first-child){text-align:right}tbody th{font-weight:480}tbody tr:last-child td,tbody tr:last-child th{background:#deeee6;font-weight:700}thead th{font-size:14px;background:#16353f;color:white}summary{cursor:pointer;color:#12625b;font-weight:650}details{padding:12px 0}details p{margin-top:12px}small,.foot{font-size:14px}.foot{justify-content:space-between}video{width:100%;display:block;background:#061419;aspect-ratio:16/9;border-radius:14px;margin:20px 0 14px}.note{background:#ffeed2;padding:16px 19px;border-left:3px solid #c57e26;margin-top:20px}.cue{display:inline-block;font-weight:700;font-size:14px;color:#026053;margin-right:8px}li{margin-bottom:12px}
 @media(max-width:600px){body{font-size:16px}.grid{grid-template-columns:1fr;gap:8px}nav{gap:13px}nav a{font-size:13px}h1{font-size:39px}.lead{padding:25px 0}section{padding:24px 0}table{font-size:14px}td,th{padding:9px 6px}thead th{font-size:13px}td{white-space:nowrap}ol{padding-left:22px}.foot{gap:10px}}
-</style></head><body><header><nav><a href="index.html" aria-label="Broll home">Broll</a><a href="Guide.html">Simulator</a><a href="Evidence.html">Evidence</a><a href="Film.html">Film</a></nav></header>
-<div class="night"><div class="lead"><div class="tag">Technical feedback · 19 December 2026</div>
-<h1>What did two spill readings miss?</h1><p>A lighting designer asked when to adjust a lamp and when to rethink the layout. A second reviewer questioned how much of the surrounding area two readings could actually cover. <a href="#decision">See which aim a reviewer chose</a>.</p></div></div>
+
+:target{scroll-margin-top:12px}
+nav,.foot{gap:0}nav a,.foot a{display:inline-flex;align-items:center;min-height:44px}nav a+a,.foot a{margin-left:16px}.foot>span{margin-right:auto}nav{padding:9px 0}
+@media(max-width:390px){nav a+a,.foot a{margin-left:10px}.foot>span{flex-basis:100%}.foot a:first-of-type{margin-left:0}}
+.lead a{display:inline-block;padding:10px 0 4px;margin-right:19px;font-size:16px}
+table caption{text-align:left;color:#33575d;font-size:15px;padding-bottom:9px}
+td,th{font-variant-numeric:tabular-nums}
+.farm{display:grid;grid-template-columns:minmax(0,.59fr) minmax(0,1fr);align-items:center;gap:32px}
+.farm img{display:block;width:100%;height:auto;border-radius:12px}
+.farm figcaption{color:#38525a;font-size:14px;line-height:1.45;margin-top:8px}
+.farm figure,.farm div{min-width:0}
+.farm .plot{margin-top:18px}
+#decision .replay{display:inline-block;color:#fff9e9;background:#085e54;padding:12px 17px;margin-top:16px;border-radius:8px;text-decoration:none}
+#decision .replay:hover{text-decoration:underline}
+#decision .note{margin:17px 0 0}
+#decision .proof{display:inline-block;font-size:15px;padding:10px 0;margin-left:14px}
+#decision .low{color:#92462b;font-weight:700}
+#decision small{display:block;margin:6px 0 12px;color:#314e58}
+#follow-up h3{margin-top:0}
+#follow-up .grid{margin:12px 0 16px}
+#follow-up .grid div{padding:2px 16px;border-left:3px solid #8db2a9}
+#follow-up .grid div p{font-size:16px}
+#farm .tag{color:#17685d}
+@media(max-width:650px){
+ .farm{grid-template-columns:1fr;gap:18px}
+ .farm .photo img{max-height:350px;object-fit:cover;object-position:50% 58%}
+ #decision .proof{display:block;margin:3px 0 0;padding-bottom:0}
+ #decision .replay{text-align:center;width:100%;font-size:16px}
+ #follow-up .grid{gap:20px}
+ .lead a{font-size:15px;margin-right:12px}
+}
+@media(max-width:370px){th,td{font-size:13px;padding:9px 4px}thead th{font-size:12px}.lead a{font-size:14px}}
+</style></head><body><header><nav><a href="index.html" aria-label="Broll home">Broll</a><a href="Liwa.html">Liwa</a><a href="Evidence.html">Evidence</a><a href="Film.html">Film</a></nav></header>
+<div class="night"><div class="lead"><div class="tag">Liwa · 19 December 2026</div>
+<h1>What changed after people tried Broll?</h1>
+<p>A reviewer picked an aim worth testing. A farm owner wanted a clearer view of spill. Here’s what we did with both requests.</p>
+<a href="#decision">Compare the aims</a><a href="#farm">See the farm road</a><a href="#follow-up">Read the feedback</a></div></div>
 <main>
-<section><h2>What the reviewers asked us to check</h2>
-<div class="grid"><div><h3>More than one lamp</h3><p>A lighting designer tried the original simulator and suggested checking multiple fixtures, site conditions and spill at the boundary. The designer wanted to distinguish when to re-aim a lamp, tighten the installation tolerance or rethink the design.</p>
-<p>In the <a href="Guide.html">two-lamp exercise</a>, the proposal can fail at the edge. Choose <b>4 Records → Make both unknown</b>. To find a replacement in this example, the path record is the one to request first.</p></div>
-<div><h3>Beyond two points</h3><p>A second technical reviewer examined the same simulator and suggested checking a wider grid near the path, vegetation and potential habitat. They recommended looking at both horizontal and vertical readings and assessing upward light separately.</p>
-<p>In <a href="Liwa.html">Liwa</a>, select <b>Include S3</b>. An extra point outside the original span rules out all 25 passing aims at ±5°. Use <b>Inspect the 96 locations</b> to compare ground and vertical readings at one angle.</p></div></div>
+<section id="decision"><h2>How close is the call?</h2>
+<p>A reviewer compared two aims in the fictional Liwa camp. Both kept the path above 14 lux at fixed output. Only <b>−6.8°</b> kept vertical spill below 12.5 lux across the full band. The reviewer favoured it for further investigation.</p>
+<table><caption>Simulated camp · 200°–215° band · ±3° aim error · fixed output</caption>
+<thead><tr><th scope="col">Aim</th><th scope="col">Path low</th><th scope="col">Spill high</th><th scope="col">Result</th></tr></thead>
+<tbody><tr><th scope="row">−5°</th><td>15.44 lx</td><td class="low">13.11 lx</td><td>Fail</td></tr>
+<tr><th scope="row">−6.8°</th><td>14.26 lx</td><td>12.07 lx</td><td>Pass</td></tr></tbody></table>
+<small>The two extremes occur at different installed angles.</small>
+<p>The reviewer wanted the installer to check the actual aim, lamp output and location of the protected boundary, then measure the darkest points on the path and spill along the boundary.</p>
+<p class="note"><b>Our replay.</b> A 2% output drop takes the path minimum at −6.8° down to <b>13.98 lux</b>. Move one dial step to −6.7° and the path reaches <b>14.04 lux</b>. At 2% above nominal output, peak spill at −6.7° stays within the cap at 12.37 lux. Three of 15 aims pass both extremes.</p>
+<a class="replay" href="Liwa.html?case=output">Try the one-step change →</a>
+<a class="proof" href="https://github.com/Krazzioso/tatweer-environment/blob/main/evidence/Team-Liwa-output-check.png">Team Broll’s screenshot</a>
 </section>
-<section id="follow-up"><h2>What did reviewers find useful in the update?</h2>
-<p>Two reviewers went through the updated Liwa example and gave us permission to summarise their feedback anonymously.</p>
-<div class="grid"><div><h3>Checking spill</h3><p>One reviewer said the ground and vertical views made spill easier to see than two readings alone. They valued the checks for aiming error and small changes in lamp output and would use Broll for preliminary outdoor lighting reviews.</p></div>
-<div><h3>Planning camp paths</h3><p>The other reviewer said the example matched how they plan lighting for paths between tents, dining and toilets while keeping the dunes darker. They would use Broll in early planning discussions to check what happens if the installed angle differs from the plan.</p></div></div>
+<section id="farm"><div class="tag">Mahdar Shah · Liwa</div><h2>One lamp on a farm road</h2>
+<div class="farm">
+<figure class="photo"><a href="evidence/Farm-access-road.jpg"><img src="evidence/Farm-access-road.jpg" width="1206" height="1924" alt="A single lamp lights part of a dirt track beside a palm and a fence. The road continues into the dark."></a><figcaption>The farm owner’s photograph, shared with permission. Open for the full view.</figcaption></figure>
+<div><p>A farm owner told us that workers use this road after dark for irrigation and equipment checks. One lamp leaves long stretches unlit. He wanted light along the track while keeping the dunes and distant edges darker.</p>
+<p>In his <a href="https://github.com/Krazzioso/tatweer-environment/blob/main/evidence/Broll-Liwa-Farm-Letter.pdf">signed feedback</a>, he suggested marking where spill should stop. After trying Broll, he asked for clearer spill visuals and more terrain options. He would consider using it for a lighting project on the farm.</p>
+<figure class="plot"><img src="evidence/S3-spill.svg" width="536" height="278" alt="S3 in the camp simulation gets 11.37 lux as aimed and 14.27 lux at peak, crossing the 12.5 lux limit."><figcaption>Our response puts both spill readings on one scale. The values come from the fictional camp simulation. We have no light measurements from the farm.</figcaption></figure></div>
+</div></section>
+<section id="follow-up"><h2>How the review shaped the simulator</h2>
+<p>A camp operator described a walk between tents, dining and toilets with dark dunes beyond. We used the brief and summarised the feedback anonymously with permission.</p>
+<div class="grid"><div><h3>Choosing what to check</h3><p>A lighting designer tried our first simulator and suggested testing more than one lamp. In the <a href="Guide.html?case=records">two-lamp exercise</a>, the proposal can fail at the edge. Checking the path record first gives the crew a choice of replacements when each row’s labels can flip independently.</p></div>
+<div><h3>Looking beyond two points</h3><p>A second reviewer asked how much spill two points could miss near vegetation. We added a continuous boundary check and a grid of 96 locations. In <a href="Liwa.html">Liwa</a>, choose <b>Include S3</b>. That one extra point rules out all 25 passing aims at ±5°.</p></div></div>
+<p>Two reviewers tried the update. One found spill easier to see in the ground and vertical views and would use the tolerance checks in preliminary outdoor reviews. The other recognised how the camp paths are planned and would use Broll in early discussions about lighting them.</p>
 </section>
-<section id="decision"><h2>Would the reviewer’s choice hold up?</h2>
-<p><b>Reviewer’s decision.</b> A reviewer compared -5° and -6.8° across the 200°–215° band with ±3° aiming error. They preferred -6.8° for further investigation. At fixed output, only that option kept spill under 12.5 lux while meeting the 14 lux path minimum. At -6.8°, the simulated path minimum was 14.26 lux and peak spill was 12.07 lux. At -5°, spill reached 13.11 lux.</p>
-<p>The reviewer saw little room for lower output. They would check the installed angle, lamp output and position of the protected boundary, then measure light at the darkest points on the path and vertical spill along the boundary. We summarised their reasoning anonymously with permission.</p>
-<p class="note"><b>Team Broll’s check.</b> At -6.8°, a 2% drop in output lowers the path minimum from 14.26 to 13.98 lux, below the 14 lux requirement. Neither aim passes the separate ±2% output test. Only three of the 15 fixed-output choices pass at both extremes (-6.7°, -6.6° and -6.5°). <a href="https://github.com/Krazzioso/tatweer-environment/blob/main/evidence/Team-Liwa-output-check.png">View the screenshot from our rerun</a>.</p>
-<p><b>Repeat the comparison.</b> In <a href="Liwa.html">Liwa</a>, choose <b>Reset</b>, <b>Include S3</b>, <b>Whole band</b> and <b>±3°</b>. Check -5°, then select <b>Try -6.8° in the model</b>. Open <b>Check all aim ranges</b> to see the hypothetical output test.</p></section>
-<section><h2>Where should the light stop in Liwa?</h2><p>A camp operator described the need to light the paths between tents, dining and toilets while keeping the dunes dark. We used that scenario with permission. The selected route changes the planning question. The lamp calculation uses a fixed, fictional layout.</p>
-<p style="margin-top:18px">A farm owner in Mahdar Shah, Al Dhafra, <a href="https://github.com/Krazzioso/tatweer-environment/blob/main/evidence/Broll-Liwa-Farm-Letter.pdf">confirmed his feedback in a signed letter</a>. He suggested marking the area to keep dark beside access roads and comparing lamp angles. After trying the update he asked for a clearer view of spill. See <a href="https://github.com/Krazzioso/tatweer-environment/blob/main/JUDGES.md#local-collaboration">the farm photo and our comparison chart</a>. The chart uses simulated camp readings. We have no measurements from the farm.</p>
-</section><section><h2>What can the grid tell us?</h2>
-<p>The grid shows one installed angle at a time. Choose <b>Reset → Inspect the 96 locations → Installed 0° → Ground</b>. Only 48 ground locations have enough lamp data. The other 48 are unknown. A missing value cannot establish darkness.</p>
-<p>Choose <b>Include S3 → Whole band</b> to check the full selected boundary across the installation error range. The calculation checks the region between points as well.</p></section>
-<section><h2>What would we measure on site?</h2><p>First agree on the route, the protected boundary and when both matter. Then check lamp records, actual controller behaviour and background light. Measure a wider grid on the ground and on upright surfaces at relevant heights and orientations, including locations beyond the boundary.</p><p>The Liwa example marks missing data as unknown. Measuring light on those surfaces alone cannot establish upward emission, reflected light, sky brightness or effects on wildlife. Those questions require separate observations. We have no field result or verified environmental saving.</p></section>
-<section><h2>Supporting evidence</h2><p><a href="Restart.html">Power-cut exercise</a> · <a href="https://github.com/Krazzioso/tatweer-environment/blob/main/JUDGES.md">Judges’ guide</a></p></section></main>
+<section><h2>What goes to the installer?</h2>
+<p>Choose a walk, mark the boundary and print the summary from <a href="Liwa.html">Liwa</a>. It records the selected aim and both output tests. If the operator requires zero direct spill, the summary switches to <b>Hold</b>.</p>
+<p>A site trial would require verified lamp records and calibrated measurements on the path and beyond it. At an installed angle of 0°, the simulation can calculate 48 of 96 ground readings. It marks the other 48 as unknown. Sky brightness and effects on wildlife require separate observations.</p>
+<p><a href="https://github.com/Krazzioso/tatweer-environment/blob/main/JUDGES.md">Judges’ guide and sources</a> · <a href="Restart.html">Check a power restart</a></p></section></main>
 <footer><div class="foot"><span>Team Broll · Tatweer Environment</span><a href="index.html">All exercises</a><a href="https://github.com/Krazzioso/tatweer-environment">GitHub</a></div></footer></body></html>

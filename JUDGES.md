@@ -6,11 +6,11 @@
 
 A Liwa camp operator wants guests to see the paths between tents, dining and toilets while the dunes stay dark. We used that question with permission. In our simulation, an operator and a lighting reviewer must decide whether to accept a proposed **−5°** aim, ask for tighter installation accuracy or reconsider the layout.
 
-[Professional feedback](#how-professional-feedback-changed-broll) · [Follow-up](#follow-up-on-the-liwa-update) · [Farm photo and owner feedback](#local-collaboration) · [Novelty](#what-broll-adds-to-a-lighting-review) · [Model and data flow](#how-the-files-and-data-fit-together) · [Run the checks](#run-it-yourself)
+[Reviewer’s choice](#a-reviewer-compares-two-aims) · [Feedback and design changes](#how-professional-feedback-changed-broll) · [Farm road](#local-collaboration) · [Which record to request](#what-broll-adds-to-a-lighting-review) · [Data flow](#how-the-files-and-data-fit-together) · [Run the checks](#run-it-yourself)
 
 ## Try to make the proposed aim pass
 
-On the homepage, turn off either check. Turn it back on and switch off the other one. Switch both back on. Each cell below shows the highest vertical spill at the selected points. The example limit is **12.5 lux**.
+On the homepage, switch off either check, then restore both. Each cell shows the highest vertical spill at the selected points. The example limit is **12.5 lux**.
 
 | Places checked | Installed exactly at −5° | Allow ±5° error, from −10° to 0° |
 |---|---:|---:|
@@ -40,13 +40,13 @@ Return to the controls. Select **Whole band** with S3 included, then **±3°**. 
 
 **What to verify on site.** The reviewer saw little room for lower output. They would check the installed angle, lamp output and position of the protected boundary, then measure light at the darkest points on the path and vertical spill along the boundary. We summarised their reasoning anonymously with permission.
 
-**Team Broll’s check.** At −6.8°, a 2% drop in output lowers the path minimum from 14.26 to 13.98 lux, below the 14 lux requirement. Neither aim passes the separate ±2% output test. [See our simulator screenshot](evidence/Team-Liwa-output-check.png). We captured it in a separate run of the same example.
+**Team Broll’s check.** At −6.8°, a 2% drop in output lowers the path minimum from 14.26 to 13.98 lux, below the 14 lux requirement. Neither aim passes the separate ±2% output test. [See our screenshot](evidence/Team-Liwa-output-check.png) or [repeat the output check](https://krazzioso.github.io/tatweer-environment/Liwa.html?case=output). Select **Try −6.7°**. This is the nearest passing step. It gives a path minimum of **14.0419 lux** and a spill maximum of **12.3695 lux** across ±3° aim and ±2% output. The printable summary records both tests. Select **Return to −6.8°** before the next check.
 
 **Does the fixed view still apply?** Tap **Installed 0°**. S3 reads 14.27 lux, but that angle is outside the new range of −9.8° to −3.8°. Tap **Peak spill** at the top or **Inspect the 96 locations → Peak spill angle** to see 12.07 lux at −3.8°. The path low at that angle is 18.17 lux. The minimum across the range is 14.26 lux at −9.8°.
 
 **What would overturn the pass?** Keep the band at 200° to 215° and the aim at −6.8°. Change one assumption at a time.
 
-1. **Lamp output.** Choose **Check all aim ranges**. The main verdict assumes fixed output. A separate [sensitivity check](https://github.com/Krazzioso/tatweer-environment/blob/main/Liwa.html#L569-L586) lets all intensities vary together between 98% and 102%. With ±3° aiming error, **3 of 15** fixed-output choices survive both output extremes (−6.7°, −6.6° and −6.5°). Step up once from −6.8° to −6.7° to see the path minimum rise from 13.9778 to 14.0419 lux at 98% output. Return to −6.8°. The 2% is hypothetical.
+1. **Lamp output.** Choose **Check all aim ranges**. The main verdict assumes fixed output. A separate [sensitivity check](https://github.com/Krazzioso/tatweer-environment/blob/main/Liwa.html#L569-L586) lets all intensities vary together between 98% and 102%. With ±3° aiming error, **3 of 15** fixed-output choices survive both output extremes (−6.7°, −6.6° and −6.5°). The 2% is hypothetical.
 2. **Zero direct spill.** Under **Challenge the example**, select **I need zero direct spill**. The verdict and printable summary switch to **Hold**. The lamp meets the example cap, but 12.07 lux still lights the boundary. Discuss shielding, lamp position or operating hours. Restore **Check the proposed boundary**.
 3. **Installation error.** Switch back to **±5°**. At −6.8° the path can fall to 13.68 lux and spill can reach 13.23 lux. No aim on the dial passes.
 
@@ -92,7 +92,7 @@ Try [Liwa](https://krazzioso.github.io/tatweer-environment/Liwa.html) → **Rese
 In the [two-lamp exercise](https://krazzioso.github.io/tatweer-environment/Guide.html), the problem shows up at the edge. **Which record should we check first?** The answer depends on what the crew needs to decide. Both dimmers use whole percentages. Each lamp can deliver 3% more or less light than requested.
 
 1. **Can we keep the proposal?** In **1 Proposal**, assume the path labels are correct. With A at 69% and B off, the edge can reach 7.8177 lux as listed or 12.7926 lux reversed. Check the edge to decide whether this proposal meets the 12.5 lux cap.
-2. **Can we find a replacement after just one check?** Choose **4 Records → Make both unknown**. Now either row’s lamp labels can be reversed independently. No single pair out of 10,201 covers every possibility. The crew can select a new pair after learning the answer. Under **E · Edge**, try **As listed**, then **Reversed**. Choose **Make both unknown** and repeat for **P · Path**.
+2. **Can we find a replacement after just one check?** Open [4 Records](https://krazzioso.github.io/tatweer-environment/Guide.html?case=records) with both rows unknown. Either row’s lamp labels can be reversed independently. No single pair out of 10,201 covers every possibility. The crew can select a new pair after learning the answer. Under **E · Edge**, try **As listed**, then **Reversed**. Choose **Make both unknown** and repeat for **P · Path**.
 
 | Record verified | As listed | Reversed |
 |---|---|---|
@@ -107,7 +107,7 @@ At the highest allowed outputs, a pair chosen after checking only the path must 
 
 **When would the question change?** If one wiring swap reverses both rows together, checking either record resolves both. Confirm how the records were made before choosing which one to request.
 
-[Existing lighting tools](Broll-Tools-and-Alternatives.md) already support aiming and spill analysis. A prepared worksheet can reproduce these numbers. Broll compares what each possible answer would let the reviewer do **before anyone requests a record**. Here the edge record can settle the original proposal. The path record reveals a replacement when both labels are uncertain.
+Broll compares what each answer would let the reviewer do **before anyone requests a record**. The edge record can settle the original proposal when the path is known. Starting with both rows uncertain, the path record reveals a replacement. [How this fits alongside lighting software and worksheets](Broll-Tools-and-Alternatives.md)
 
 The [83-second film](https://krazzioso.github.io/tatweer-environment/Film.html) uses a fictional waterfront, separate from the camp. It uses the same two-lamp inputs as the Guide. For the 10.2% comparison, the path labels are known and the edge order stays unknown. Start at A 56% and B 14%, then try A 58% and B off. Choose **2 Setting → Try the film setting → Preferred**. The path lower bound stays at 15.7528 lux. The upper bound at one simulated edge point falls from 11.9686 to 10.7532 lux, a 10.2% drop. Both settings pass for either edge order. The percentage describes light at that point. It gives no estimate of energy savings.
 
