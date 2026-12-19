@@ -6,7 +6,7 @@
 
 A Liwa camp operator wants guests to see the paths between tents, dining and toilets while the dunes stay dark. We used that question with permission. In our simulation, an operator and a lighting reviewer must decide whether to accept a proposed **−5°** aim, ask for tighter installation accuracy or reconsider the layout.
 
-[Professional feedback](#how-professional-feedback-changed-broll) · [Farm photo and owner feedback](#local-collaboration) · [Novelty](#what-broll-adds-to-a-lighting-review) · [Model and data flow](#how-the-files-and-data-fit-together) · [Run the checks](#run-it-yourself)
+[Professional feedback](#how-professional-feedback-changed-broll) · [Follow-up](#follow-up-on-the-liwa-update) · [Farm photo and owner feedback](#local-collaboration) · [Novelty](#what-broll-adds-to-a-lighting-review) · [Model and data flow](#how-the-files-and-data-fit-together) · [Run the checks](#run-it-yourself)
 
 ## Try to make the proposed aim pass
 
@@ -52,7 +52,14 @@ Re-aiming reduces peak direct spill by **1.04 lux** at the same tolerance. The p
 
 We added a [96-location inspection grid](https://krazzioso.github.io/tatweer-environment/Liwa.html) and a separate continuous boundary check. Choose **Reset → Inspect the 96 locations → Installed 0° → Ground**. The data support only 48 of the 96 ground readings. The other 48 remain unknown. Neither plane measures upward emission or skyglow.
 
-These are anonymous summaries of feedback on the original simulator. [Review the changes](https://krazzioso.github.io/tatweer-environment/Evidence.html).
+### Follow-up on the Liwa update
+
+Two reviewers went through the updated Liwa example and gave us permission to summarise their feedback anonymously.
+
+- **Checking spill.** One reviewer said the ground and vertical views made spill easier to see than two readings alone. They valued the checks for aiming error and small changes in lamp output and would use Broll for preliminary outdoor lighting reviews.
+- **Planning camp paths.** The other reviewer said the example matched how they plan lighting for paths between tents, dining and toilets while keeping the dunes darker. They would use Broll in early planning discussions to check what happens if the installed angle differs from the plan.
+
+[See the changes](https://krazzioso.github.io/tatweer-environment/Evidence.html#follow-up) or [try the model](https://krazzioso.github.io/tatweer-environment/Liwa.html). The route sketch frames the planning question. The lamp calculation uses a fixed, fictional layout.
 
 ### Local collaboration
 
