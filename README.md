@@ -28,6 +28,7 @@ The **10.2% reduction** applies to the upper bound at one simulated edge point. 
 - **Professional feedback.** A lighting designer tried an earlier Broll exercise and asked when to re-aim a fixture, tighten the installation tolerance or rethink the design. His feedback on multiple fixtures and boundary spill helped shape the two-lamp exercise.
 - **Local use.** A Liwa operator described night walks and the surrounding dunes. The [camp exercise](https://krazzioso.github.io/tatweer-environment/Liwa.html) asks where darkness should start. In a separate synthetic model, widening the protected band by about 61 cm at its inner radius removes all 25 selectable aims at ±5°. The camp sketch is illustrative. The route changes the question. The lamp geometry stays fixed.
 - **Spatial coverage.** The camp exercise also compares upright and ground readings at 96 locations and marks missing data as unknown. It keeps upward light and sky brightness outside the calculation.
+- **Pole layout.** Open [the 24 m walk](https://krazzioso.github.io/tatweer-environment/Layout.html) and choose **Inspect → Try the 13 m example**. Compare **Lowest light** and **Least even**. The darkest spot gets brighter, yet the layout fails because the average rises faster. Raise the lamps from 4.5 to 5 m to meet all four illustrative limits on three grids without moving the poles. The extra output test assumes the two lamps drift together. Eye exposure and selected reference checks leave glare and site compliance unresolved.
 - **Real-user trials.** Two early testers highlighted confusing terms and the need for a drawing. We simplified the verdicts and illustrated the later model. We also recruited adults with no lighting experience for a separate four-case comparison. In 12 complete anonymous sessions the earlier Broll view and prepared worksheet each scored **4/24** for decision plus reason. On decisions alone the worksheet led **13/24 to 9/24**. [Read all counts and limitations](Comparison.md).
 - **Restart redesign.** The weakest Broll case involved a power cut. The [new exercise](https://krazzioso.github.io/tatweer-environment/Restart.html) keeps night and restart readings together. Compare 98% and 99%. A fresh user test is still needed.
 
@@ -49,8 +50,9 @@ With Node.js installed, run these checks at the repository root.
 node verify-guide.cjs
 node verify-restart.cjs
 node verify-liwa.cjs --baseline Aiming.html
+node verify-layout.cjs
 ```
 
-The checks enumerate the two-lamp choices, compare restart readings across output extremes, and test the boundary and grid against the original aiming model. They verify software behaviour. [One-lamp geometry and calculations](examples/lighting-tolerance/README.md) · [Sources and attribution](SOURCES.md) · [Licence](LICENSE)
+The checks enumerate the two-lamp choices, compare restart readings across output extremes, and test the boundary and grid against the original aiming model. The layout checks also reconstruct the light levels and test uniformity for pairs of installation errors. [Layout calculations](Layout-checks.md) · [Layout references](Layout-sources.md). These checks verify software behaviour. [One-lamp geometry and calculations](examples/lighting-tolerance/README.md) · [Sources and attribution](SOURCES.md) · [Licence](LICENSE)
 
-The one-lamp and Liwa exercises use the same preliminary BEGA-attributed photometric extract. The two-lamp exercises use invented readings. All layouts, criteria and tolerances are illustrative.
+The one-lamp and Liwa exercises use the same preliminary BEGA-attributed photometric extract. The label and restart exercises use invented readings. The pole layout uses a synthetic light distribution. All layouts, criteria and tolerances are illustrative.

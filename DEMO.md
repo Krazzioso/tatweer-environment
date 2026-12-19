@@ -26,6 +26,15 @@ The direct-light calculation and grid use preliminary fixture data. Neither repr
 
 [Open the restart exercise](https://krazzioso.github.io/tatweer-environment/Restart.html). The 55% night command stays fixed. At 98% restart the edge maximum is 12.4156 lx. At 99% it reaches 12.5423 lx and breaches the 12.5 lx cap. At 45% the path falls below its minimum. This is a separate set of lamp contributions. The previous user test used different cases.
 
+## Can the darkest spot get brighter and still fail?
+
+1. Open [the pole layout](https://krazzioso.github.io/tatweer-environment/Layout.html). Choose **Inspect → Try the 13 m example**. Both lamps stay 13 m apart at 1,950 lumens each. The optional building check is off.
+2. Choose **Lowest light**. The main grid’s dimmest point gets 4.090 lux. Divide it by the 13.551 lux average and the ratio is 0.30182. That meets the example target of 0.30.
+3. Choose **Least even**. The dimmest point moves to an end and brightens to 4.137 lux. The average climbs faster, to 13.921 lux. Now the ratio is 0.29721. Checking just the first installation would miss this failure.
+4. Choose **5 m**. Only the mounting height changes. The lowest main-grid ratio becomes 0.34561. The same poles and lamp outputs meet all four example limits on all three grids. Ask whether the mounting height can actually change.
+
+Bringing both lamp outputs up in the same proportion leaves this ratio unchanged. Check how closely the lamps match, how accurately they can be aimed and whether the real site permits that height. The [calculation record](Layout-checks.md) explains the sampled limits and the independent checks.
+
 ## The original one-lamp test
 
 **[Open the live simulator](https://krazzioso.github.io/tatweer-environment/Aiming.html)** · No account or installation required.

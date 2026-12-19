@@ -8,7 +8,7 @@ In a four-case comparison, the Broll view and a prepared worksheet each produced
 
 We recruited adults with no lighting experience. We did not independently verify participants’ backgrounds. The anonymous test presented four fictional two-lamp lighting decisions. In each case the reviewer chose whether to clear a proposal, hold it or say they were unsure, then selected a reason. Each completed session used Broll for two cases and the worksheet for the other two. There were four orders, with three completions in each. Each case appeared six times in each view.
 
-We counted all 12 completed, consented submissions in this snapshot of the four-case test. Four more starts contained no answers. A submission represents one anonymous session. We did not collect names and cannot verify unique identities or outside assistance. No one reported help. The 48 decisions are repeated observations within those sessions. The worksheet was prepared for the test. We tested only the two prepared views.
+We counted all 12 completed, consented submissions in this snapshot of the four-case test. Five more starts contained no answers. A submission represents one anonymous session. We did not collect names and cannot verify unique identities or outside assistance. No one reported help. The 48 decisions are repeated observations within those sessions. The worksheet was prepared for the test. We tested only the two prepared views.
 
 | Result | Broll | Prepared worksheet |
 |---|---:|---:|
@@ -28,4 +28,4 @@ We built a [separate restart example](https://krazzioso.github.io/tatweer-enviro
 
 ## What this covers
 
-These results belong to the P15-web-1 comparison. The earlier one-lamp trials, professional feedback, guided two-lamp example and Liwa discussion are separate. The comparison measured simulated choices, with no site measurements or environmental outcomes. The figures describe a small voluntary sample and do not establish a general advantage for either view.
+These results belong to the P15-web-1 comparison. The earlier one-lamp trials, professional feedback, guided two-lamp example, Liwa discussion and pole layout exercise are separate. The comparison measured simulated choices, with no site measurements or environmental outcomes. The figures describe a small voluntary sample and do not establish a general advantage for either view.
