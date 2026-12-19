@@ -65,7 +65,7 @@ figcaption strong{font:normal 24px/1.15 Georgia,serif;font-size:clamp(24px,2.25v
 figcaption small{margin-top:11px}
 .decision{display:grid;gap:32px;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(26px,5vw,80px);padding:25px 0 30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .decision h2{font:650 18px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI","Open Sans",Arial,"DejaVu Sans",sans-serif;letter-spacing:-.015em;color:var(--t);margin:0 0 8px}
-.decision p{font-size:16px}.decision p+p{margin-top:12px}
+.decision a.replay{color:var(--t);font-weight:650}.decision a.replay:hover{color:var(--a)}.decision p{font-size:16px}.decision p+p{margin-top:12px}
 details{margin-top:5px}
 summary{color:var(--a);font-size:15px;font-weight:650;cursor:pointer;min-height:46px;padding:12px 0}
 summary:hover{text-decoration:underline;text-underline-offset:4px}
@@ -242,8 +242,8 @@ nav .length{margin-left:5px}
 <div>
 <div class="k">Al Dhafra · One-lamp simulation</div>
 <h1 id="liwa">Where should light <em>stop <span style="white-space:nowrap">in Liwa?</span></em></h1>
-<p class="lead">A camp operator wants lit paths and dark dunes. At <b>−5°</b>, all three points pass. What if the crew misses by <b>5°</b>?</p>
-<p class="cue demoCue"><b>Turn off either check.</b> Then restore both.</p>
+<p class="lead">A camp operator wants lit paths and dark dunes. With ±5° of aiming error, checking <b>about 61 cm farther</b> rules out <b>all 25 passing aims</b>.</p>
+<p class="cue demoCue"><b>Try it with and without S3.</b> The lamp stays put.</p>
 </div>
 <figure>
 <svg class="camp" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 232" role="img" aria-label="Illustration of a winding camp path between lit tents and dark dunes. The readings below use a separate fictional lamp layout.">
@@ -307,7 +307,7 @@ nav .length{margin-left:5px}
 <g fill="none" stroke="#40544e" stroke-width="1.3" stroke-linecap="round"><path d="M129 211l-9-12m9 12-2-18m2 18 8-14m-8 14 12-7M475 196l-7-10m7 10 4-15m-4 15 8-7M492 189l-2-11m2 11 7-9"/></g>
 </svg>
 <figcaption class="probe">
-<strong id="probeTitle">Would you accept this aim?</strong>
+<strong id="probeTitle">Would you accept a <span style="font-family:Georgia,DejaVu Serif,DejaVu Sans,serif;white-space:nowrap">−5°</span> aim?</strong>
 <div role="group" aria-labelledby="probeTitle">
 <input type="checkbox" class="sr" id="drift" checked aria-controls="spotResult"><label for="drift">Allow ±5° error</label><input type="checkbox" class="sr" id="third" checked aria-controls="spotResult"><label for="third">Include S3</label>
 <div class="result" id="spotResult" aria-live="polite" aria-atomic="true">
@@ -322,16 +322,16 @@ nav .length{margin-left:5px}
 </figure>
 <div class="launch">
 <a class="cta" id="start" href="Liwa.html" aria-describedby="first">Start with Liwa <span aria-hidden="true">→</span></a>
-<p class="cue" id="first">The simulator starts with two points. Choose <b>Include S3 → As aimed → Peak spill</b>. The S3 reading jumps from <b>11.37 to 14.27 lux</b>.</p>
+<p class="cue" id="first">Choose <b>Include S3 → As aimed → Peak spill</b> to see the reading go from <b>11.37 to 14.27 lux</b>.</p>
 </div>
 </section>
 <section class="decision" aria-label="How to challenge the Liwa result">
 <div><h2>Can the crew just turn the lamp?</h2>
 <p>At fixed output, the angles that meet both the path minimum and the spill cap span just <b>7.47°</b>. A crew working to ±5° needs <b>10°</b>. Turning the lamp alone cannot close that gap.</p>
-<p><b>Where should the crew check?</b> Aiming at −5° with ±5° error can put the lamp at 0°. That is where S3 fails. Mark the full boundary before choosing the aim.</p></div>
+<p>At −5° the plan passes. A 5° error can put the lamp at 0°, where S3 gets too much light. Mark the boundary before choosing the aim.</p></div>
 <div><h2>What if the crew can hold ±3°?</h2>
-<p>Keep S3 included. Choose <b>Whole band → ±3°</b>. Fifteen aims pass. Choose <b>Try -6.8° in the model</b>. The path clears its minimum by 0.26 lux. A 2% drop in light output erases that margin.</p>
-<p><b>Does a pass mean dark dunes?</b> The cap permits some light. Under <b>Challenge the example</b>, select <b>I need zero direct spill</b>. The printable verdict switches to <b>Hold</b>.</p>
+<p>Fifteen aims work across the full band at fixed output. Let lamp output vary by ±2% and <b>three remain</b>. <a class="replay" href="Liwa.html?case=output">Compare −6.8° and −6.7°</a>.</p>
+<p>If the operator needs <b>zero direct spill</b>, the 12.5 lux cap is the wrong test. Choose that requirement and Broll puts the decision on hold.</p>
 <details id="tolerance">
 <summary>Compare both tolerances at −6.8°</summary>
 <table>
@@ -398,13 +398,13 @@ nav .length{margin-left:5px}
 <section class="tools" aria-labelledby="more">
 <h2 id="more">What else could change the decision?</h2>
 <div class="links">
-<a href="Guide.html"><span>Which record should I check first?<small>In 4 Records, look for a replacement setting. Test each row alone. Choose Make both unknown between trials.</small></span></a>
+<a href="Guide.html?case=records"><span>Which record should I check first?<small>The proposal can fail at the edge. To find a replacement, try checking the path first.</small></span></a>
 <a href="Restart.html"><span>What happens when power returns?<small>Compare 98% and 99% at restart.</small></span></a>
-<a href="Aiming.html"><span>How far can one lamp turn?<small>Try −5° in the original aiming exercise.</small></span></a>
-<a href="Layout.html"><span>Can a brighter path be less even?<small>Starts at 14 m spacing. Choose Inspect → Try the 13 m example.</small></span></a>
+<a href="Aiming.html"><span>Can I check the numbers?<small>Compare the −5° plan with the worksheet in the original exercise.</small></span></a>
+<a href="Layout.html"><span>Can a taller pole solve a distance problem?<small>Try the 13 m example. Does a 5 m pole meet the 5 m building-distance check?</small></span></a>
 </div>
 </section>
 </main>
-<footer><span>Team Broll · Tatweer Environment<br>Illustrative layouts and limits. No site approval or measured savings.</span><div><a href="Evidence.html">Evidence</a><a href="https://github.com/Krazzioso/tatweer-environment/blob/main/JUDGES.md">Judges’ guide</a><a href="https://github.com/Krazzioso/tatweer-environment">GitHub</a></div></footer>
+<footer><span>Team Broll · Tatweer Environment<br>Simulated layouts · Direct light · Illustrative limits</span><div><a href="Evidence.html">Evidence</a><a href="https://github.com/Krazzioso/tatweer-environment/blob/main/JUDGES.md">Judges’ guide</a><a href="https://github.com/Krazzioso/tatweer-environment">GitHub</a></div></footer>
 </body>
 </html>

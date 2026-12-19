@@ -350,6 +350,6 @@ $('a').oninput=$('b').oninput=()=>preview(test(+$('a').value,+$('b').value));
 $('bothUnknown').onclick=()=>{p=e=0;records()};
 $('back').onclick=()=>go(0);
 $('reset').onclick=()=>{p=e=0;$('math').open=false;$('wrongDetail').open=false;go(0)};
-rowControls();comparePathLists();go(0,false);
+rowControls();comparePathLists();go(window.location && window.location.search==='?case=records' ? 3 : 0,false);
 </script>
 </body></html>
