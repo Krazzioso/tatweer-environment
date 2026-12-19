@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Broll · Pole spacing on a desert walk</title>
+<!--
+MIT License
+
+Copyright (c) 2026 Team Broll
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Scope: For this repository, "Software" means only Team Broll's original
+outdoor-lighting simulator code and its original calculation code. This
+license does not cover third-party materials, including any photometric data
+or extracts, even when embedded alongside the code, or data and extracts
+from published studies. See SOURCES.md for their provenance. No rights in
+third-party materials are granted by this license.
+
+-->
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#071b22;--panel:#102c34;--ink:#fff9e9;--muted:#b6cece;--mint:#a2ebd3;--amber:#ffd18c;--line:#32505a;--rose:#ffb397}
+body{margin:0;background:radial-gradient(ellipse at 29% 12%,#154149,transparent 660px),var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1160px,92%);margin:auto}
+header,footer,.row,.brand,.actions,.buttons{display:flex;align-items:center;gap:10px;justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:24px;font-weight:750;letter-spacing:-1px}
+.brand span{font-size:14px;letter-spacing:0;border-left:1px solid #4f696e;padding-left:12px;color:var(--muted);font-weight:500}
+.brand svg{width:31px}
+h1,h2,h3,p,figure,fieldset{margin:0}h1{font:normal clamp(40px,4.9vw,65px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:8px 0 13px;text-wrap:balance}
+h1 em,.gold{color:var(--amber)}
+h2,h3{line-height:1.2;letter-spacing:-.03em}h2{font-size:23px}h3{font-size:18px}
+p,small,footer,.fine{color:var(--muted)}p{margin-top:7px}
+small,footer,.fine{font-size:14px}.k{font-size:12px;font-weight:720;color:var(--mint);text-transform:uppercase;letter-spacing:.14em}
+button,select,input,summary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;max-width:100%}
+button,select,input[type=text]{min-height:45px;padding:9px 13px;border:1px solid #47666f;border-radius:10px;background:#132f39;font-size:15px;font-weight:630}
+select,input[type=text]{width:100%;font-size:16px;font-weight:500;margin-top:6px}
+input[type=text]{cursor:text}
+input[aria-invalid=true]{border:2px solid var(--rose)}
+input[type=range]{width:100%;margin:2px 0 0;min-height:36px;accent-color:var(--amber)}
+button[aria-pressed=true],button.primary{background:var(--amber);border-color:var(--amber);color:#182a30}
+button:hover,select:hover{border-color:#fff}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+[hidden]{display:none!important}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,3.4vw,54px);align-items:start;padding:28px 0 16px}
+.hero>*{min-width:0}.lead{grid-column:1;grid-row:1}
+.visual{grid-column:1;grid-row:2;border:1px solid var(--line);border-radius:20px;background:#0a222b;overflow:hidden}
+.match{grid-column:2;grid-row:1/3;align-self:center}
+svg{display:block;width:100%}
+svg text{font:600 17px system-ui,sans-serif;fill:#fff7dc;paint-order:stroke;stroke:#0c2730;stroke-width:4;stroke-linejoin:round}
+.visual figcaption{padding:9px 15px 13px;font-size:14px;color:#c2d6d6}
+.buttons{margin:12px 0;gap:7px}.buttons button{flex:1;min-width:0;padding-inline:5px}
+.verdict{border-left:4px solid var(--mint);background:#103d3e;border-radius:13px;padding:14px 17px;margin:12px 0}
+.verdict.bad{background:#422c2b;border-color:var(--rose)}.verdict.hold{background:#27404b;border-color:var(--amber)}
+.verdict p{font-size:15px;color:#ebf1ed}.verdict h2{font-size:22px}
+.board{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch;font-size:15px}
+.board>*{display:flex;justify-content:flex-end;flex-direction:column;align-items:flex-end;text-align:right;padding:9px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;min-width:0}
+.board>:nth-child(3n+1){align-items:start;text-align:left;padding-left:0}
+.board>:nth-child(3n+3){background:#133641;padding-right:9px}
+.board b{font-weight:690}.board small{font-size:13px}.good{color:var(--mint)}.warn{color:var(--rose)}
+.actions{flex-wrap:wrap;justify-content:start;margin-top:14px}
+details,article{border-radius:16px;border:1px solid var(--line);background:var(--panel);margin:13px 0;min-width:0;padding:18px 21px}
+summary{padding:9px 0;font-size:18px;font-weight:680;min-height:46px;line-height:1.4}
+details[open] summary{color:var(--amber);margin-bottom:10px}
+.flex{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields>*{min-width:0}
+label{font-size:15px;font-weight:610;display:block}
+.rule{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+footer{padding:15px 0 35px;flex-wrap:wrap}
+a{color:var(--mint)}.copy{white-space:pre-line;color:#ecf4eb;user-select:text}
+#compare,#decision{scroll-margin:10px}
+@media(max-width:820px){main,header,footer{width:min(94%,600px)}.hero,.flex{display:flex;flex-direction:column;align-items:stretch;gap:14px}.hero{padding:17px 0 4px}.match{align-self:stretch}.brand{font-size:21px;gap:7px}.brand span{font-size:13px;padding-left:8px}.brand svg{width:27px}header{padding:8px 0}h1{font-size:clamp(32px,8.9vw,46px);margin:5px 0 9px}.lead p{font-size:15px}.buttons{gap:5px;margin:8px 0}.buttons button{font-size:14px}.verdict{margin:10px 0;padding:12px}.verdict h2{font-size:20px}.visual figcaption{padding:6px 12px 10px}.board{font-size:14px}.board>*{padding:7px 4px}.board>:nth-child(3n+3){padding-right:6px}details,article{padding:10px 14px}.fields{gap:11px}.row{gap:6px}.actions{gap:7px}svg text{font-size:20px}}
+@media(max-width:360px){.board{grid-template-columns:1.16fr 1fr 1fr;font-size:13px}.board small{font-size:12px}.brand span{font-size:12px}button{font-size:14px;padding-inline:9px}.buttons button{font-size:13px}details,article{padding-inline:11px}}
+@media print{body{background:white;color:#102b30}header,.hero,details,footer,button,.actions,#preview{display:none!important}article{background:white;border:none}.copy{color:black}}
+.live{background:#092128;border-radius:12px;padding:12px 14px;font-weight:600;color:var(--mint);margin-top:13px;line-height:1.45}
+#gridReport{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+#gridReport div,#witnesses div{background:#0b222c;padding:12px 15px;margin:8px 0;border-radius:11px;overflow-wrap:anywhere}
+#gridReport p,#witnesses p{font-size:14px}
+#plot{background:#071b22;border-radius:12px;margin:13px 0 5px}
+#usePower,#explain13{margin-top:10px}
+#challenge{margin-top:9px}article label{margin-top:14px}
+@media(max-width:820px){#gridReport{display:block}.actions button{padding:9px 12px}.hero{gap:12px}.board>*{overflow-wrap:normal}#gridReport div{padding:10px}}
+@media(max-width:370px){.actions{gap:6px}.actions button{font-size:13px;padding:9px}.board>*{overflow-wrap:anywhere}}
+@media print{article .flex>div:first-child{display:none}.flex{display:block}}
+
+#eyePlan{max-width:600px;background:#08212b;border-radius:12px;margin:0 auto 14px}
+#syntax{margin-top:10px}
+#sweep:disabled{opacity:.6;cursor:default}
+#layout,#view,#criteria,#evidence{scroll-margin:8px}
+@media(max-width:440px){.board b{font-size:13px}.board>*{overflow-wrap:anywhere}.fields>.field>.row{display:block}.fields>.field>.row b{display:block}}
+
+.stepper{display:flex;gap:5px}.stepper button{font-size:13px;flex:1;min-width:0;padding-inline:1px}
+.stepper button:disabled{opacity:.55}
+#layoutFields{align-items:start}
+#trial,#stressRead,#scanRead,#exposure,#liveCriteria,#liveLayout{overflow-wrap:anywhere}
+
+#joint{margin-top:20px}
+#ranges>div{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:10px 0}
+#ranges b{min-width:56px}
+#ranges>div:first-child{margin-top:10px}
+#ranges button{font-size:14px}
+@media(max-width:600px){#ranges>div{display:grid;grid-template-columns:1fr}#ranges button{text-align:left}}
+
+
+#story{background:#0b222c;border-radius:13px;border:1px solid #36515b;padding:16px;margin:0 0 18px}
+#story h3{font:normal clamp(23px,3.2vw,32px)/1.14 Georgia,serif;margin:6px 0}
+#load13{margin-top:12px}
+#storyActions{margin-top:12px}
+#lesson{max-width:780px}
+.pairChoices,.knobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.pairChoices button{display:flex;flex-direction:column;text-align:left;align-items:stretch;gap:2px;min-width:0;background:#122f39;padding:12px;color:var(--ink);font-weight:500;overflow-wrap:anywhere}
+.pairChoices button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--amber);background:#193945}
+.pairChoices svg{width:100%;margin:4px 0}
+.pairChoices strong{font-size:1.15em;line-height:1.35;margin-top:5px}
+#reason13{color:var(--ink)}
+#result13{border-left:3px solid var(--amber);padding-left:11px;color:var(--ink);font-weight:650}
+.knobs{grid-template-columns:2fr 3fr;font-size:14px;margin-bottom:4px}
+.knobs .buttons{margin:5px 0;gap:5px}
+.knobs button{padding:8px 4px}
+#story [aria-pressed=true]:focus-visible{outline:3px solid white}
+@media(max-width:540px){
+ #story{padding:12px}
+ .pairChoices{gap:6px}
+ .pairChoices button{font-size:14px;padding:9px}
+ .knobs{display:block}
+ .knobs>div{display:grid;grid-template-columns:29% minmax(0,1fr);align-items:center;gap:6px}
+ .knobs b{font-size:13px;line-height:1.2}
+ .knobs .buttons{margin:3px 0}
+ #reason13,#result13{font-size:15px}
+}
+@media(max-width:360px){#story{padding:9px}.pairChoices button{font-size:13px;padding:7px 5px}.knobs button{font-size:13px}}
+</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#a2ebd3"/><path d="M8 26 15 9h6l7 17h-6l-4-11-4 11z" fill="#122c34"/><circle cx="18" cy="25" r="2.4" fill="#122c34"/></svg>Broll<span>Al Dhafra · Layout lab</span></div><button id="reset">Reset</button></header>
+<main><noscript>This offline calculation needs JavaScript. No layout result is available.</noscript>
+<div class="hero">
+<div class="lead"><div class="k">Fictional camp · two poles</div><h1>Where does the <em>dark spot</em> move?</h1><p>Two lamps. One 24 m walk. A brighter average can hide a darker end.</p></div>
+<figure class="visual"><svg viewBox="0 0 520 324" role="img" aria-labelledby="sceneTitle"><title id="sceneTitle">Scaled pole elevation above a plan strip showing the darkest path sample.</title>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081a2c"/><stop offset=".62" stop-color="#21606c"/><stop offset="1" stop-color="#ec9a68"/></linearGradient>
+<linearGradient id="light" x2="0" y2="1"><stop stop-color="#ffe09b" stop-opacity=".73"/><stop offset="1" stop-color="#e08c4a" stop-opacity=".04"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ffe2ae" stop-opacity=".81"/><stop offset="1" stop-color="#ffb561" stop-opacity="0"/></radialGradient>
+<g id="tent"><path d="M0 0L19-28 46-24 66 0Z" fill="#142f37"/><path d="M0 0L19-28 39 0Z" fill="#37606a"/><path d="M11 0 19-21 27 0Z" fill="#ecae6b"/><path d="M-8 0 19-29 46 0M45-24 73 0" fill="none" stroke="#0c2630" stroke-width="2"/></g>
+</defs>
+<rect width="520" height="200" fill="url(#sky)"/>
+<path fill="#ffeac2" d="M417 22a16 16 0 1 0 15 22 17 17 0 0 1-15-22Z"/>
+<path stroke="#fff0cc" stroke-width="2" stroke-linecap="round" d="M25 59h.3M32 14h.4M84 46h.3M214 32h.3M255 68h.3M294 13h.3M379 21h.3M449 67h.3M487 34h.3M159 16h.3M179 79h.4M216 91h.3M329 49h.3M66 88h.3"/>
+<path fill="#976e60" d="M0 111Q55 147 108 127T219 138Q269 155 364 122T520 102V200H0Z"/>
+<path fill="#645158" d="M0 106Q80 144 122 131T219 138Q120 150 87 174L0 190ZM520 101Q436 96 371 121Q452 119 495 157L520 163Z"/>
+<path fill="#294453" d="M0 136Q109 169 190 155T350 149Q414 169 520 133V200H0Z"/>
+<path fill="#112e39" d="M0 164Q67 146 172 172T350 172Q453 153 520 181V205H0Z"/>
+<use href="#tent" transform="translate(5 181) scale(.86)"/><use href="#tent" transform="translate(449 187) scale(.96)"/>
+<path fill="#0c222d" d="M0 178Q110 202 252 188T520 184V206H0Z"/>
+<path stroke="#719393" stroke-width="2" d="M0 200H520"/>
+<g id="poles"></g><g id="measure"></g>
+<rect x="44" y="244" width="432" height="36" fill="#11333b"/>
+<g id="heat" shape-rendering="crispEdges"></g><path d="M44 244H476V280H44Z" fill="none" stroke="#adc8c9"/>
+<g id="marker"></g>
+<text x="44" y="310" text-anchor="start">Start</text><text x="260" y="310" text-anchor="middle">12 m · middle</text><text x="476" y="310" text-anchor="end">24 m</text>
+</svg><figcaption id="caption"></figcaption></figure>
+<div class="match" id="compare" tabindex="-1">
+<div class="row"><b>Distance between poles</b><span id="gap" class="gold"></span></div>
+<div class="buttons"><button id="s12">12 m</button><button id="s14">14 m</button><button id="s16">16 m</button></div>
+<div class="verdict" id="decision" role="status"><h2 id="headline"></h2><p id="why"></p></div>
+<div class="board" id="board"></div><p class="fine" id="context"></p>
+<div class="actions"><button class="primary" id="edit">Adjust layout</button><button id="look">Eye view</button><button id="basis">Criteria</button><button id="inspect">Inspect</button></div>
+</div></div>
+<details id="layout"><summary>Geometry and light output</summary><div class="fields" id="layoutFields"></div>
+<p class="fine">Changing a tolerance here only changes the model. Verify the achievable error on site. The 12 m comparison uses the same height, output, boundary and aiming assumptions. Two identical synthetic lamps face across the walk at 0°. Positive yaw turns each toward the middle. Height changes keep that angle fixed.</p>
+<div class="live" id="liveLayout" role="status"></div>
+<div class="actions"><button id="wide">Try ±15° error</button><button id="rescue">Try ±14° error</button><button id="tight">Restore ±8°</button><button id="return">See comparison</button></div>
+<div class="rule"><h3>Can output alone fix it?</h3><p id="trial"></p><button id="explain13" hidden>Inspect a 13 m example</button><button id="usePower" hidden></button><p class="fine" id="stressRead"></p></div>
+<div class="rule"><h3>What if the pole positions can move?</h3><p>Try 33 spacings from 6 to 22 m, every 0.5 m. Keep the other settings and test all three grids.</p><div class="actions"><button id="sweep" class="primary">Check all spacings</button><button id="wallAlt">Add 5 m check</button></div><p id="scanRead" role="status"></p><div id="choices" class="actions"></div>
+<div id="joint" hidden><h3>If output can change too</h3><p id="jointRead"></p><div id="ranges"></div><p class="fine">Each button sets the spacing and nearest listed output. All three grids must agree. The second range also allows ±1% common drift. Commands are in 10 lm steps per lamp. This extra test leaves the main comparison unchanged.</p></div></div></details>
+<details id="view"><summary>What reaches a walker’s eyes?</summary><svg id="eyePlan" viewBox="0 0 500 132" role="img" aria-label="Scale plan of walker and two poles. Arrow shows direction of view."></svg><div class="fields" id="eyeFields"></div>
+<div class="buttons"><button id="east">Walk toward 24 m</button><button id="west">Turn toward 0 m</button></div><p id="exposure"></p><p id="sourcesEye"></p><p class="fine">A and B are nominal contributions at the observer. The maximum uses the worst allowed pair for this direction only. A lamp behind the face contributes zero to this front plane. Peripheral glare may still matter.</p><p><b>Formal glare rating unassessed.</b> Front-facing vertical illuminance in lux is an exposure check. A horizontal gaze lies outside the below-eye scope of CIE 112. We lack background luminance, angular source size and luminance, and a validated observer protocol.</p></details>
+<details id="criteria"><summary>Which criteria apply?</summary>
+<label>Choose a comparison<select id="profile"><option value="walk">Guest walk · editable example</option><option value="us">US walkway · FHWA example</option><option value="zone">Public realm · Estidama LZ1</option><option value="access">Access path · Sahel reference</option></select></label>
+<div class="fields rule" id="limits"><label>Average ≥ lx<input id="avg" type="text" inputmode="decimal" autocomplete="off"></label><label>Minimum ≥ lx<input id="min" type="text" inputmode="decimal" autocomplete="off"></label><label>U₀ ≥ ratio (0–1)<input id="u" type="text" inputmode="decimal" autocomplete="off"></label><label>Spill ≤ lx<input id="cap" type="text" inputmode="decimal" autocomplete="off"></label></div><p class="fine" id="syntax">Lux limits 0–1,000. U₀ from 0 to 1. Use a decimal point and up to four decimal places.</p><p id="profileText"></p><div class="live" id="liveCriteria" role="status"></div>
+<div class="rule"><h3>Where are the buildings?</h3><p id="place"></p><div class="actions"><button id="wall">Add 5 m check</button><button id="backBoard">See comparison</button></div></div>
+<p class="fine">DMT’s policy covers Al Dhafra. The optional 5 m limit concerns distance from a building, independent of mounting height. Confirm land allocation, public access, current conditions and any exemptions. Cover, colour temperature, sensors and curfew remain unassessed. No private camp lux requirement is assumed.</p></details>
+<details id="evidence"><summary>Inspect one installed state</summary>
+<section id="story" aria-labelledby="storyTitle">
+<div class="k">13 m example · guest walk</div>
+<h3 id="storyTitle">Can a brighter low point still fail?</h3>
+<div id="invitation">
+<p id="intro13" class="fine">Compare two installations, then raise both lamps at the same spacing. This loads the example limits with no building filter. You can restore your previous inputs.</p>
+<button id="load13" aria-describedby="intro13" class="primary">Try the 13 m example</button>
+</div>
+<div id="lesson" hidden>
+<p class="fine">1,950 lm each · yaw −10° · line at y = 4 m. Select an error pair to see its plot below. Each ring marks a low point on the 0.5 m grid.</p>
+<div class="pairChoices" role="group" aria-label="Compare installed pairs">
+<button id="byFloor" aria-controls="plot pair stationRead"></button>
+<button id="byRatio" aria-controls="plot pair stationRead"></button>
+</div>
+<p id="reason13"></p>
+<div class="knobs">
+<div><b id="mountTitle">Height</b><div class="buttons" role="group" aria-labelledby="mountTitle"><button id="lower13">4.5 m</button><button id="raise13">5 m</button></div></div>
+<div><b id="yawTitle">Assumed yaw error</b><div class="buttons" role="group" aria-labelledby="yawTitle"><button id="ten13">±10°</button><button id="nine13">±9°</button><button id="eight13">±8°</button></div></div>
+</div>
+<p id="result13" role="status"></p>
+<p class="fine">Changing the error here changes an assumption. Verify each installed angle and measurement uncertainty before relying on a tighter bound.</p>
+</div>
+<div id="storyActions" class="actions" hidden><button id="compare13">See comparison</button><button id="undo13">Restore previous inputs</button></div>
+</section>
+<div class="flex">
+<div><label>Pair of installed yaw errors<select id="statePick"><option value="low">Lowest path sample</option><option value="mean">Lowest average</option><option value="ratio">Lowest uniformity</option><option value="peak">Highest upright spill</option><option value="zero">Nominal · no error</option></select></label>
+<p id="pair" role="status"></p>
+<svg id="plot" role="img" aria-label="Path minimum across width and upright spill along the 24 metre walk at one error pair" viewBox="0 0 500 185"></svg>
+<p class="fine">Solid · lowest maintained ground light across the width. Dashed · initial upright spill. One physical pair for both lines. Segments connect samples only.</p>
+<label class="rule"><span class="row">Station from start <b id="stationValue"></b></span><input id="station" type="range" min="0" max="24" step=".5" value="12"></label>
+<p id="stationRead"></p></div><div><h3>What controls the decision?</h3>
+<p id="endRead"></p><div id="witnesses"></div>
+<p class="fine">Worst rows can occur at different installed angles. U₀ always uses the minimum and average from one shared pair. Where points tie, one of them is marked.</p></div></div>
+</details>
+<details id="sensitivity"><summary>Does the grid change the answer?</summary><p>Test the trial on the same 24 × 2 m walk. All three grids retain the ends and both sides. The shifted grid offsets interior samples by 0.25 m. Coordinates use metres from the start and lateral metres from the centre.</p>
+<div id="gridReport"></div><p class="fine">Each average uses trapezoidal area weights, including half strips at the edges and shorter intervals on the shifted grid. Boundary samples use the same longitudinal stations. Agreement does not prove the spaces between points.</p>
+<button id="stress">Try a near-limit example</button><p class="fine">Restores the opening example with one change. The upright spill cap is 12.24 lx.</p></details>
+<details id="modelInfo"><summary>How it works · sources and limits</summary>
+<div class="flex"><div>
+<h3>Two synthetic lamps, no repeating poles</h3>
+<p>Station x runs from 0 to 24 m. The level path spans y = −1 to +1 m. A and B are centred on x = 12 m at y = −1.5 m. Their heads stay level with the ground. Both move equally when spacing changes. No neighbouring lamps, reflections, obstruction or background are counted.</p>
+<p>At a ray with unit components u along the lamp’s chosen horizontal heading and w down, intensity in candela is (lumens / π) × w × (1 + 0.9u) for w &gt; 0, zero elsewhere. Its integral is the selected lamp flux. This is an analytical test distribution with no measured fixture behind it.</p>
+<p>At each receiver we add both intensities times the front-facing incidence cosine divided by distance squared. Ground at z = 0 faces up and uses an assumed 0.80 maintenance factor. The spill line faces the lamps along −y at z = 1.5 m and uses initial output. The eye plane at y = 0 is initial and faces along the walk. No eye threshold enters the decision.</p></div>
+<div><h3>Full yaw range, sampled locations</h3>
+<p>The two yaw errors vary independently over the full stated range. Every reading is a sum of a constant and one sine and cosine per lamp. Check endpoints and interior stationary angles for each. For U₀, minimize each point minus a trial ratio times the area mean, updating the ratio with the same pair until it converges. No claim is made between spatial samples.</p>
+<p>Check actual photometry, controls, maintenance, mounting accuracy, surfaces, sightlines and protected receptors before using any real criteria. Only the fictional model is evaluated. Neither skyglow nor ecological impact is predicted.</p>
+<p>Method references include CIE S 017:2020 §17-25-104, CIE 112:1994 scope and FHWA Pedestrian Lighting Primer (2022) p.14. Criteria and their editions appear under <b>Which criteria apply?</b> The accompanying source record gives full references. No correspondence or site data is required.</p>
+</div></div></details>
+<article><div class="flex"><div><h2>Challenge the example</h2><label>Evidence or constraint<select id="challenge"><option value="demo">Fictional exercise only</option><option value="fixed">Poles cannot move</option><option value="optics">Real lamp data missing</option><option value="line">Protected boundary unknown</option><option value="unknown">Site criteria unresolved</option></select></label><p id="hold"></p></div><div><h2>Review note</h2><p id="note" class="copy"></p><div class="actions"><button id="print">Print note</button><button id="select">Select text</button></div></div></div></article>
+</main><footer><span>Team Broll · Offline example</span><span>No site measurements, safety finding or approval.</span></footer>
+<script id="model">
+'use strict';
+// Coordinates in metres. Origin at walk centre. Angles in degrees, offsets mirror inward.
+const RAD=Math.PI/180,MF=0.8,K=0.9;
+const base={h:5,s:14,lm:2000,aim:0,err:8,edge:4};
+const dot=(c,d)=>c[0]+c[1]*Math.cos(d*RAD)+c[2]*Math.sin(d*RAD);
+function axes(p,side,x,y,z,n){
+ const X=x+side*p.s/2,Y=y+1.5,Z=p.h-z,D=Math.hypot(X,Y,Z);
+ if(!Number.isFinite(D)||Z<=0||!D)return null;
+ const inc=Math.max(0,(-X*n[0]-Y*n[1]+Z*n[2])/D);
+ const a=p.lm/Math.PI*(Z/D)*inc/(D*D),u=side*X/D,v=Y/D;
+ const si=Math.sin(p.aim*RAD),co=Math.cos(p.aim*RAD);
+ return [a,a*K*(u*si+v*co),a*K*(u*co-v*si)];
+}
+function point(p,x,y,z,n){
+ const a=axes(p,1,x,y,z,n),b=axes(p,-1,x,y,z,n);
+ if(!a||!b)throw Error('Missing ray');
+ return {x,y,z,a,b};
+}
+const value=(r,a,b)=>dot(r.a,a)+dot(r.b,b);
+function angle(c,t,sign){
+ if(t===0)return 0;
+ const v=Math.atan2(sign*c[2],sign*c[1])/RAD;
+ if(v>=-t&&v<=t)return v;
+ return c[2]*sign<0?-t:t;
+}
+function worst(r,t,sign=-1){
+ const a=angle(r.a,t,sign),b=angle(r.b,t,sign);
+ return {v:value(r,a,b),a,b,x:r.x,y:r.y};
+}
+function axis(r,mode){
+ const step=mode==='fine'?.25:.5,arr=[-r];
+ for(let x=-r+(mode==='shift'?.25:step);x<r;x+=step)arr.push(x);
+ arr.push(r);
+ return arr.map((x,i)=>[x,((arr[i+1]??x)-(arr[i-1]??x))/(4*r)]);
+}
+function geometry(p,mode){
+ const xs=axis(12,mode),ys=axis(1,mode),ground=[],boundary=[],avg={a:[0,0,0],b:[0,0,0]};
+ for(const [x,wx] of xs){
+  boundary.push(point(p,x,p.edge,1.5,[0,-1,0]));
+  for(const [y,wy] of ys){
+   const r=point(p,x,y,0,[0,0,1]);r.w=wx*wy;ground.push(r);
+   for(const k of ['a','b'])for(let i=0;i<3;i++)avg[k][i]+=r.w*r[k][i];
+  }
+ }
+ return {xs,ys,ground,boundary,avg};
+}
+function diff(r,m,q){return [r[0]-q*m[0],r[1]-q*m[1],r[2]-q*m[2]]}
+// Fractional minimisation. Each candidate minimises E_i - q E_avg
+// over both independent installed angles and all sampled receivers.
+function uniform(g,t){
+ if(worst(g.avg,t).v<=0)return null;
+ let q=1;
+ for(let iter=0;iter<28;iter++){
+  let best=null;
+  for(const r of g.ground){
+   const a=angle(diff(r.a,g.avg.a,q),t,-1),b=angle(diff(r.b,g.avg.b,q),t,-1);
+   const e=value(r,a,b),mean=value(g.avg,a,b),gap=e-q*mean;
+   if(!best||gap<best.gap)best={a,b,gap,v:e/mean,e,mean,x:r.x,y:r.y};
+  }
+  if(Math.abs(best.v-q)<1e-13)return best;
+  q=best.v;
+ }
+ throw Error('Ratio unresolved');
+}
+function minimum(points,t,sign=-1){
+ let w=null;
+ for(const r of points){const h=worst(r,t,sign);if(!w||sign*h.v>sign*w.v)w=h}
+ return w;
+}
+function visible(p,x,side){
+ const dx=x+side*p.s/2,dy=p.edge+1.5,dz=p.h-1.5,d=Math.hypot(dx,dy,dz);
+ const c=axes(p,side,x,p.edge,1.5,[-dx/d,-dy/d,dz/d]);
+ return dot(c,angle(c,p.err,1))*d*d/1000;
+}
+function solve(p,mode='normal'){
+ if(!['normal','fine','shift'].includes(mode)||Object.entries({h:[3,9],s:[6,22],lm:[0,20000],aim:[-60,60],err:[0,20],edge:[2,10]}).some(([k,[a,b]])=>!Number.isFinite(p[k])||p[k]<a||p[k]>b))throw Error('Invalid geometry');
+ const g=geometry(p,mode),t=p.err;
+ const low=minimum(g.ground,t),mean=worst(g.avg,t),peak=minimum(g.boundary,t,1);
+ const ratio=uniform(g,t),mid=minimum(g.ground.filter(r=>Math.abs(r.x)<=p.s/2),t);
+ const ends=minimum(g.ground.filter(r=>Math.abs(r.x)===12),t);
+ const horizontal=minimum(g.xs.map(([x])=>point(p,x,p.edge,0,[0,0,1])),t,1);
+ const place=12-p.s/2;
+ return {p,mode,g,low,mid,ends,mean,ratio,peak,place,horizontal,
+  floor:low.v*MF,average:mean.v*MF,u:ratio?.v??null,spill:peak.v};
+}
+function state(d,a,b){
+ const v=r=>value(r,a,b),g=d.g;
+ const rows=g.ground.map(r=>({x:r.x,y:r.y,v:v(r)*MF}));
+ const dark=rows.reduce((x,y)=>y.v<x.v?y:x),mean=v(g.avg)*MF;
+ const edge=Math.max(...g.boundary.map(v));
+ return {a,b,dark,mean,edge,u:mean>0?dark.v/mean:null,rows};
+}
+function eye(p,x,z,dir,a,b){
+ if(![1,-1].includes(dir)||!Number.isFinite(x+z)||Math.abs(x)>12||z<1||z>1.8)throw Error('Invalid observer');
+ const r=point(p,x,0,z,[dir,0,0]);
+ const lamps=[1,-1].map((side,i)=>{
+  const dx=-side*p.s/2-x,dist=Math.hypot(dx,1.5,p.h-z),cos=dir*dx/dist;
+  return {v:i?dot(r.b,b):dot(r.a,a),angle:Math.acos(cos)/RAD,front:cos>0,dist};
+ });
+ const w=worst(r,p.err,1);return {lamps,v:value(r,a,b),peak:w};
+}
+const brief={avg:12,min:4,u:.30,cap:12.5};
+const profiles={
+ walk:'Guest walk · editable',zone:'Estidama · LZ1',us:'FHWA · high activity',access:'Sahel · access path'
+};
+function parse(raw,max=1000){
+ const s=String(raw??'').trim();
+ if(!/^(?:\d+(?:\.\d{1,4})?|\.\d{1,4})$/.test(s))return null;
+ return Number(s)<=max?Number(s):null;
+}
+function metric(label,v,op,limit,unit=' lx'){
+ const ok=!Number.isFinite(v)||!Number.isFinite(limit)?null:op==='<'?v<limit:op==='≤'?v<=limit:v>=limit;
+ return {label,v,op,limit,unit,ok};
+}
+function criteria(d,k,c=brief){
+ const m=metric;
+ if(k==='walk')return [m('Average',d.average,'≥',c.avg),m('Minimum',d.floor,'≥',c.min),m('Uniformity U₀',d.u,'≥',c.u,''),m('Spill peak',d.spill,'≤',c.cap)];
+ if(k==='us')return [m('Average',d.average,'≥',22),m('Average / min',d.u>0?1/d.u:null,'≤',3,'')];
+ if(k==='zone')return [m('Upright¹',d.spill,'<',1),m('Ground¹',d.horizontal.v,'<',1),m('Direct uplight',d.p.lm>0?0:null,'≤',0,'%'),
+  ...[2.5,0].map(limit=>m(limit?'Source · 07–23':'Source · 23–07',Math.max(...d.g.xs.flatMap(([x])=>[1,-1].map(side=>visible(d.p,x,side)))),'≤',limit,' kcd'))];
+ if(k==='access')return [m('Floor · initial',d.low.v,'≥',30),m('Floor · maintained',d.floor,'≥',30)];
+ return [m('Unknown criterion',null,'≥',null)];
+}
+function grade(rows){return rows.some(r=>r.ok===null)?'Hold':rows.every(r=>r.ok)?'Meets':'Misses'}
+function power(d,c){
+ if(!d.p.lm||Object.values(c).some(v=>!Number.isFinite(v)))return null;
+ const low=d.p.lm*Math.max(c.avg/d.average,c.min/d.floor),high=d.p.lm*c.cap/d.spill;
+ const start=Math.max(10,Math.ceil(low/10)*10),end=Math.min(20000,Math.floor(high/10)*10);
+ return {low,high,start,end,fits:start<=end&&d.u>=c.u};
+}
+
+function rules(d,k,c=brief,wall=false){
+ const a=criteria(d,k,c);
+ if(wall&&k==='walk')a.push(metric('End offset',d.place,'≤',5,' m'));
+ return a;
+}
+const grids=['normal','shift','fine'];
+function bundle(p){return grids.map(m=>solve(p,m))}
+function checkSet(ds,k,c,wall){
+ const states=ds.map(d=>rules(d,k,c,wall));
+ const mismatch=states[0].some((r,i)=>states.some(set=>set[i].ok!==r.ok));
+ return {states,mismatch,all:states.every(set=>grade(set)==='Meets')};
+}
+function sweep(p,c,wall){
+ const light=[],both=[],bands=[];
+ if(!p.lm||Object.values(c).some(x=>!Number.isFinite(x)))return null;
+ for(let i=12;i<=44;i++){
+  const s=i/2,ds=bundle({...p,s});
+  const range=outputRange(ds,c,wall);
+   if(range.possible)bands.push({s,from:range.start,to:range.end,
+    lo:Math.max(10,10*Math.ceil(range.stressLow/10)),hi:Math.min(20000,10*Math.floor(range.stressHigh/10)),robust:range.stress});
+   if(checkSet(ds,'walk',c,false).all){
+   light.push(s);
+   if(!wall||ds[0].place<=5)both.push(s);
+  }
+ }
+ return {light,both,bands};
+}
+function outputRange(ds,c,wall){
+ const a=ds.map(d=>power(d,c));if(a.some(z=>!z))return null;
+ const start=Math.max(...a.map(z=>z.start)),end=Math.min(...a.map(z=>z.end));
+ const blocked=wall&&ds[0].place>5,flat=ds.some(d=>d.u<c.u);
+ const low=Math.max(...a.map(z=>z.low)),high=Math.min(...a.map(z=>z.high));
+ const stressLow=low/.99,stressHigh=high/1.01;
+ const stress=!blocked&&!flat&&Math.max(10,Math.ceil(stressLow/10)*10)<=Math.min(20000,Math.floor(stressHigh/10)*10);
+ return {start,end,low,high,stressLow,stressHigh,stress,blocked,flat,possible:!blocked&&!flat&&start<=end};
+}
+</script>
+<script>
+function shape(parent,tag,attrs,t){
+ const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+ if(t!==undefined)n.textContent=t;parent.append(n);return n;
+}
+function draw(d,snap){
+ const p=d.p,h=200-18*p.h,a=260-9*p.s,b=260+9*p.s;
+ const poles=$('poles'),scale=$('measure'),heat=$('heat'),mark=$('marker');
+ for(const node of [poles,scale,heat,mark])node.replaceChildren();
+ for(const [x,sign] of [[a,1],[b,-1]]){
+  const cx=x+sign*45*Math.sin(p.aim*RAD);
+  const group=shape(poles,'g',{opacity:Math.min(1,Math.sqrt(p.lm/2500))});
+  shape(group,'path',{fill:'url(#light)',d:'M'+(x-8)+' '+h+'L'+(cx-14*p.h)+' 200H'+(cx+14*p.h)+'L'+(x+8)+' '+h+'Z'});
+  shape(group,'ellipse',{cx,cy:198,rx:16*p.h,ry:12,fill:'url(#halo)'});
+  shape(group,'ellipse',{cx:x,cy:h,rx:33,ry:24,fill:'url(#halo)'});
+  shape(poles,'path',{d:'M'+x+' 200V'+h,stroke:'#071c27','stroke-width':6});
+  shape(poles,'path',{d:'M'+(x-13)+' '+h+'l5-8h16l5 8Z',fill:'#061e24'});
+  shape(poles,'path',{d:'M'+(x-10)+' '+h+'h20',stroke:p.lm?'#fff4bd':'#759799','stroke-width':4});
+ }
+ const line=(d)=>shape(scale,'path',{d,stroke:'#d8e9e6','stroke-width':1.4,fill:'none'});
+ line('M'+a+' 212v13m0-6H'+b+'m0-7v13');
+ shape(scale,'text',{x:260,y:226,'text-anchor':'middle'},p.s+' m');
+ shape(scale,'text',{x:a,y:h-16,'text-anchor':'middle'},'A');
+ shape(scale,'text',{x:b,y:h-16,'text-anchor':'middle'},'B');
+ shape(scale,'text',{x:260,y:h+6,'text-anchor':'middle'},p.h+' m');
+ const step=d.mode==='fine'?.25:.5;
+ for(const r of snap.rows){
+  const minX=Math.max(-12,r.x-step/2),maxX=Math.min(12,r.x+step/2);
+  const minY=Math.max(-1,r.y-step/2),maxY=Math.min(1,r.y+step/2);
+  const t=Math.sqrt(Math.min(r.v/25,1));
+  shape(heat,'rect',{x:260+minX*18,y:262-maxY*18,width:(maxX-minX)*18,height:(maxY-minY)*18,fill:'rgb('+[17+238*t,42+172*t,58+77*t].map(Math.round).join(',')+')'});
+ }
+ const x=260+18*snap.dark.x,y=262-18*snap.dark.y;
+ shape(mark,'circle',{cx:x,cy:y,r:8,fill:'#0c2730',stroke:'white','stroke-width':2});
+ shape(mark,'circle',{cx:x,cy:y,r:2.7,fill:'#fff'});
+}
+'use strict';
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s;
+const el=(tag,str,cls='')=>{const n=document.createElement(tag);n.textContent=str;n.className=cls;return n};
+const num=(v,n=2)=>Number.isFinite(v)?v.toFixed(n):'—',lx=v=>num(v)+' lx',pos=r=>Number((r.x+12).toFixed(3))+' m';
+const pair=w=>num(w.a,2)+'° / '+num(w.b,2)+'°';
+const info={
+ walk:'Editable design brief only. Maintained ground average, minimum and minimum/average U₀. Initial upright light at the selected boundary. These are invented limits, not camp regulations.',
+ us:'US comparison only · FHWA Lighting Handbook 2023 §9.2, pp.187–188. AASHTO GL-7 example, Table 3-5b. High-activity pedestrian-only R3 asphalt. Maintained horizontal average ≥22 lx and average/minimum ≤3. Our finite grid differs from the handbook design example.',
+ zone:'Conditional · Estidama Public Realm v1.0 (2016) LS-R4a, pp.55–57. LZ1 dark park or rural project. Initial boundary <1 lx and 0% direct uplight. Check ordinary lighting shutoff from 23:00 to 07:00, daylight and any documented differences in use hours. ¹Plane unspecified in this table. We test upright and ground independently along one line. The synthetic distribution has no upward emission. Source rows assume direct visibility at 1.5 m along this line and both lamps on, per source in kcd. Off-site coverage remains incomplete. Confirm public access, zone, adjacent zone, window limits, off-site intensity, surface luminance, hours and documentation.',
+ access:'Conditional · Sahel Building Rating System ADG 41/2024 §3.5.12.3(i), Table 65. Enhanced lighting example for an accessible outdoor circulation path inside a building certification boundary. Recommended minimum 30 lx on floor. Basis unstated. Initial and maintained readings are alternatives. This enhanced recommendation sits under decorative lighting and screens. For exterior plot areas the separate new-asset requirement in §3.5.11.3(d) points to PR-402. Its applicable limits are unverified here. Confirm coverage, current rules, controls and glare separately.'
+};
+const fields=[
+ ['h','Pole height',3,9,.5,' m'],['s','Pole spacing',6,22,.5,' m'],['lm','Each lamp',0,20000,10,' lm'],['aim','Inward yaw',-60,60,1,'°'],['err','Each yaw error',0,20,1,'°'],['edge','Line from centre',2,10,.5,' m'],
+ ['x','From start',0,24,.5,' m'],['z','Eye height',1,1.8,.1,' m']
+];
+const controls={};
+for(const [k,label,min,max,step,unit] of fields){
+ const l=el('div','','field'),head=el('label','','row'),v=el('b','','gold'),i=el('input','');
+ i.type='range';i.min=min;i.max=max;i.step=step;i.id='set'+k;head.htmlFor=i.id;i.setAttribute('aria-label',label);
+ head.append(el('span',label),v);l.append(head,i);
+ if(k==='lm'){
+  const bar=el('span','','stepper');l.append(bar);
+  for(const delta of [-10,10]){
+   const change=el('button',delta<0?'−10 lm':'+10 lm');change.id=delta<0?'less':'more';change.type='button';
+   change.onclick=e=>{e?.preventDefault();i.value=Math.min(20000,Math.max(0,Number(i.value)+delta));render()};bar.append(change);
+  }
+ }
+ $(['x','z'].includes(k)?'eyeFields':'layoutFields').append(l);
+ controls[k]={i,v,unit};i.oninput=render;
+}
+let dir=1;
+function values(){
+ const p={};
+ for(const [k,{i,v,unit}] of Object.entries(controls)){p[k]=Number(i.value);v.textContent=(k==='err'?'±':'')+i.value+unit}
+ return p;
+}
+function pressed(k,v){$(k).setAttribute('aria-pressed',String(v))}
+function reading(row){
+ if(row.v===null)return '—';
+ const n=row.unit&&row.unit!==' kcd'?2:3;
+ const close=row.limit!==null&&Math.abs(row.v-row.limit)<Math.pow(10,-n)&&row.v!==row.limit;
+ return num(row.v,close?5:n)+row.unit;
+}
+function board(f,d,k,c){
+ const b=$('board');b.replaceChildren();
+ const a=rules(f,k,c,wallOn),r=rules(d,k,c,wallOn);
+ b.append(el('b','Check'),el('b','12 m fixed'),el('b',d.p.s+' m trial'));
+ r.forEach((m,i)=>{
+  const l=el('div','');l.append(el('b',m.label),el('small',m.limit===null?'Missing':m.op+' '+m.limit+m.unit));b.append(l);
+  for(const row of [a[i],m]){
+   const n=el('div','');n.append(el('b',reading(row)),el('small',row.ok===null?'Hold':row.ok?'Meets':'Misses',row.ok===null?'':row.ok?'good':'warn'));b.append(n);
+  }
+ });
+ return [grade(a),grade(r),r];
+}
+function render(){
+ const p=values(),ds=bundle(p),d=ds[0],f=solve({...p,s:12}),k=$('profile').value,c={};
+ for(const x of Object.keys(brief)){c[x]=parse($(x).value,x==='u'?1:1000);$(x).setAttribute('aria-invalid',String(c[x]===null))}
+ $('limits').hidden=k!=='walk';put('profileText',info[k]);$('syntax').hidden=k!=='walk';
+ const [before,after,r]=board(f,d,k,c);$('less').disabled=p.lm===0;$('more').disabled=p.lm===20000;
+ const lo=state(d,d.low.a,d.low.b),sets=checkSet(ds,k,c,wallOn);
+ for(const s of [12,14,16])pressed('s'+s,p.s===s);
+ pressed('east',dir===1);pressed('west',dir===-1);
+ draw(d,lo);
+ put('caption','Front elevation · beams illustrative. Plan below · maintained 0–25+ lx, dark to gold. Ring at '+pos(lo.dark)+' from start, y = '+lo.dark.y+' m · '+lx(d.floor)+' at the worst minimum.');
+ put('gap',p.s+' m');
+ const block=objections[$('challenge').value],demo=k==='walk',invalid=after==='Hold';
+ const msg=block?'Hold · check site assumptions':invalid?'Hold · inputs incomplete':sets.mismatch?'Hold · grids disagree':!demo?'Partial reference check':after==='Meets'?'Trial meets the example limits':'Trial misses the example limits';
+ const change=d.floor-f.floor,where=Math.abs(d.low.x)===12?'an end':d.low.x===0?'the middle':pos(d.low);
+ const cause=p.s===12?'Both columns match. Try 14 m next.':Math.abs(change)<1e-8?'The minimum is unchanged.':'The low point is at '+where+'. The minimum '+(change>0?'rises':'falls')+' by '+lx(Math.abs(change))+' versus 12 m.';
+ const why=block|| (invalid?'Check blank or marked limits and lamp output. A zero average leaves U₀ undefined.':sets.mismatch?'A limit changes outcome on a different grid. Compare all three before choosing.':!demo?'Only the listed quantities are screened. Confirm the context, grid and remaining conditions.':cause+' '+(after==='Meets'?'Check the eye view next.':'Check '+r.filter(x=>!x.ok).map(x=>x.label).join(', ')+'.'));
+ put('headline',msg);put('why',why);$('decision').className='verdict '+(block||sets.mismatch||!demo||invalid?'hold':after==='Meets'?'':'bad');
+ put('context',p.h+' m high · '+p.lm+' lm each · yaw '+p.aim+'° ±'+p.err+'° independently · line y = '+p.edge+' m. '+profiles[k]+(demo?' Maintained path · initial upright spill.':'')+' Each row shows its own worst case. 0.5 m grid for both columns · trial also checked on two other grids. Values shown rounded.');
+ const o=eye(p,p.x-12,p.z,dir,0,0);
+ put('exposure','At '+p.x+' m along the path · nominal '+lx(o.v)+' on the face. Maximum '+lx(o.peak.v)+' at A / B errors '+pair(o.peak)+'. Initial output.');
+ put('sourcesEye',o.lamps.map((l,i)=>(i?'B':'A')+' · '+lx(l.v)+' · '+num(l.angle,1)+'° off gaze'+(l.front?'':' (outside front plane)')).join(' / ')+' · At 12 m spacing the same observer has a peak of '+lx(eye(f.p,p.x-12,p.z,dir,0,0).peak.v)+'.');
+ put('place','DMT Dark Sky Policy v1.0 (2024), pp.7–9 · conditional 5 m proximity check. Assuming building limits across both ends, horizontal offset '+d.place+' m per pole '+(d.place<=5?'meets':'exceeds')+' 5 m. Verify the footprint and land use. This distance is independent of mounting height. No verified camp-specific lux rule.');
+ extra({p,d,ds,f,c,k,o,r,msg,why,block,invalid,sets});
+}
+function reset(){
+ for(const [k,{i}] of Object.entries(controls))i.value=({...base,x:9,z:1.5})[k];
+ for(const k of Object.keys(brief))$(k).value=brief[k];dir=1;$('profile').value='walk';
+ document.querySelectorAll('details').forEach(n=>n.open=false);resetExtra();render();
+}
+for(const k of Object.keys(brief))$(k).oninput=render;
+for(const s of [12,14,16])$('s'+s).onclick=()=>{controls.s.i.value=s;render()};
+for(const [id,target] of [['edit','layout'],['look','view'],['basis','criteria'],['inspect','evidence']])$(id).onclick=()=>{$(target).open=true;$(target).querySelector?.('summary')?.focus({preventScroll:true});$(target).scrollIntoView({block:'start'})};
+$('east').onclick=()=>{dir=1;render()};$('west').onclick=()=>{dir=-1;render()};
+$('profile').onchange=render;
+$('reset').onclick=()=>{reset();window.scrollTo(0,0)};
+$('select').onclick=()=>{const r=document.createRange(),s=window.getSelection();r.selectNodeContents($('note'));s.removeAllRanges();s.addRange(r)};
+$('print').onclick=()=>window.print();
+
+const objections={demo:'',fixed:'Keep pole positions fixed. Verify mounted heights, actual angles and which controls are available before testing a change.',optics:'Obtain the full installed photometry and measured output before any site decision.',line:'Agree the actual receptor line, orientation and protected areas first.',unknown:'Confirm access, land use and applicable lighting requirements first.'};
+let wallOn=false,search=null;
+function plot(d,s){
+ const g=$('plot');g.replaceChildren();
+ const lows=d.g.xs.map(([x])=>Math.min(...s.rows.filter(r=>r.x===x).map(r=>r.v)));
+ const upper=d.g.boundary.map(r=>value(r,s.a,s.b));
+ const max=10*Math.ceil(Math.max(10,...lows,...upper)/10);
+ for(const v of [0,max/2,max]){
+  const y=145-v/max*120;
+  shape(g,'path',{d:'M65 '+y+'H472',stroke:'#385660'});
+  shape(g,'text',{x:57,y:y+5,'text-anchor':'end'},String(v));
+ }
+ for(const [arr,col,dash] of [[upper,'#ffca87','8 5'],[lows,'#9aedd8','none']]){
+  shape(g,'polyline',{points:arr.map((v,i)=>[65+i*407/(arr.length-1),145-120*v/max].join(',')).join(' '),fill:'none',stroke:col,'stroke-width':3,'stroke-dasharray':dash});
+ }
+ for(const x of [0,12,24])shape(g,'text',{x:65+x*407/24,y:174,'text-anchor':'middle'},x+' m');
+ shape(g,'text',{x:72,y:20},'lx');
+ const idx=Number($('station').value)*2,x=65+idx*407/48;
+ shape(g,'path',{d:'M'+x+' 24V146',stroke:'white','stroke-width':1.5});
+ for(const v of [upper[idx],lows[idx]])shape(g,'circle',{cx:x,cy:145-120*v/max,r:4,fill:'white'});
+ const r=d.g.ground.filter(r=>r.x===idx/2-12).reduce((t,r)=>value(t,s.a,s.b)<=value(r,s.a,s.b)?t:r);
+ put('stationValue',idx/2+' m');
+ put('stationRead','Low across path at y = '+r.y+' m · A '+lx(MF*dot(r.a,s.a))+' + B '+lx(MF*dot(r.b,s.b))+' → '+lx(lows[idx])+'. Upright spill '+lx(upper[idx])+'.');
+}
+function updateEvidence(d,ds,k,c,sets){
+ const selected=$('statePick').value,w=d[selected]||{a:0,b:0},s=state(d,w.a,w.b);
+ put('pair','A / B errors '+pair(w)+' · minimum '+lx(s.dark.v)+', average '+lx(s.mean)+', U₀ '+num(s.u,4)+', spill peak '+lx(s.edge)+'.');
+ plot(d,s);
+ put('endRead','Worst maintained sample between poles '+lx(MF*d.mid.v)+' at '+pos(d.mid)+'. Worst end '+lx(MF*d.ends.v)+' at '+pos(d.ends)+'.');
+ const ws=$('witnesses');ws.replaceChildren();
+ for(const [label,z,v] of [['Minimum',d.low,lx(d.floor)],['Average',d.mean,lx(d.average)],['U₀',d.ratio,num(d.u,5)],['Upright peak',d.peak,lx(d.spill)]]){
+  const box=el('div','');box.append(el('b',label+' · '+v),el('p',z?'A / B errors '+pair(z)+(z.x!=null?' · station '+pos(z)+', y '+z.y+' m':''):'Undefined at zero output.'));ws.append(box);
+ }
+ const report=$('gridReport');report.replaceChildren();
+ ds.forEach((z,i)=>{
+  const box=el('div',''),q=sets.states[i];
+  box.append(el('b',['0.5 m grid','0.5 m shifted','0.25 m grid'][i]+' · '+grade(q)),el('p',z.g.ground.length+' path points · '+z.g.boundary.length+' spill points'),el('p','Minimum '+num(z.floor,5)+' lx · average '+num(z.average,5)+' lx · U₀ '+num(z.u,5)+' · upright '+num(z.spill,5)+' lx'),el('p',q.map(item=>item.label+' '+(item.ok===null?'unknown':item.ok?'meets':'misses')).join(' · ')));
+  report.append(box);
+ });
+}
+function eyePlan(p){
+ const node=$('eyePlan');node.replaceChildren();
+ const cx=34+18*p.x;
+ shape(node,'rect',{x:34,y:34,width:432,height:36,fill:'#26505a',rx:4});
+ for(const [id,x] of [['A',250-p.s*9],['B',250+p.s*9]]){
+  shape(node,'path',{d:'M'+cx+' 52L'+x+' 79',stroke:'#f3ce8d','stroke-width':2,'stroke-dasharray':(x-cx)*dir>0?'none':'4 5'});
+  shape(node,'circle',{cx:x,cy:79,r:6,fill:'#fbcb85'});
+  shape(node,'text',{x,y:110,'text-anchor':'middle'},id);
+ }
+ shape(node,'text',{x:34,y:25},'0 m');
+ shape(node,'text',{x:466,y:25,'text-anchor':'end'},'24 m');
+ shape(node,'circle',{cx,cy:52,r:7,fill:'white'});
+ shape(node,'path',{d:'M'+cx+' 52h'+(dir*26)+'l'+(-dir*8)+'-8m0 16l'+(dir*8)+'-8',stroke:'white','stroke-width':3,fill:'none'});
+}
+// This example drives the same controls and solver as a manual trial.
+let previous=null;
+const sample13={s:13,h:4.5,lm:1950,aim:-10,err:10,edge:4};
+const scaleRule='Scaling both outputs by the same positive factor scales minimum, average and spill together. U₀ stays unchanged.';
+function keepInputs(){
+ return {layout:Object.fromEntries(Object.entries(controls).map(([k,{i}])=>[k,i.value])),
+  limits:Object.fromEntries(Object.keys(brief).map(k=>[k,$(k).value])),
+  profile:$('profile').value,wall:wallOn,dir,station:$('station').value,pick:$('statePick').value};
+}
+function setTrial(q){
+ for(const [k,x] of Object.entries(q.layout))controls[k].i.value=x;
+ for(const [k,x] of Object.entries(q.limits))$(k).value=x;
+ $('profile').value=q.profile;wallOn=q.wall;dir=q.dir;$('station').value=q.station;$('statePick').value=q.pick;
+ search=null;render();
+}
+function start13(){
+ if($('challenge').value!=='demo')return;
+ previous??=keepInputs();
+ setTrial({layout:sample13,limits:brief,profile:'walk',wall:false,dir,station:12,pick:'low'});
+ $('evidence').open=true;$('byFloor').focus({preventScroll:true});$('story').scrollIntoView({block:'start'});
+}
+$('load13').onclick=start13;
+$('undo13').onclick=()=>{
+ if(!previous||$('challenge').value!=='demo')return;
+ const saved=previous;previous=null;setTrial(saved);
+ $('evidence').querySelector?.('summary')?.focus({preventScroll:true});$('evidence').scrollIntoView({block:'start'});
+};
+$('compare13').onclick=()=>showBoard();
+$('explain13').onclick=()=>{$('evidence').open=true;$('evidence').querySelector?.('summary')?.focus({preventScroll:true});$('story').scrollIntoView({block:'start'})};
+function selectPair(which){
+ $('statePick').value=which;
+ const d=solve(values()),w=d[which];if(w)$('station').value=w.x+12;
+ render();
+}
+$('byFloor').onclick=()=>selectPair('low');
+$('byRatio').onclick=()=>selectPair('ratio');
+const scenarios=[['lower13','h',4.5],['raise13','h',5],['ten13','err',10],['nine13','err',9],['eight13','err',8]];
+for(const [id,key,x] of scenarios)$(id).onclick=()=>{
+ controls[key].i.value=x;selectPair($('statePick').value==='low'?'low':'ratio');
+};
+function installation(d,id,which,title){
+ const btn=$(id),w=d[which],s=state(d,w.a,w.b);
+ const angle=x=>(x>0?'+':'')+Number(x.toFixed(2))+'°';
+ const names='A '+angle(s.a)+' / B '+angle(s.b),ok=s.u>=brief.u;
+ btn.replaceChildren();pressed(id,$('statePick').value===which);
+ btn.append(el('b',title),el('span',names));
+ const strip=shape(btn,'svg',{viewBox:'0 0 256 34','aria-hidden':'true'});
+ for(const r of s.rows){
+  const t=Math.sqrt(Math.min(r.v/25,1));
+  shape(strip,'rect',{x:8+10*(12+r.x)-(r.x===-12?0:2.5),y:7+10*(1-r.y)-(r.y===1?0:2.5),
+   width:Math.abs(r.x)===12?2.5:5,height:Math.abs(r.y)===1?2.5:5,
+   'shape-rendering':'crispEdges',fill:'rgb('+[17+238*t,42+172*t,58+77*t].map(Math.round).join(',')+')'});
+ }
+ shape(strip,'circle',{cx:8+10*(s.dark.x+12),cy:7+10*(1-s.dark.y),r:5.5,fill:'#071b22',stroke:'white','stroke-width':2.5});
+ btn.append(el('span','Low at '+pos(s.dark)),el('span','Min '+num(s.dark.v,3)+' lx'),el('span','Mean '+num(s.mean,3)+' lx'),
+  el('strong','U₀ '+num(s.u,5)),el('b',ok?'Meets 0.30':'Misses 0.30',ok?'good':'warn'));
+ return s;
+}
+function lesson(d,c,k,sets,block,invalid){
+ const p=d.p,active=previous&&!block&&k==='walk'&&!wallOn&&[4.5,5].includes(p.h)&&[8,9,10].includes(p.err)&&
+  ['s','edge','aim','lm'].every(i=>p[i]===sample13[i])&&Object.keys(brief).every(i=>c[i]===brief[i]);
+ $('invitation').hidden=!!active;$('lesson').hidden=!active;
+ $('storyActions').hidden=!previous||!!block;$('compare13').hidden=!active;
+ $('load13').hidden=!!block||invalid;
+ put('intro13',block|| (invalid?'Resolve the missing input or zero output before trying the example.':previous?'You edited the example. Keep working with the new values, reload it or restore your earlier inputs.':'Compare two installations, then raise both lamps at the same spacing. This loads the example limits with no building filter. You can restore your previous inputs.'));
+ if(!active){
+  for(const id of ['byFloor','byRatio'])$(id).replaceChildren();
+  put('reason13','');put('result13','');return '';
+ }
+ for(const [id,key,x] of scenarios)pressed(id,p[key]===x);
+ const low=installation(d,'byFloor','low','Lowest light'),ratio=installation(d,'byRatio','ratio','Least even');
+ const gain=(a,b)=>num(100*(b/a-1),1)+'%';
+ const example=p.h===4.5&&p.err===10;
+ const margin=p.h===4.5&&p.err===8?' Separate height check · at 4.48 m the fine grid gives U₀ '+num(solve({...p,h:4.48},'fine').u,6)+', below 0.30.':'';
+ const why=example?'The low point brightens by '+gain(low.dark.v,ratio.dark.v)+' but the mean rises by '+gain(low.mean,ratio.mean)+'. The mean grows faster, so minimum ÷ mean falls.':
+  p.h===5?'Compared with 4.5 m at the same error bound, raising both heads improves uniformity here. The worst average drops. Check mounting constraints first.':
+  p.err===9?'At two decimals this looks like 0.30. The unrounded ratio falls short.':
+  'The narrower range excludes the failing +10° pair.';
+ put('reason13',why+margin);
+ const count=sets.states.filter(rows=>grade(rows)==='Meets').length;
+ const label=p.h+' m · ±'+p.err+'° · '+(count===3?'All four limits met on all three grids.':count===0?'Uniformity misses on all three grids.':'Hold for grid disagreement.');
+ put('result13',label+' Worst sampled U₀ across grids '+num(Math.min(...sets.states.map(rows=>rows[2].v)),5)+'.');
+ const detail=s=>pair(s)+' gives '+num(s.dark.v,3)+' lx / '+num(s.mean,3)+' lx ≈ '+num(s.u,5);
+ return '13 m example · '+label+' Main grid A / B errors and U₀ · '+detail(low)+' versus '+detail(ratio)+'.'+margin;
+}
+function extra({p,d,ds,f,c,k,o,r,msg,why,block,invalid,sets}){
+ eyePlan(p);const demo=k==='walk',key=JSON.stringify([p.h,p.lm,p.aim,p.err,p.edge,k,c,wallOn,block]);
+ if(search?.key!==key)search=null;
+ const feedback=msg+' · '+p.s+' m · minimum '+num(d.floor,4)+' lx'+' · U₀ '+num(d.u,3)+' · spill '+lx(d.spill);
+ put('liveLayout',feedback);put('liveCriteria',msg+'. '+r.map(q=>q.label+' '+(q.ok===null?'unknown':q.ok?'meets':'misses')).join(' · '));
+ for(const id of ['wall','wallAlt']){$(id).hidden=!demo;pressed(id,wallOn);put(id,wallOn?'Remove 5 m check':'Add 5 m check')}
+ const range=demo&&!block?outputRange(ds,c,wallOn):null;
+ const summary13=lesson(d,c,k,sets,block,invalid);
+ const placement='Output cannot change a building offset. Verify the footprint and which rule applies.';
+ const flatAdvice=range?.flat?scaleRule+' If height or aim can change, test each separately against every limit.':'';
+ const advice=[flatAdvice,range?.blocked?placement:''].filter(Boolean).join(' ');
+ $('explain13').hidden=!flatAdvice||!!summary13;
+ const suggest=range?.possible&&!sets.all,apply=$('usePower');
+ apply.hidden=!suggest;apply.onclick=null;
+ if(suggest){
+  const lm=Math.max(range.start,Math.min(range.end,p.lm));
+  put('usePower','Try '+lm+' lm per lamp');apply.onclick=()=>{controls.lm.i.value=lm;render()};
+ }
+ put('trial',block||(!demo?'Output search is only for the editable brief.':!range?'Enter valid limits and positive output.':advice?advice:range.possible?'Across all three grids · '+range.start+'–'+range.end+' lm per lamp in 10 lm steps, assuming proportional optical response. Check that the driver can deliver this.':'No positive 10 lm step fits. Before step rounding the path needs at least '+num(range.low)+' lm and spill allows at most '+num(range.high)+' lm per lamp. The command range ends at 20,000 lm.'));
+ put('stressRead',range?.possible?'Extra test · If both outputs can drift together by ±1%, the path needs a command of at least '+num(range.stressLow)+' lm and spill allows at most '+num(range.stressHigh)+' lm. '+(range.stress?(p.lm>=range.stressLow&&p.lm<=range.stressHigh?'Current output fits.':'Another 10 lm step fits. The current output misses.'):'No 10 lm step works.')+' This drift is separate from the main test.':'');
+ $('sweep').disabled=!demo||!!block||invalid;
+ $('sweep').onclick=()=>{search={key,...sweep(p,c,wallOn)};render()};
+ const results=$('choices');results.replaceChildren();
+ put('scanRead',block||(!demo?'Select the guest walk brief to compare spacings.':invalid?'Complete the inputs first.':!search?'Use the current limits and installation error.':(search.light.length+' of 33 meet the light limits at '+p.lm+' lm. '+(wallOn?search.both.length+' also meet the optional 5 m check. ':'')+(search.both.length?'Tap a spacing to inspect it.':'No spacing fits at this output on the tested grid of positions.'))));
+ if(search)for(const n of search.both){
+  const button=el('button',n+' m');button.setAttribute('aria-pressed',String(n===p.s));button.onclick=()=>{controls.s.i.value=n;render()};results.append(button);
+ }
+ $('joint').hidden=!search;
+ const ranges=$('ranges');ranges.replaceChildren();
+ put('jointRead',search?search.bands.length+' of 33 spacings have an output that fits. With ±1% common drift, '+search.bands.filter(b=>b.robust).length+' still work.'+(wallOn?' Includes the end-wall check.':''):'');
+ const band=(a,b)=>a===b?a+' lm':a+'–'+b+' lm';
+ if(search)for(const v of search.bands){
+  const line=el('div',''),space=v.s+' m',entry=(title,a,b)=>{
+   const button=el('button',title+' · '+band(a,b));button.setAttribute('aria-label',space+' · '+button.textContent);
+   button.onclick=()=>{controls.s.i.value=v.s;controls.lm.i.value=Math.max(a,Math.min(b,p.lm));render();showBoard()};return button;
+  };
+  line.append(el('b',space),entry('Fixed output',v.from,v.to),v.robust?entry('With drift',v.lo,v.hi):el('span','No step with drift','warn'));
+  ranges.append(line);
+ }
+ updateEvidence(d,ds,k,c,sets);
+ const location=wallOn&&demo?'Hypothetical building limits at both ends · '+d.place+' m horizontal offset. Confirm applicability.':'No end-wall filter.';
+ put('hold',block||'Confirm the actual sites of both poles, the path ends, who uses the walk and where light must stop.');
+ put('note','Broll · Fictional 24 m walk · '+profiles[k]+'\n'+p.s+' m apart · '+p.h+' m high · '+p.lm+' lm each · yaw '+p.aim+'° ±'+p.err+'°\n'+msg+'. '+why+'\n'+r.map(q=>q.label+' '+q.op+' '+(q.limit??'unknown')+q.unit+' · '+reading(q)+' · '+(q.ok===null?'hold':q.ok?'meets':'misses')).join(' / ')+'\n0.5 m grid · maintained low '+lx(d.floor)+' at '+pos(d.low)+', low mean '+lx(d.average)+', low U₀ '+num(d.u,4)+'. Initial upright peak '+lx(d.spill)+' at y = '+p.edge+' m. Separate worst cases. '+location+(summary13?'\n'+summary13:'')+(advice?'\n'+advice:'')+(range?.possible?' Extra ±1% common drift check on all grids · '+(range.stress?(p.lm>=range.stressLow&&p.lm<=range.stressHigh?'current output fits.':'current output misses, another step fits.'):'no output step fits.'):'')+'\nEyes at '+p.x+' m, '+p.z+' m high toward '+(dir===1?'24':'0')+' m · peak '+lx(o.peak.v)+'. Eye exposure only. Formal glare unassessed.\nSynthetic lamps · sampled locations only. Verify installed angles and uncertainty before narrowing the yaw range. '+(demo?'Illustrative limits.':info[k])+' No site approval or compliance finding.');
+}
+function resetExtra(){
+ previous=null;
+ wallOn=false;search=null;$('challenge').value='demo';$('station').value=12;$('statePick').value='low';
+}
+$('challenge').onchange=$('statePick').onchange=$('station').oninput=render;
+$('wide').onclick=()=>{controls.err.i.value=15;render()};
+$('rescue').onclick=()=>{controls.err.i.value=14;render()};
+$('tight').onclick=()=>{controls.err.i.value=8;render()};
+function showBoard(){
+ $('compare').focus({preventScroll:true});$('compare').scrollIntoView({block:'start'});
+}
+$('return').onclick=$('backBoard').onclick=showBoard;
+$('wall').onclick=$('wallAlt').onclick=()=>{wallOn=!wallOn;render()};
+$('stress').onclick=()=>{reset();$('cap').value='12.24';render();$('sensitivity').open=true;$('sensitivity').scrollIntoView({block:'start'})};
+reset();
+</script></body></html>
