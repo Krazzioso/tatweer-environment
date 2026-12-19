@@ -6,6 +6,10 @@
 
 A Liwa camp operator wants guests to find their way between tents, dining and toilets while the dunes stay dark. With permission, we turned that problem into a simulation. An operator and a lighting reviewer can use it to agree on the area to check and the questions to ask an installer.
 
+[**Signed letter from a Liwa farm owner**](evidence/Broll-Liwa-Farm-Letter.pdf)
+
+On 18 December 2026, a farm owner in Mahdar Shah, Al Dhafra, gave us feedback on lighting access roads without illuminating nearby farmland. He recommended marking the areas to keep dark and comparing lamp angles. You can try both steps below in the fictional camp layout. The readings are simulated.
+
 ## Two points pass. A third fails.
 
 On the [Liwa page](https://krazzioso.github.io/tatweer-environment/Liwa.html), choose **Reset → Include S3**. The lamp stays put. Checking one more point cuts the number of acceptable aims from **25 of 401 to zero**. These are possible aims in 0.1° steps.
