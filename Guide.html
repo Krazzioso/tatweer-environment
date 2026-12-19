@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Broll · Al Dhafra night review</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122e34;--brand:#006354;--teal:#006b59;--paper:#f4f5ef;--line:#d5ded8;--muted:#4c6569;--mint:#c5f7da;--orange:#ffb687}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.44 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1130px,92%);margin:auto}
+header,.row,.logo,.end{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:76px;border-bottom:1px solid var(--line)}
+.logo{font-size:26px;font-weight:780;letter-spacing:-1.25px;gap:8px}
+.logo svg{width:34px;height:34px}
+.context{margin-right:auto;padding-left:16px;border-left:1px solid #aabfbb;color:var(--muted);font-weight:550}
+button,summary,input{touch-action:manipulation;cursor:pointer}
+button{border:1px solid var(--line);background:#fff;border-radius:10px;color:inherit;min-height:46px;font:inherit;font-weight:650;letter-spacing:-.015em;line-height:1.22;padding:9px 14px}
+button:hover,summary:hover{background:#e5efea}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #1570bf;outline-offset:3px}
+h1:focus{outline:none}
+#reset{background:none;font-size:14px;padding:7px 13px}
+#reset:hover{background:#fff}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
+nav button{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--muted);background:transparent;border:0;border-bottom:3px solid var(--line);border-radius:0;padding:8px 0 12px}
+nav b{font-size:12px;display:grid;place-items:center;border:1px solid #b8c7c2;width:23px;height:23px;border-radius:50%}
+nav [aria-current=step]{border-color:var(--brand);color:var(--brand)}
+nav [aria-current=step] b{background:var(--brand);color:white;border-color:var(--brand)}
+h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,3.35vw,44px);font-weight:715;margin-bottom:11px}
+h2{font-size:24px}h3{font-size:18px}
+p{color:var(--muted)}strong{color:var(--ink)}
+small,.small,footer{font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+#review{display:grid;grid-template-columns:1.09fr 1fr;grid-template-rows:auto 1fr;column-gap:clamp(22px,4vw,60px);align-items:start;margin:30px 0 24px}
+#intro,#actions{grid-column:2}
+#intro{margin:8px 0 18px}
+#intro p{font-size:17px}
+.eyebrow{font-size:12px;color:var(--brand);font-weight:750;letter-spacing:.115em;text-transform:uppercase;margin-bottom:10px}
+#display{grid-area:1/1/3/2;border-radius:20px;overflow:hidden;background:#102c36;color:white;box-shadow:0 7px 18px #142d360d}
+#display small{color:#ccdedf}
+#scene{display:block;width:100%;height:auto}
+#readout{padding:19px 24px 20px}
+#state{font-size:15px;font-weight:700;border:1px solid currentColor;padding:4px 10px;border-radius:8px}
+#pair{font-size:23px;line-height:1.22;letter-spacing:-.025em}
+#metrics{display:grid;grid-template-columns:1fr 1fr;margin:19px 0 14px;border-block:1px solid #3c5860;padding:17px 0}
+#metrics>div+div{border-left:1px solid #3c5860;padding-left:20px}
+.reading{font-size:clamp(26px,2.6vw,36px);font-weight:610;letter-spacing:-.04em;line-height:1.28;margin:4px 0}
+.reading span{font-size:.56em;font-weight:500;letter-spacing:0}
+.pass{color:var(--mint)}.fail{color:var(--orange)}
+#metrics b{font-size:15px;font-weight:650}
+#basis{color:#dbedeb;font-size:14px}
+#actions{width:100%;min-width:0}
+.panel{border-radius:16px;background:white;border:1px solid var(--line);padding:20px;margin-bottom:16px}
+.panel p{margin-top:10px}
+.picks{display:flex;gap:8px;margin:12px 0}
+.picks button{flex:1;padding-inline:6px;font-weight:600;color:var(--muted)}
+.picks button b{display:block;color:var(--ink);font-size:17px;margin-top:3px}
+button[aria-pressed=true]{background:#e1f5ea;border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);color:var(--brand)}
+.picks [aria-pressed=true] b{color:var(--brand)}
+#next{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--brand);border:0;color:white;width:100%;min-height:54px;padding-inline:20px;text-align:left}
+#next:hover{background:#004b40}
+#next span{font-size:22px}
+#custom{margin-top:14px}
+summary{font-weight:650;min-height:46px;padding:11px 0;color:var(--brand);border-radius:8px}
+.adjust{display:grid;grid-template-columns:66px 1fr 50px;gap:6px;align-items:center;font-weight:660}
+input{accent-color:var(--brand);width:100%;margin:0;height:44px}
+output{text-align:right}
+#review.records{align-items:stretch}
+.records #intro{grid-column:1/-1;margin:0 0 22px}
+.records #actions{grid-area:2/1/3/2}
+.records #recordsResult{grid-area:2/2/3/3}
+.records .panel{margin:0}
+.records h1{font-size:clamp(28px,3vw,40px)}
+.records .picks{margin:7px 0 16px}
+.records .picks button{font-size:15px}
+#outcome{background:#102c36;color:white;border-radius:16px;padding:22px;margin-bottom:14px}
+#outcome p,#outcome small{color:#daeae9}#outcome h2{margin:5px 0 9px;color:var(--mint);font-size:28px}
+#outcome h2.fail{color:var(--orange)}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:10px 4px}
+tr>:first-child{text-align:left;padding-left:0}
+tr>:last-child{padding-right:0}
+td b{display:block;font-size:14px;color:var(--brand)}
+.branch{margin-top:12px}
+#bothUnknown{margin:0 0 12px;width:100%}
+#back{margin-top:14px}
+#math{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:12px 0 18px}
+.specs p+p{margin-top:10px}
+footer{padding:18px 0 26px;display:flex;gap:14px;justify-content:space-between}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:960px){#readout,.panel{padding:16px}#metrics>div+div{padding-left:12px}#metrics b{font-size:14px}#pair{font-size:20px}#intro p{font-size:16px}.picks button{font-size:15px}.records .picks button{font-size:14px}}
+@media(max-width:760px){
+main,header,footer{width:min(92%,530px)}header{height:59px;gap:9px}.context{font-size:13px;padding-left:10px}.logo{font-size:22px}.logo svg{width:28px;height:28px}
+#reset{font-size:13px;padding:6px 9px;border:0}nav{gap:4px;margin:6px 0 15px}nav button{font-size:14px;padding:6px 0;gap:5px}nav b{width:18px;height:18px;font-size:11px}
+#review{display:flex;flex-direction:column;margin:0 0 16px}#intro,.records #intro{margin:0 0 12px}#intro p{font-size:15px}
+h1,.records h1{font-size:clamp(25px,6.5vw,31px);margin-bottom:6px}.eyebrow{font-size:11px;margin-bottom:5px}
+#display{border-radius:14px;width:100%;margin-bottom:12px}#scene{height:115px;object-fit:cover;width:100%}
+#readout{padding:10px 14px 11px}#readout small,#basis{font-size:13px}#pair{font-size:20px}#state{font-size:14px;padding:3px 8px}
+#metrics{padding:9px 0;margin:9px 0;line-height:1.25}.reading{font-size:25px;margin:1px 0}#metrics b{font-size:13px}
+.panel{padding:13px 14px;border-radius:12px;margin-bottom:12px}.picks{margin:7px 0}.picks button b{font-size:16px}.panel p{font-size:15px;margin-top:6px}
+#next{min-height:48px;padding-inline:15px}#custom{margin-top:4px}.small,small,footer{font-size:13px}
+#recordsResult{width:100%}#outcome{padding:14px;margin:10px 0}#outcome h2{font-size:23px}#outcome p{font-size:15px}
+.records .picks{margin-bottom:10px}#bothUnknown{margin-bottom:5px}.specs{grid-template-columns:1fr;gap:15px}
+table{font-size:14px}td b{font-size:13px}footer{display:block}footer span{display:block;margin-bottom:4px}
+}
+@media(max-width:380px){nav b{display:none}#metrics b{font-size:12px}.context{font-size:12px}.reading{font-size:22px}#readout{padding-inline:10px}#metrics>div+div{padding-left:8px}#pair{font-size:17px}.picks button,.records .picks button{font-size:13px;padding-inline:4px}.row{gap:5px}#scene{height:94px}td b{font-size:12px}}
+@media(min-width:761px){#title{max-width:475px}#title span{display:block}}
+@media(max-width:760px){
+#intro p{line-height:1.32}.eyebrow{display:none}
+.records .picks{margin:3px 0 6px}.records #rows>div{margin-top:8px!important}
+#recordInputs p{margin:3px 0 0}#recordInputs h3{display:none}
+#scene{height:auto;max-height:145px}nav{margin-bottom:11px}#intro,.records #intro{margin-bottom:10px}
+#readout{padding-block:9px}#metrics{margin-block:7px;padding-block:7px}
+h1{text-wrap:pretty}
+}
+@media(max-width:380px),(max-height:720px) and (max-width:760px){
+#scene{display:block;width:100%;height:auto;max-height:125px}#readout small,#basis{font-size:12px}.picks button b{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><a href="index.html" aria-label="Broll home" class="logo" style="color:inherit;text-underline-offset:4px"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006354"/><path d="M8 26 15 9h6l7 17h-6l-4-11-4 11z" fill="#c5f7da"/><circle cx="18" cy="25" r="2.4" fill="#ffb687"/></svg>Broll</a><div class="context">Al Dhafra · Fictional case</div><button id="reset">Reset</button></header>
+<main>
+<noscript>Open this file in a browser with JavaScript enabled to calculate the night settings.</noscript>
+<nav aria-label="Review steps"><button id="nav0"><b>1</b> Proposal</button><button id="nav1"><b>2</b> Setting</button><button id="nav2"><b>3</b> Limit</button><button id="nav3"><b>4</b> Records</button></nav>
+<div id="review">
+<section id="intro"><div id="tag" class="eyebrow"></div><h1 id="title" tabindex="-1"></h1><p id="question"></p></section>
+<section id="display" aria-label="Night preview at the two points">
+<svg id="scene" viewBox="0 0 600 230" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a2033"/><stop offset=".64" stop-color="#45647a"/><stop offset="1" stop-color="#977466"/></linearGradient>
+ <linearGradient id="ground" x2=".08" y2="1"><stop stop-color="#775645"/><stop offset="1" stop-color="#172f38"/></linearGradient>
+ <linearGradient id="track" x2="0" y2="1"><stop stop-color="#65594e"/><stop offset="1" stop-color="#303f45"/></linearGradient>
+ <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ffedb9" stop-opacity=".85"/><stop offset="1" stop-color="#ffd68c" stop-opacity=".06"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#ffe4a2"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/></radialGradient>
+ <g id="plant" fill="#0d2530"><path d="M0 0q-2-14-12-20Q0-17 1-6q2-17 15-23Q7-18 6-6q9-15 20-13Q11-14 7-1l-4 4ZM5 1q-20-15-27-10Q-7-7-4 1"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v154H0z"/>
+<g fill="#f4ead2"><circle cx="470" cy="42" r="13"/><path opacity=".68" d="M69 35h2v2h-2zM122 22h2v2h-2zM210 46h2v2h-2zM314 22h2v2h-2zM265 67h2v2h-2zM514 60h2v2h-2zM552 16h2v2h-2zM365 42h2v2h-2zM34 75h2v2h-2zM304 44h1v1h-1zM242 23h1v1h-1zM226 83h1v1h-1zM388 19h1v1h-1zM57 20h1v1h-1zM19 53h1v1h-1zM535 86h1v1h-1z"/></g>
+<path d="M0 98Q72 78 141 105T280 106Q344 78 406 97T600 79V160H0" fill="#866c61"/>
+<path d="M0 112q90-29 193 4T361 112Q505 74 600 104V170H0" fill="#4d4445"/>
+<path d="M0 120Q105 94 229 121T481 114L600 97V230H0" fill="url(#ground)"/>
+<path d="M268 122Q416 139 186 166Q70 180 0 218V230H382Q287 198 361 171Q475 134 294 122" fill="url(#track)" stroke="#b59a75" stroke-width="2"/>
+<path d="M279 122Q435 136 267 169Q163 192 155 230" fill="none" stroke="#b9a282" stroke-width="1.4" stroke-dasharray="11 12"/>
+<path d="M341 125Q486 139 428 169T572 230" fill="none" stroke="#ffcd9b" stroke-dasharray="5 6" stroke-width="1.5"/>
+<use href="#plant" transform="translate(49 177) scale(1.2)"/><use href="#plant" transform="translate(89 163) scale(.6)"/><use href="#plant" transform="translate(527 158) scale(.7)"/><use href="#plant" transform="translate(571 172) scale(1.4)"/><use href="#plant" transform="translate(488 138) scale(.4)"/>
+<g fill="none" stroke="#0b1d28" stroke-width="6"><path d="M140 160V57q0-14 15-14h28"/><path d="M395 141V81q0-10-10-10h-18" stroke-width="4"/></g>
+<path d="M133 162v-14h14v14M168 39h29l7 7h-41M390 142v-9h10v9M380 74h-26l5-6h18" fill="#0b1d28"/>
+<g id="glowA"><ellipse cx="191" cy="176" rx="143" ry="39" fill="url(#halo)" opacity=".58"/><path d="M166 46 56 173q125 42 286 13L201 46Z" fill="url(#beam)"/><ellipse cx="183" cy="48" rx="58" ry="35" fill="url(#halo)" opacity=".6"/><path d="M166 46h35" stroke="#fff7d6" stroke-width="4"/></g>
+<g id="glowB"><path d="M356 74 260 153q113 15 221-3L378 74Z" fill="url(#beam)"/><ellipse cx="367" cy="77" rx="48" ry="28" fill="url(#halo)"/><path d="M356 74h22" stroke="#fff7d6" stroke-width="3"/></g>
+<g font-family="Segoe UI, sans-serif" font-size="20" font-weight="700" fill="white" text-anchor="middle">
+<rect x="35" y="54" width="89" height="34" rx="10" fill="#092432"/><text id="lampA" x="79" y="78"></text>
+<rect x="410" y="68" width="89" height="34" rx="10" fill="#092432"/><text id="lampB" x="454" y="92"></text>
+<g fill="#102c36" stroke-width="2.5"><circle cx="245" cy="179" r="8" stroke="#fff"/><circle cx="424" cy="172" r="8" stroke="#fff"/></g>
+<path d="M245 166v-22m179 15v-16" stroke="#fff" stroke-width="1.5"/>
+<text x="245" y="138" stroke="#142837" stroke-width="5" paint-order="stroke">P · Path</text>
+<text x="449" y="137" stroke="#142837" stroke-width="5" paint-order="stroke">E · Edge</text>
+</g></svg>
+<div id="readout">
+<div class="row"><div><small id="which"></small><h2 id="pair"></h2></div><span id="state"></span></div>
+<div id="metrics"></div><div id="basis"></div>
+</div></section>
+<section id="actions">
+<div class="panel" id="guide">
+<h3 id="pickHeading"></h3><div class="picks"><button id="first"></button><button id="second"></button></div>
+<button hidden id="filmStart" style="width:100%">Try the film setting · A 56% · B 14%</button>
+<p id="reason"></p>
+</div>
+<div id="recordInputs" class="panel" hidden>
+<h3>Assume a column order</h3><p class="small">Try either row. These are hypothetical answers.</p>
+<div id="rows"></div>
+<button id="bothUnknown">Make both unknown</button>
+<div class="small">Unknown tests both orders. Reversed swaps A and B.</div>
+</div>
+<button id="next"></button>
+<details id="custom"><summary>Preview any pair</summary>
+<label class="adjust">Lamp A<input type="range" id="a" min="0" max="100" step="1"><output id="oa" for="a"></output></label>
+<label class="adjust">Lamp B<input type="range" id="b" min="0" max="100" step="1"><output id="ob" for="b"></output></label>
+<strong id="echo"></strong><p class="small">Whole percentages only. Moving a slider changes the preview. The records and preferred setting stay fixed.</p>
+</details></section>
+<section id="recordsResult" hidden>
+<div id="outcome"></div>
+<div class="panel"><h3>Which record is worth checking?</h3>
+<p class="small">Start with both unknown. Check one row and leave the other unknown. Each cell shows passing pairs and the preferred setting, if one exists.</p>
+<table class="branch" aria-label="Outcomes of checking only one record"><thead><tr><th>Check</th><th>As listed</th><th>Reversed</th></tr></thead><tbody id="branchRows"></tbody></table>
+<p id="lesson"></p>
+</div><button id="back">Back to the original proposal</button>
+</section>
+</div>
+<div class="sr" role="status" aria-atomic="true" id="announce"></div>
+<details id="math"><summary>Records, assumptions &amp; calculation</summary>
+<div class="specs"><div><h3>Fictional readings in lux (lx)</h3>
+<table aria-label="Light at each named point in lux, as listed"><thead><tr><th>Point</th><th>Off</th><th>A only</th><th>B only</th><th>Both</th></tr></thead>
+<tbody><tr><th>P · Path</th><td>0</td><td>28</td><td>4</td><td>32</td></tr><tr><th>E · Edge</th><td>0</td><td>11</td><td>18</td><td>29</td></tr></tbody></table>
+<p>The proposal maximises the smaller clearance when both rows are as listed. The current setting is 40% on each lamp.</p><p>Each lamp scales linearly from 0 to 100%. Background is zero. Each output may vary by ±3% relative to its command. Each unknown row can swap independently.</p>
+<p>Night only, with two independent whole-percent controls. No restart, obstruction or other locations are assessed. The drawing is schematic. Beam shapes do not predict light levels.</p></div>
+<div><h3 id="mathTitle"></h3><p id="calculation"></p>
+<p>Multiply each lamp’s full contribution by its command fraction and add. Multiply by 0.97 for the path low or 1.03 for the edge high. Take the lowest allowed path reading and the highest allowed edge reading.</p>
+<p>One pair must meet both inclusive limits for every remaining order. For each of 10,201 pairs, take the smaller of its two clearances. Prefer the pair with the largest such value. Break ties by lower edge, lower total command, then lower A. Four decimals show model differences only.</p></div>
+</div></details>
+</main><footer><span>Team Broll · Tatweer Environment</span><span>Night simulation at P and E only · No site approval</span></footer>
+<script id="model">
+'use strict';
+// Case Z. a,b are whole percentages. Integer arithmetic in 0.0001 lx.
+const P=140000,E=125000,names=['Unknown','As listed','Reversed'];
+function check(a,b,p,e){
+ const pl=(28*a+4*b)*97,pr=(4*a+28*b)*97,el=(11*a+18*b)*103,er=(18*a+11*b)*103;
+ const low=p===1?pl:p===2?pr:Math.min(pl,pr);
+ const high=e===1?el:e===2?er:Math.max(el,er);
+ const gap=Math.min(low-P,E-high);
+ return {a,b,low,high,pl,pr,el,er,gap,ok:gap>=0};
+}
+const cache=new Map();
+function solve(p,e){
+ const key=p*3+e;
+ if(cache.has(key))return cache.get(key);
+ let count=0,best=null,off=[];
+ for(let a=0;a<=100;a++)for(let b=0;b<=100;b++){
+  const r=check(a,b,p,e);
+  if(!r.ok)continue;
+  count++;if(!b)off.push(a);
+  // First A wins a full tie because iteration is in increasing A.
+  if(!best||r.gap>best.gap||r.gap===best.gap&&(r.high<best.high||r.high===best.high&&a+b<best.a+best.b))best=r;
+ }
+ const result={count,best,off};cache.set(key,result);return result;
+}
+function branches(p,e){
+ return [p?null:[solve(1,e),solve(2,e)],e?null:[solve(p,1),solve(p,2)]];
+}
+const lx=v=>(v/10000).toFixed(4);
+const pair=r=>'A '+r.a+'% · B '+r.b+'%';
+const num=n=>n.toLocaleString('en-US');
+const guide=solve(1,0),offer=solve(1,1).best,topA=guide.off.at(-1);
+const test=(a,b=0)=>check(a,b,1,0);
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),put=(id,text)=>$(id).textContent=text;
+const points=['P · Path','E · Edge'];
+let step=0,p=0,e=0;
+const r0=test(40,40),r1=test(offer.a,offer.b),r2=guide.best,r3=test(topA),r4=test(topA+1);
+const steps=[
+ ['Keep the path lit. Limit spill.','The proposal works if both records are right. What if the edge record has A and B backwards?','Compare two settings',['Current',r0],['Proposal',r1],'Find a setting that passes'],
+ ['Leave room on both sides.','Keep the edge order unknown. Choose the pair with the most room before either point fails.','Preferred · '+pair(r2),['Proposal',r1],['Preferred',r2],'Challenge the upper limit'],
+ ['What changes from 67% to 68%?','With B off, A passes from '+guide.off[0]+'% through '+topA+'%. Try the next whole step and watch the edge.','B off · preferred A '+r2.a+'%',['Last pass',r3],['One higher',r4],'Make both records unknown'],
+ ['Which record would you request?','Either row could be backwards. Can one check find a setting either way?']
+];
+function metric(path,n){
+ const delta=path?n-P:E-n,ok=delta>=0;
+ return '<div><small>'+(path?'P · Path low':'E · Edge high')+'</small><div class="reading">'+lx(n)+' <span>lx</span></div><small>'+(path?'Min 14.00 lx':'Max 12.50 lx')+'</small><br><b class="'+(ok?'pass':'fail')+'">'+(ok?'Pass · '+lx(delta)+' spare':lx(-delta)+(path?' too dim':' over cap'))+'</b></div>';
+}
+function math(r,path,edge){
+ put('mathTitle',r?'Calculation · '+pair(r):'How each pair is checked');
+ put('calculation',r?'Path low in lx ('+names[path].toLowerCase()+') · '+orders(r.pl,r.pr,path)+'. Edge high in lx ('+names[edge].toLowerCase()+') · '+orders(r.el,r.er,edge)+'.':'No common command. The two records must be satisfied simultaneously.');
+ function orders(a,b,k){return k?lx(k===1?a:b):lx(a)+' as listed or '+lx(b)+' reversed'}
+}
+function preview(r){
+ const x=steps[step],i=[3,4].find(i=>x[i][1].a===r.a&&x[i][1].b===r.b);
+ const matched=step===1&&r.a===56&&r.b===14;
+ $('filmStart').setAttribute('aria-pressed',String(matched));
+ put('pickHeading',step===2&&!i?'Reference settings with B off':x[2]);
+ for(const [k,j] of [['first',3],['second',4]])$(k).setAttribute('aria-pressed',String(i===j));
+ for(const k of ['a','b']){
+  $(k).value=r[k];put('o'+k,r[k]+'%');$(k).setAttribute('aria-valuetext',r[k]+'%');
+  put('lamp'+k.toUpperCase(),k.toUpperCase()+' '+r[k]+'%');
+  $('glow'+k.toUpperCase()).setAttribute('opacity',r[k]?0.32+0.0068*r[k]:0);
+ }
+ put('echo',(r.ok?'Pass':'Fail')+' · P '+lx(r.low)+' lx · E '+lx(r.high)+' lx');put('which',(i?x[i][0]:matched?'Film':'Custom')+' preview');put('pair',pair(r));
+ put('state',r.ok?'Pass':'Fail');$('state').className=r.ok?'pass':'fail';
+ $('metrics').innerHTML=metric(true,r.low)+metric(false,r.high);
+ put('basis','P as listed · E unknown · ±3% output · Night only');
+ let msg='Edge high is <strong>'+lx(r.el)+' lx as listed</strong> and <strong>'+lx(r.er)+' lx reversed</strong>. ';
+ if(r.a===r.b)msg='Swapping A and B makes no difference at equal levels. ';
+ if(!r.ok)msg+=(r.low<P?'The path falls below 14 lx. ':'')+(r.high>E?'The edge exceeds 12.50 lx.':'');
+ else msg+='Both orders pass.';
+ if(step===0&&i===4)msg='The edge reaches <strong>'+lx(r.el)+' lx as listed</strong> but <strong>'+lx(r.er)+' lx reversed</strong>. One possible order breaks the cap.';
+ if(step===1)msg=(i===4?'Both orders pass.':msg.trimEnd())+' Among <strong>'+num(guide.count)+' passing pairs</strong>, '+pair(r2)+' keeps the largest buffer, '+lx(r2.gap)+' lx, to the nearer limit.';
+ if(step===2&&i)msg=i===3?'The edge has just <strong>'+lx(r3.gap)+' lx</strong> to spare. At the preferred '+r2.a+'%, both points have at least '+lx(r2.gap)+' lx to spare.':'At '+topA+'%, the edge reaches <strong>'+lx(r3.high)+' lx</strong>. At '+(topA+1)+'%, it reaches <strong>'+lx(r4.high)+' lx</strong>. '+topA+'% is the highest passing A with B off. '+r2.a+'% leaves more room for error.';
+ if(matched)msg='Now select <strong>Preferred</strong>. Compare the same path minimum with a lower edge maximum. The edge record stays unknown.';
+ if(step===1&&i===4)msg+=' Compared with A 56% and B 14%, the path minimum is unchanged and the edge maximum is 10.2% lower.';
+ $('reason').innerHTML=msg;
+ put('announce',pair(r)+'. '+$('state').textContent+'. Path low '+lx(r.low)+' lux. Edge high '+lx(r.high)+' lux. '+$('reason').textContent);
+ math(r,1,0);
+}
+function rowControls(){
+ $('rows').innerHTML=points.map((s,j)=>'<div style="margin-top:15px"><strong id="row'+j+'">'+s+'</strong><div role="group" aria-labelledby="row'+j+'" class="picks">'+names.map((n,i)=>'<button id="r'+j+i+'">'+n+'</button>').join('')+'</div></div>').join('');
+ for(let j=0;j<2;j++)for(let i=0;i<3;i++)$('r'+j+i).onclick=()=>{if(j)e=i;else p=i;records()};
+ const start=branches(0,0);
+ $('branchRows').innerHTML=start.map((row,k)=>'<tr><th scope="row">'+(k?'E only':'P only')+'</th>'+row.map(s=>'<td>'+num(s.count)+(s.best?'<b>'+pair(s.best)+'</b>':'<b>Hold</b>')+'</td>').join('')+'</tr>').join('');
+ const useful=start.findIndex(row=>row.every(s=>s.count));
+ const pairChange=useful>=0&&pair(start[useful][0].best)!==pair(start[useful][1].best);
+ put('lesson',useful<0?'Neither check guarantees a setting.':'Request the '+(useful?'edge':'path')+' record first. Either answer unlocks a setting.'+(pairChange?' The preferred lamp changes with the answer.':''));
+}
+function records(){
+ const s=solve(p,e),b=s.best,choices=branches(p,e);
+ for(let j=0;j<2;j++)for(let i=0;i<3;i++)$('r'+j+i).setAttribute('aria-pressed',String(i===(j?e:p)));
+ const count=num(s.count)+' of 10,201 pairs pass';
+ const k=choices.findIndex(c=>c&&c.every(x=>x.count));
+ const witness=solve(1,e).best;
+ const opposite=witness&&check(witness.a,witness.b,2,e);
+ const reason=b?'Path low '+lx(b.low)+' lx (min 14). Edge high '+lx(b.high)+' lx (max 12.50). '+(p*e?'Both records are fixed in this scenario.':'This pair covers every remaining order.'):
+ 'No pair meets both limits in every order.'+(k<0?'':' Check '+(k?'E':'P')+(e?' next.':' first.'))+(opposite&&opposite.low<P?' For example, '+pair(witness)+' can leave just '+lx(opposite.low)+' lx on the path if P is reversed.':'');
+ $('outcome').innerHTML='<small>Scenario · P '+names[p].toLowerCase()+' · E '+names[e].toLowerCase()+'</small><h2 class="'+(b?'pass':'fail')+'">'+(b?'Prefer '+pair(b):'Hold · no common pair')+'</h2><p><b>'+count+'</b> · Night only · ±3%</p><p style="margin-top:8px">'+reason+'</p>';
+ put('announce',$('outcome').innerText);math(b,p,e);
+}
+function go(i,move=true){
+ step=i;const x=steps[i],lab=i===3;
+ $('review').className=lab?'records':'';
+ for(const id of ['guide','next','custom','display'])$(id).hidden=lab;
+ for(const id of ['recordInputs','recordsResult'])$(id).hidden=!lab;
+ for(let j=0;j<4;j++)$('nav'+j).setAttribute('aria-current',j===i?'step':'false');
+ if(i===0)$('title').innerHTML=x[0].replace('Limit spill.','<span>Limit spill.</span>');else put('title',x[0]);put('question',x[1]);
+ put('tag',['Night review · Two lamps','Search · 10,201 pairs','Test · One percentage point','Records · Hypothetical answers'][step]);
+ $('custom').open=false;$('filmStart').hidden=i!==1;
+ if(lab)records();
+ else{
+  for(const [id,j] of [['first',3],['second',4]]){
+   const [name,r]=x[j];$(id).innerHTML=name+'<b>'+pair(r)+'</b>';$(id).onclick=()=>preview(r);
+  }
+  $('next').innerHTML=x[5]+'<span aria-hidden="true">→</span>';preview(x[i===2?3:4][1]);
+ }
+ if(move){$('title').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+for(let j=0;j<4;j++)$('nav'+j).onclick=()=>go(j);
+$('filmStart').onclick=()=>preview(test(56,14));
+$('next').onclick=()=>{if(step===2)p=e=0;go(step+1)};
+$('a').oninput=$('b').oninput=()=>preview(test(+$('a').value,+$('b').value));
+$('bothUnknown').onclick=()=>{p=e=0;records()};
+$('back').onclick=()=>go(0);
+$('reset').onclick=()=>{p=e=0;$('math').open=false;go(0)};
+rowControls();go(0,false);
+</script>
+</body></html>

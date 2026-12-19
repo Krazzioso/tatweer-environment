@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Broll · A night walk in Liwa</title>
+<!--
+MIT License
+
+Copyright (c) 2026 Team Broll
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Scope: For this repository, "Software" means only Team Broll's original
+outdoor-lighting simulator code and its original calculation code. This
+license does not cover third-party materials, including any photometric data
+or extracts, even when embedded alongside the code, or data and extracts
+from published studies. See SOURCES.md for their provenance. No rights in
+third-party materials are granted by this license.
+
+Preliminary BEGA 84659K4, 69 candela cells, LUMCat / IES Library via three.js r180. No photometry licence granted.
+-->
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#091522;--panel:#122434;--line:#304557;--dim:#bacbd7;--white:#f7f6ee;--gold:#ffcf86;--mint:#99ead6;--bad:#ffb392}
+body{margin:0;background:radial-gradient(ellipse at 25% 0,#142b3e,transparent 700px),var(--bg);color:var(--white);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1160px,93%);margin:auto}
+header,.row,.nav,.options{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:14px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;letter-spacing:-1px;font-weight:750;display:flex;align-items:center;gap:9px}.brand svg{width:31px}
+.tag,small,footer,.fine{font-size:14px;color:var(--dim)}
+.tag{margin-right:auto;padding-left:15px;border-left:1px solid #516374}
+p,h1,h2,h3{margin:0}p{margin-top:7px;color:var(--dim)}
+h1,h2,h3{line-height:1.14;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,49px);margin:6px 0}
+h2{font-size:23px}h3{font-size:18px}
+b,strong{color:var(--white)}.eyebrow{font-size:12px;font-weight:750;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.intro{margin:22px 0}
+button,select,summary{min-height:45px;background:#142b3d;border:1px solid #456071;border-radius:11px;color:inherit;font:inherit;cursor:pointer;padding:9px 14px;font-size:15px;font-weight:630;line-height:1.25}
+button:hover,summary:hover,select:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+button[aria-pressed=true],.main{background:var(--gold);border-color:var(--gold);color:#241c17}
+[hidden]{display:none!important}button,select,input{touch-action:manipulation;max-width:100%}select{font-size:16px;width:100%;margin-top:7px}
+.options{gap:7px;margin:12px 0 0}.options>*{flex:1;padding-inline:6px}
+.layout{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
+section,article,details{background:var(--panel);border-radius:20px;border:1px solid var(--line);padding:21px;min-width:0}
+.map{background:#0a1d2c;overflow:hidden}.map svg{display:block;width:calc(100% + 42px);margin:12px -21px 0}
+.map text{fill:#fff8e9;font:600 16px system-ui,sans-serif;paint-order:stroke;stroke:#0e2131;stroke-width:5px;stroke-linejoin:round}
+.map .land{font-size:14px;letter-spacing:2px;fill:#b7d1d3}
+.path{fill:none;stroke-width:3;stroke:#96acb7;stroke-dasharray:4 7;stroke-linecap:round}
+.path.chosen{stroke:var(--gold);stroke-width:5;stroke-dasharray:none}
+#ask{color:var(--gold);font-weight:600}
+.rule{border-top:1px solid var(--line);margin:16px 0;padding-top:15px}
+.verdict{padding:16px 18px;margin-top:14px;border-radius:14px;background:#0b3939;border-left:4px solid var(--mint)}
+.verdict.fail{background:#422b2a;border-color:var(--bad)}
+.verdict.unknown{background:#213749;border-color:var(--dim)}
+.verdict h3{font-size:23px}.verdict p{color:#e4ebee}
+.options.tight button{font-size:14px}
+#track{display:flex;width:100%;height:12px;margin:10px 0 6px;gap:2px}
+#track i{flex:1;border-radius:3px;background:#405364}#track i.lit{background:var(--mint)}
+input[type=range]{width:100%;min-height:34px;margin:0;accent-color:var(--gold)}
+label{display:block;font-weight:600}
+#again{width:100%;margin-top:10px}
+details,article{margin-top:16px}
+summary{margin:-8px;background:none;padding:10px;border-color:transparent;font-size:18px}
+details[open]>summary{margin-bottom:8px;color:var(--gold)}
+#reviewText{white-space:pre-line;color:#e9f1f5;user-select:text}
+footer{padding:20px 0 36px}
+@media(max-width:820px){.layout{grid-template-columns:1fr;gap:12px}header,main,footer{width:min(94%,600px)}header{padding:8px 0}.brand{font-size:21px}.tag{padding-left:9px;font-size:13px}.intro{margin:15px 0}.intro p{font-size:15px}section,details,article{padding:15px;border-radius:15px}.map svg{width:calc(100% + 30px);margin:9px -15px 0}.options{gap:5px;margin-top:10px}.options button{font-size:14px}h2{font-size:20px}.fine{font-size:14px}.verdict{padding:13px}.map .land{font-size:16px}#reset{padding-inline:11px}}
+@media(max-width:370px){.tag{font-size:12px}.options.tight button{font-size:13px}h1{font-size:28px}header{gap:6px}.map text{font-size:18px}}
+@media print{body,article{background:white!important;color:#102232!important}header,.intro,.layout,details,button,footer,#tools{display:none!important}#reviewText,#review h2{color:#102232}article{border:0}#review{display:block}}
+#footprint{display:block;width:100%;margin:8px 0 0;background:#0b1b29;border-radius:12px}
+#footprint text,#scaleMap text{font:600 15px system-ui,sans-serif;fill:#e4efee;paint-order:stroke;stroke:#0b1b29;stroke-width:4px}
+#footprint .pin{fill:#102535;stroke:#98b3c3;stroke-width:2;stroke-dasharray:3 3}
+#footprint .active{fill:var(--gold);stroke:var(--gold);stroke-dasharray:none}
+#footprint .pin.over{stroke:#ff9465;stroke-width:4}
+#scaleMap{width:100%;display:block;background:#0b1b29;border-radius:12px;margin:12px 0}
+#scaleMap text{font-size:14px}
+#shade{fill:#34776d;stroke:var(--mint);stroke-width:2}
+#scaleMap .test{fill:#e4b96b;stroke:var(--gold)}
+#scaleMap .full{fill:#244354;stroke:#77a5b2}
+#scaleMap .selected{fill:#83ddc9;stroke:var(--mint)}
+#stats{display:flex;gap:10px;margin-top:12px}.metric{padding:12px;flex:1;background:#0d1e2d;border-radius:12px}
+.metric b{display:block;color:var(--mint);font-size:20px}
+.metric small{display:block}
+#aimline{position:relative;background:#667b86;height:7px;border-radius:4px;margin:12px 2px 0}
+#aimline span{position:absolute;top:0;height:100%;background:var(--mint);border-radius:3px}
+#aimline i{position:absolute;width:3px;border-radius:2px;background:white;height:19px;top:-6px;transform:translateX(-50%)}
+#choiceNote{margin-top:12px}
+#receipt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+#receipt>div,.sheet{padding:14px;border:1px solid var(--line);border-radius:13px;background:#0b1d2c;min-width:0}
+#receipt p,.sheet p{font-size:15px}
+.half{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px}
+#grid{display:grid;grid-template-columns:1.13fr repeat(6,1fr);gap:3px;margin:12px 0;align-items:stretch;min-width:0}
+#grid>*{display:flex;align-items:center;justify-content:center;min-width:0;padding:0;font-size:clamp(12px,1.35vw,15px);font-weight:600;min-height:36px}
+#grid span{color:var(--dim)}
+#grid button{background:#233d51;color:white;border:1px solid transparent;border-radius:5px}
+#grid .mid{background:#265964}#grid .bright{background:#71603e}#grid .over{background:#843e30}
+#grid .na{color:#bed0dc;background:repeating-linear-gradient(135deg,#112434,#112434 4px,#253b4a 4px,#253b4a 6px)}
+#grid button[aria-pressed=true]{outline:2px solid white;outline-offset:-3px}
+#grid button:focus-visible{outline-color:var(--gold)}
+#grid button:hover{border-color:#b6f0ea}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;font-size:13px}
+.legend span{padding:4px 7px;border-radius:5px;background:#233d51}
+.legend span:nth-child(2){background:#265964}.legend span:nth-child(3){background:#71603e}.legend span:nth-child(4){background:#843e30}
+#probe{background:#0b1d2c;border-left:3px solid var(--gold);padding:12px;border-radius:9px;margin:10px 0}
+#probe p{color:#e5eff3;margin-top:5px;font-size:14px}
+#probeTitle{color:var(--gold)}
+#what,#scan,#math{scroll-margin-top:10px}
+#technical{margin:22px 0 0}
+#technical h2{margin-top:4px}
+#review{background:linear-gradient(120deg,#133745,#112737)}
+#reviewText{margin:14px 0 4px;line-height:1.6}
+a{color:var(--mint)}#receipt b{color:var(--gold)}
+.group{margin-top:16px}
+summary{cursor:pointer;line-height:1.35}
+#guideNav{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 12px}
+#guideNav button{background:none;padding:5px 0;color:var(--mint);border:none;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:820px){.half,#receipt{grid-template-columns:1fr;gap:12px}#grid>*{min-height:42px}#grid span{min-height:24px}#guideNav{margin-bottom:3px}#footprint{max-height:136px}#stats{gap:7px}.metric{padding:9px}.metric b{font-size:18px}#tapPanel{position:sticky;top:0;background:#122434;padding:4px 0;z-index:1}#tapPanel #probe{margin:2px 0}#tapPanel p{line-height:1.35}#review button{font-size:14px}}
+@media(max-width:370px){#grid{gap:2px}#grid>*{font-size:11px}.metric b{font-size:16px}#review button{padding-inline:9px}}
+@media print{#technical,#guideNav{display:none!important}#review{background:none!important}}
+
+.nudge{margin-top:7px}.nudge input{flex:1;min-width:0}.nudge button{width:45px;padding:0;font-size:21px}
+button:disabled{opacity:.5;cursor:default}
+#extension{color:var(--mint);font-weight:620;font-size:14px}
+#receipt p{overflow-wrap:anywhere}
+#out{scroll-margin:14px}
+@media(max-width:420px){.options button{padding-inline:4px}#footprint text{font-size:17px}}
+@media(max-height:520px){#tapPanel{position:static}}
+
+#t5,#t3{min-width:52px}
+#edgeBox .options button{min-width:0}
+#guideNav button{font-size:14px}
+#scan .sheet h3,#out h3{overflow-wrap:anywhere}
+@media(max-width:420px){#guideNav{gap:0 15px}#guideNav button{font-size:13px}}
+
+@media(max-width:420px){.options button{min-width:0;overflow-wrap:anywhere;padding:9px 5px}.verdict h3{font-size:20px}#reviewText{overflow-wrap:anywhere}}
+</style></head><body>
+<header><a href="index.html" class="brand" aria-label="Broll home" style="color:inherit;text-underline-offset:4px"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#ffcf86"/><path d="M8 26 15 9h6l7 17h-6l-4-11-4 11z" fill="#142432"/><circle cx="18" cy="25" r="2.4" fill="#142432"/></svg>Broll</a><span class="tag">Liwa · Camp example</span><button id="reset">Reset</button></header>
+<main><noscript>Enable JavaScript for the comparison. This sketch alone cannot assess lighting.</noscript>
+<div class="intro"><div class="eyebrow">Fictional overnight camp</div><h1>Where should the light stop?</h1><p>Pick the walk guests need after dark. Where should the dunes stay dark at the same time? The sketch changes the question. The calculation below uses a separate fictional lamp and fixed geometry.</p></div>
+<div class="layout">
+<section class="map"><h2>Which walk matters most?</h2>
+<div class="options" id="routes"><button id="r0">Tents to dining</button><button id="r1">Tents to toilets</button><button id="r2">Dining to toilets</button></div>
+<svg viewBox="0 0 460 230" role="img" aria-labelledby="mapTitle">
+<title id="mapTitle">Fictional camp. Solid amber marks the selected walking route. Dashed paths are other routes.</title>
+<defs>
+ <linearGradient id="sand" x2="0.85" y2=".25"><stop stop-color="#1d4351"/><stop offset="1" stop-color="#102738"/></linearGradient>
+ <radialGradient id="lamp"><stop stop-color="#ffbb64" stop-opacity=".45"/><stop offset="1" stop-color="#ffbf66" stop-opacity="0"/></radialGradient>
+ <g id="tent"><path fill="#ca9460" d="M-17 7 0-13 18 7 0 12Z"/><path fill="#f7c87a" d="M0-13 18 7 0 12Z"/><path fill="#433135" d="M0-6 6 10 0 12-6 10Z"/></g>
+</defs>
+<path d="M0 14Q113 97 217 39T460 32V230H0Z" fill="#112b3c"/>
+<path fill="url(#sand)" d="M0 183Q72 102 166 156T326 177Q394 158 460 54V230H0Z"/>
+<g stroke="#446777" fill="none" opacity=".65">
+ <path d="M0 182Q72 102 166 156T326 177Q394 158 460 54M0 199Q76 113 161 166T331 185Q400 160 460 81M0 211Q70 141 151 175T350 189Q414 162 460 97M0 13Q113 96 217 38T460 31"/>
+</g>
+<path fill="none" stroke="#89d5ce" stroke-width="2" stroke-dasharray="2 6" d="M0 156Q73 108 165 139T316 158Q401 124 460 54"/>
+<text class="land" x="222" y="213" text-anchor="middle">DUNES / OPEN DESERT</text>
+<g fill="url(#lamp)"><circle cx="80" cy="77" r="62"/><circle cx="238" cy="121" r="62"/><circle cx="378" cy="47" r="60"/></g>
+<path id="p0" class="path" d="M80 82Q175 65 237 118"/>
+<path id="p1" class="path" d="M80 82Q202 4 377 48"/>
+<path id="p2" class="path" d="M237 118Q332 112 377 48"/>
+<g stroke="#f3c380" fill="#ffdaa2"><circle cx="80" cy="82" r="5"/><circle cx="237" cy="118" r="5"/><circle cx="377" cy="48" r="5"/></g>
+<use href="#tent" x="40" y="59"/><use href="#tent" x="76" y="47"/><use href="#tent" x="41" y="90"/>
+<path fill="#ffd496" d="M214 92 237 73 262 92 237 100Z"/><path fill="#aa764c" d="M214 92 237 73 237 100Z"/>
+<path fill="#edbd84" d="M395 24h34v28h-34z"/><path fill="#815a44" d="M399 31h11v21h-11zM414 31h11v21h-11z"/>
+<text x="28" y="121">Guest tents</text><text x="237" y="146" text-anchor="middle">Dining</text><text x="392" y="79" text-anchor="middle">Toilets</text>
+</svg>
+<p class="fine" id="routeName"></p><p id="ask"></p><p class="fine">Schematic only. No route has been measured or assessed.</p>
+</section>
+<section><div class="eyebrow">Illustrative one-lamp test</div>
+<h2 style="margin-top:6px">Where should darkness start?</h2>
+<p class="fine">Try to keep the path at or above 14 lx and vertical spill at or below 12.5 lx. The 8 m lamp and limits belong only to this separate test.</p>
+<div class="options tight"><button id="two">S1 + S2 only</button><button id="three">Include S3</button><button id="band">Whole band</button></div>
+<div id="edgeBox" hidden><div class="options"><button id="narrow">Exclude S3 · 205°</button><button id="wide">Include S3 · 200°</button></div><label for="edge" class="row" style="margin-top:12px">Start bearing <b id="edgeVal"></b></label><input type="range" min="200" max="205" step=".05" value="205" id="edge"><div class="row fine"><span>200° · wider</span><span>205° · narrower</span></div><p id="extension"></p></div>
+<svg id="footprint" viewBox="0 0 400 148" role="img" aria-labelledby="sketchTitle">
+<title id="sketchTitle">Scaled detail of the spill checks, viewed from above. Solid markers are included. A solid outline includes the full band.</title>
+<path id="strip" fill="#1b3648" stroke="#7b9cac" stroke-dasharray="5 5"/>
+<path id="shade"/>
+<g stroke="#7c9cac" stroke-width="1"><path d="M79 112v5M160 106v9M332 29l23-12"/></g>
+<circle class="pin" id="dot0" r="6"/><circle class="pin" id="dot1" r="6"/><circle class="pin" id="dot2" r="6"/>
+<text x="68" y="136">S3</text><text x="150" y="136">S1</text><text x="357" y="20">S2</text>
+<text x="208" y="25" text-anchor="middle">Spill area · plan view</text>
+<text x="368" y="133" text-anchor="end">Toward pole ↓</text>
+</svg><p class="fine" id="coverage"></p>
+<div id="out" class="verdict" role="status" aria-atomic="true"><h3 id="count">Hold · Calculation has not loaded</h3><p id="outcome"></p><p id="next"></p></div>
+<div class="row rule" style="margin-bottom:0"><b>Possible aim error</b><div class="options" style="margin:0"><button id="t5">±5°</button><button id="t3">±3°</button></div></div>
+<p class="fine">Allow for error when installing the lamp. Verify that the tighter accuracy is achievable.</p>
+<label for="aim" class="row" style="margin-top:12px">Selected aim <b id="aimVal"></b></label><div class="row nudge"><button id="back" aria-label="Decrease aim by 0.1 degree">−</button><input type="range" id="aim" min="-20" max="20" step=".1" value="-5"><button id="forward" aria-label="Increase aim by 0.1 degree">+</button></div>
+<div id="aimline" aria-hidden="true"><span id="safe"></span><i id="pointer"></i></div><div class="row fine"><span>−20°</span><span>401 choices · 0.1° steps</span><span>+20°</span></div>
+<div class="fine" id="choiceNote"></div><button id="again" class="main" hidden></button>
+</section></div>
+<nav id="guideNav" aria-label="Technical views"><button id="openLimits">Check all aim ranges</button><button id="openGrid">Inspect the 96 locations</button></nav>
+<article id="review"><h2>What would you change?</h2><div id="tools"><label for="objection" style="margin-top:10px">Challenge the example</label>
+<select id="objection"><option value="open">Check the proposed boundary</option><option value="missing">A route or stop is missing</option><option value="fixed">The lamp cannot be aimed</option><option value="zero">I need zero direct spill</option><option value="other">This example does not fit</option></select></div>
+<p id="reviewText"></p><button id="select" style="margin-top:13px">Select text to copy</button> <button id="print">Print summary</button></article>
+<div id="technical">
+<div class="eyebrow">Technical review · separate test geometry</div><h2>Inspect the evidence</h2>
+<details id="what"><summary>Which settings survive the full error range?</summary>
+<div class="half"><div>
+<h3 id="windowTitle"></h3><div id="stats"><div class="metric"><small>Lowest path light</small><b id="min"></b><small id="minAt"></small></div><div class="metric"><small>Highest spill</small><b id="max"></b><small id="maxAt"></small></div></div>
+<p id="windowNote"></p><p id="installed"></p><p id="robust"></p><p id="discrete"></p><p class="fine">All angles are degrees. Continuous ranges are closed and endpoints displayed approximately. Selectable aims are exact tenths. Decisions use unrounded values.</p>
+</div><div><h3>Where does the last choice disappear?</h3><p id="threshold"></p><p id="boundary"></p><p class="fine">The line is a test of what needs protection. Moving it to make a light pass would change the question.</p>
+<div class="options"><button id="leftLimit">202.5°</button><button id="betweenLimit">202.55°</button><button id="rightLimit">202.6°</button></div><p class="fine">Compare these starts at ±5° with the selected aim unchanged. The middle one tests whether a continuous solution is selectable.</p></div></div>
+<div id="receipt"></div>
+</details>
+<details id="scan"><summary>Inspect 96 locations on two planes</summary>
+<div class="half">
+<div><h3>One installed angle</h3><p>This grid is a snapshot. Change the view without changing the nominal aim or tolerance above.</p>
+<div class="options"><button id="zero">Installed 0°</button><button id="adverse">Peak spill angle</button></div>
+<label class="row group" for="yaw">Installed yaw <b id="yawVal"></b></label><input id="yaw" type="range" min="-20" max="20" step=".1" value="0">
+<p id="snapshot"></p>
+<svg id="scaleMap" viewBox="0 0 400 310" role="img" aria-label="Scaled one-lamp test in metres. The task is above the pole. Spill checks are below the pole. These sectors are separate from the camp drawing.">
+<path d="M15 153H378M320 10V296" stroke="#476273" stroke-dasharray="4 5"/>
+<path id="taskArc" class="test"/><path id="zoneArc" class="full"/><path id="partArc" class="selected"/>
+<circle cx="320" cy="153" r="5" fill="#ffe2ae"/>
+<g id="mapDots"></g>
+<text x="304" y="141">Pole</text><text x="17" y="101">Task · ground</text><text x="16" y="296">Spill grid · plan footprint</text><text x="320" y="262" text-anchor="middle">2 m</text><path d="M292.5 275h55m-55-5v10m55-10v10" stroke="white" stroke-width="2"/>
+</svg>
+<p class="fine">Plan to scale. Bearings increase counterclockwise from right. The task covers β 145–155°, γ 42.5–47.5°, z = 0 m, normal up. Its minimum is 14 lx. The wider spill grid covers β 200–215° at radii 7.00–7.64 m. The 12.5 lx cap applies only to included vertical receptors.</p>
+<div class="sheet group"><h3>Three spill checks at this angle</h3><div id="points"></div><p id="angleTask"></p></div>
+<p class="fine">S3 extends the bearing span. It is outside S1–S2. The two points alone define no protected perimeter. Refining the original band tests a different question from widening it.</p>
+</div>
+<div><div class="options" style="margin-top:0"><button id="vertical">Vertical · 1 m</button><button id="ground">Ground · 0 m</button></div>
+<p id="planeText"></p><p class="fine">Rows are bearing β every 1°. Columns are γ at 1 m every 0.5°, from 45° to 47.5°. Ground uses the same locations and recomputes γ. Tap a cell for both values.</p>
+<div class="legend"><span>Below 8</span><span>8 to &lt;12</span><span>12 to &lt;16</span><span>16+ lx</span><span>— Unknown</span></div>
+<p class="fine">Colours show magnitude only. All 96 positions stay visible, including those outside your selection. Cells show rounded lx.</p>
+<p id="gridMax"></p><p id="gridBound" class="fine"></p>
+<div id="tapPanel"><div id="probe" role="status"><b id="probeTitle"></b><p id="probeRead"></p><p id="probeFlag"></p></div></div>
+<div id="grid" role="group" aria-label="Sampled illuminance, lux"></div>
+</div></div></details>
+<details id="math"><summary>Model, source and limits</summary>
+<p>One optical centre at (0, 0, 8) m, direct light only. Local plane C = bearing β − installed yaw. γ is measured from downward vertical. Radius = (8 − z) tan γ. We interpolate candela bilinearly only within C 125–235° and γ 42.5–47.5°. Lux = intensity × incidence cosine ÷ distance². The cosine is cos γ on level ground and sin γ on an upright surface facing the pole.</p>
+<p>For the path, test all swept C endpoints and interior table knots at each γ knot. Within each γ cell the logarithm of positive intensity times cos³ γ is concave, so the minimum occurs at an endpoint. For either band, intensity falls with C at every covered γ. The largest spill lies at the lowest bearing and highest installed yaw. We maximize intensity × sin γ × cos² γ over γ, including any interior stationary point. The grid illustrates the calculation. The continuous verdict uses the bounds above.</p>
+<p>Only installed yaw from −20° to +20° is assessed. A window extending beyond it cannot pass. A known failing angle still demonstrates failure. Any uncovered part stays unresolved. No reflection, obstruction, other lamps, mounting-height variation or uncertain lamp output is modeled.</p>
+<p>Preliminary BEGA 84659K4 · 69 intensity values from the public one-lamp exercise. LUMCat / IES Library via three.js r180. Calibration and production match are unverified. No third-party data licence is granted. These numbers and limits are illustrative. This is independent of the two-lamp film.</p>
+</details>
+</div>
+<details><summary>What needs checking on site?</summary><p>Walk each route, mark turns and steps, identify who needs light and when. Confirm which lights can move, their actual height, mounting error and shielding. Check sight lines for glare and verify warmth with spectral information.</p><p>Agree which dune edges, vegetation or potential habitat need protection. Record background and lamp-on readings on the path and beyond it, horizontally at ground level and vertically at agreed heights and directions. Check between the proposed points.</p><p>For upward light, obtain full upper-hemisphere intensity data at installed tilt with shielding. Assess reflected light separately. Sky brightness needs suitable observations and context. Ground lux cannot establish skyglow, wildlife effects, safety or compliance.</p></details>
+</main><footer>Team Broll · Illustrative model · No data sent or saved by this page.</footer>
+<script id="model">
+'use strict';
+// Pinned Type C extract. All bearings and gamma are degrees. No extrapolation.
+const input={"source":{"fixture":"BEGA 84659K4 (Preliminary)","format":"IESNA:LM-63-1995","blob":"fcf33147fc956bd4f1144938d445c6f8c47b8398","sha256":"904c25a329a1dd38d00c1c5985ec56aae9cbf43cc45a00e2d48a77de98941925","multiplier":1,"heads":1},"height":8,"domain":[-20,20],"nominal":[-15,-9,-5,0,15],"allowance":5,"task":{"bearing":[145,155],"gamma":[42.5,47.5],"min":14},"spill":{"max":12.5,"points":[{"id":"S1","bearing":205,"gamma":45,"z":1,"surface":"spill"},{"id":"S2","bearing":215,"gamma":47.5,"z":1,"surface":"spill"}]},"photometry":{"gamma":[42.5,45,47.5],"rows":[[125,3484.4,3392.6,3203.7],[130,3661.2,3584.7,3460.9],[135,3871.8,3869.9,3803.3],[140,3983.7,4070.7,4087.8],[145,4053.3,4183.4,4293.1],[150,4054.3,4243,4393.5],[155,3729.7,4009,4277.9],[160,3095.8,3322.8,3611.9],[165,2649,2758.2,2933.2],[170,2478.7,2555.6,2672],[175,2439.1,2522,2651.4],[180,2456,2566,2716.8],[185,2428.6,2529.8,2693],[190,2341.5,2413.9,2555.7],[195,2207.3,2257.9,2335.9],[200,1996.4,1977.9,1933.3],[205,1646.3,1576.3,1483.8],[210,1324.8,1200.9,1070.9],[215,1054.8,883,738.7],[220,804.6,659.8,523.7],[225,629.6,489.6,373],[230,488.9,362.5,271.5],[235,370.1,248.1,237.4]]}};
+// This fixed demonstration accepts no alternate fixture data. Stop if the pinned model changes.
+if(JSON.stringify(input)!=="{\"source\":{\"fixture\":\"BEGA 84659K4 (Preliminary)\",\"format\":\"IESNA:LM-63-1995\",\"blob\":\"fcf33147fc956bd4f1144938d445c6f8c47b8398\",\"sha256\":\"904c25a329a1dd38d00c1c5985ec56aae9cbf43cc45a00e2d48a77de98941925\",\"multiplier\":1,\"heads\":1},\"height\":8,\"domain\":[-20,20],\"nominal\":[-15,-9,-5,0,15],\"allowance\":5,\"task\":{\"bearing\":[145,155],\"gamma\":[42.5,47.5],\"min\":14},\"spill\":{\"max\":12.5,\"points\":[{\"id\":\"S1\",\"bearing\":205,\"gamma\":45,\"z\":1,\"surface\":\"spill\"},{\"id\":\"S2\",\"bearing\":215,\"gamma\":47.5,\"z\":1,\"surface\":\"spill\"}]},\"photometry\":{\"gamma\":[42.5,45,47.5],\"rows\":[[125,3484.4,3392.6,3203.7],[130,3661.2,3584.7,3460.9],[135,3871.8,3869.9,3803.3],[140,3983.7,4070.7,4087.8],[145,4053.3,4183.4,4293.1],[150,4054.3,4243,4393.5],[155,3729.7,4009,4277.9],[160,3095.8,3322.8,3611.9],[165,2649,2758.2,2933.2],[170,2478.7,2555.6,2672],[175,2439.1,2522,2651.4],[180,2456,2566,2716.8],[185,2428.6,2529.8,2693],[190,2341.5,2413.9,2555.7],[195,2207.3,2257.9,2335.9],[200,1996.4,1977.9,1933.3],[205,1646.3,1576.3,1483.8],[210,1324.8,1200.9,1070.9],[215,1054.8,883,738.7],[220,804.6,659.8,523.7],[225,629.6,489.6,373],[230,488.9,362.5,271.5],[235,370.1,248.1,237.4]]}}"){
+ if(typeof document!=='undefined'){
+  document.getElementById('count').textContent='Hold · The fixture data have changed';
+  document.getElementById('outcome').textContent='Restore the verified file to run this example.';
+ }
+ throw Error('Unexpected fixture, detector or photometric data');
+}
+const R=Math.PI/180,{photometry:{rows:table,gamma:G},task,spill,height:H,domain:[L,U]}=input;
+const C=table.map(row=>row[0]), sites=[...spill.points,{id:'S3',bearing:200,gamma:45,z:1}];
+const aims=Array.from({length:401},(_,i)=>(i-200)/10);
+function cd(c,g){
+ if(!Number.isFinite(c+g)||c<C[0]||c>C.at(-1)||g<G[0]||g>G.at(-1))return null;
+ const i=Math.max(1,C.findIndex(n=>n>=c)),j=Math.max(1,G.findIndex(n=>n>=g));
+ const a=(c-C[i-1])/(C[i]-C[i-1]),b=(g-G[j-1])/(G[j]-G[j-1]);
+ const blend=row=>row[j]+b*(row[j+1]-row[j]);
+ const x=blend(table[i-1]);return x+a*(blend(table[i])-x);
+}
+function lux(c,g,z=1){
+ const i=cd(c,g);if(i===null||!(z===1||z===0))return null;
+ return i*Math.cos(g*R)**2*(z?Math.sin(g*R):Math.cos(g*R))/(H-z)**2;
+}
+function ray(p,y){return y<L||y>U?null:lux(p.bearing-y,p.gamma,p.z)}
+const radius=(g,z=1)=>(H-z)*Math.tan(g*R);
+function sample(b,g,y,z){
+ const r=radius(g),angle=z===1?g:Math.atan(r/H)/R;
+ return {b,g,r,angle,z,y,e:y<L||y>U?null:lux(b-y,angle,z)};
+}
+// For fixed gamma each task segment is affine in C. Positive affine
+// intensity times cos³(gamma) is log-concave in each gamma cell.
+function taskLow(lo,hi){
+ const [a,b]=task.bearing,start=a-hi,end=b-lo;
+ let best=null;
+ for(const c of [start,...C.filter(x=>start<x&&x<end),end])for(const g of G){
+  const e=lux(c,g,0),y=Math.max(lo,a-c);
+  if(e===null)throw Error('Task outside data');
+  if(!best||e<best.e)best={e,b:c+y,g,y};
+ }
+ return best;
+}
+// Over the two vertical rows C=180..235 decreases with C. For this
+// extract the leftmost bearing and highest yaw attain the band maximum.
+function peak(c){
+ const a=cd(c,45),b=cd(c,47.5);if(a===null||b===null)return null;
+ const k=(b-a)/(2.5*R);
+ function slope(g){return k/cd(c,g)+1/Math.tan(g*R)-2*Math.tan(g*R)}
+ let l=45,h=47.5;
+ if(slope(l)<=0)h=l;
+ else if(slope(h)>=0)l=h;
+ else for(let i=0;i<54;i++){let mid=(l+h)/2;if(slope(mid)>0)l=mid;else h=mid}
+ const g=(l+h)/2;return {g,e:lux(c,g)};
+}
+function high(mode,start,y){
+ if(mode==='band')return {...peak(start-y),b:start,y,id:'Band edge'};
+ return sites.slice(0,mode==='two'?2:3).map(p=>({id:p.id,b:p.bearing,g:p.gamma,e:ray(p,y),y})).reduce((a,b)=>a.e>=b.e?a:b);
+}
+// Compute the installed interval from the pinned table. Verify the task
+// transition occurs just once and the spill row ordering is preserved.
+function cross(f,l,h){
+ if(!(f(l)<0&&f(h)>=0))throw Error('No bracket');
+ for(let i=0;i<60;i++){const m=(l+h)/2;if(f(m)>=0)h=m;else l=m}
+ return h;
+}
+function boundaries(){
+ const low=c=>Math.min(...G.map(g=>lux(c,g,0)))-task.min;
+ const knots=C.filter(c=>c<=task.bearing[1]-L),j=knots.findIndex(c=>low(c)<0);
+ if(j<1||knots.slice(j).some(c=>low(c)>=0))throw Error('Task shape changed');
+ if(C.some((c,i)=>c>180&&[45,47.5].some(g=>cd(c,g)>=cd(C[i-1],g))))throw Error('Spill shape changed');
+ const min=cross(y=>low(task.bearing[1]-y),task.bearing[1]-knots[j],task.bearing[1]-knots[j-1]);
+ const limits=sites.map(p=>cross(c=>spill.max-lux(c,p.gamma),180,235));
+ const sector=cross(c=>spill.max-peak(c).e,180,235);
+ return {min,limits,sector};
+}
+const roots=boundaries();
+function ranges(mode,start,tol){
+ if(!['two','three','band'].includes(mode)||!Number.isFinite(start+tol)||start<200||start>205||tol<0)throw Error('Unsupported case');
+ const top=mode==='band'?start-roots.sector:Math.min(...sites.slice(0,mode==='two'?2:3).map((p,i)=>p.bearing-roots.limits[i]));
+ const installed=[Math.max(L,roots.min),Math.min(U,top)],run=[installed[0]+tol,installed[1]-tol];
+ const feasible=run[0]<=run[1]?run:null;
+ const pass=aims.filter(y=>feasible&&y>=run[0]&&y<=run[1]);
+ return {installed,feasible,pass};
+}
+function classifyWindow(covered,min,max){
+ if((min!==null&&min<task.min)||(max!==null&&max>spill.max))return 'fail';
+ return covered&&Number.isFinite(min)&&Number.isFinite(max)?'pass':'unknown';
+}
+function judge(mode,start,aim,tol){
+ if(!Number.isFinite(aim)||aim<L||aim>U)throw Error('Invalid aim');
+ const all=ranges(mode,start,tol),lo=aim-tol,hi=aim+tol,covered=lo>=L&&hi<=U;
+ // Only use the intersection for real failure witnesses. It cannot prove a pass outside.
+ const t=taskLow(Math.max(L,lo),Math.min(U,hi)),s=high(mode,start,Math.min(U,hi));
+ const state=classifyWindow(covered,t.e,s.e);
+ return {...all,lo,hi,covered,t,s,state};
+}
+const chord=2*radius(45)*Math.sin(2.5*R);
+const edgeLimit=t=>({continuous:roots.min+2*t+roots.sector,selectable:Math.ceil(10*(roots.min+t))/10+t+roots.sector});
+
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),txt=(id,x)=>$(id).textContent=x;
+const press=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
+const deg=(x,n=1)=>Number(x.toFixed(n))+'°',lx=x=>x.toFixed(2)+' lx',gap=x=>x>0&&x<.01?'less than 0.01 lx':lx(x);
+const walks=['Guest tents to dining','Guest tents to toilets','Dining to toilets'];
+const asks=['Where does the path turn at the dining entrance?','Does the night route pass another tent that should stay dark?','Is there a step or crossing on the way back from dining?'];
+const notices={missing:'A guest route is missing',fixed:'The light cannot be aimed',zero:'Zero direct spill is required',other:'The example does not fit'};
+const issues={
+ open:'Which stretch should stay dark, if any?',
+ missing:'Pause. Trace the missing walk and mark any stops before testing it.',
+ fixed:'Pause. Check the installed direction and explore shielding or operating hours instead.',
+ zero:'Pause. A positive spill cap cannot prove zero. Review shielding, geometry or hours.',
+ other:'Pause. What would describe the actual night walk more accurately?'
+};
+let mode,tol,route;
+function render(){
+ const aim=Number($('aim').value),start=Number($('edge').value),d=judge(mode,start,aim,tol),n=d.pass.length;
+ for(let k=0;k<3;k++){press('r'+k,k===route);$('p'+k).setAttribute('class',k===route?'path chosen':'path')}
+ txt('routeName','Solid line · '+walks[route]+'. Dotted edge · dunes to discuss.');txt('ask',asks[route]);
+ for(const m of ['two','three','band'])press(m,m===mode);
+ for(const t of [3,5])press('t'+t,t===tol);
+ $('edgeBox').hidden=mode!=='band';press('wide',start===200);press('narrow',start===205);txt('edgeVal',deg(start,2));txt('aimVal',deg(aim));
+ $('back').disabled=aim<=L;$('forward').disabled=aim>=U;
+ const reach=2*radius(45)*Math.sin((205-start)*R/2);
+ txt('extension',start===205?'No extension beyond S1.':(reach*100).toFixed(1)+' cm beyond S1 at the 7 m inner radius.');
+ const area=mode==='two'?'S1 and S2 only · S3 excluded':mode==='three'?'S1, S2 and S3':'Vertical band from '+deg(start,2)+' to 215° · S3 '+(start===200?'included':'excluded');
+ txt('coverage',area+' · '+(mode==='two'?'Solid dots count. The open dot is outside these checks.':mode==='three'?'S3 is '+Math.round(chord*100)+' cm beyond S1, outside the original span.':'The solid outline covers all bearings and radii in this band.'));
+ const fail=d.state==='fail',win=d.state==='pass';
+ const reason=(d.t.e<task.min?'Path '+lx(d.t.e)+' at '+deg(d.t.y)+' misses 14 lx by '+gap(task.min-d.t.e)+'. ':'')+(d.s.e>spill.max?d.s.id+' reaches '+lx(d.s.e)+' at '+deg(d.s.y)+', '+gap(d.s.e-spill.max)+' over 12.5 lx.':'');
+ const result=deg(aim)+' with ±'+tol+'° '+(win?'passes. Path low '+lx(d.t.e)+'. Peak spill '+lx(d.s.e)+' at '+deg(d.s.y)+'.':fail?'fails. '+reason:'is unresolved.')+(!d.covered?' Part of the error range is outside the model.':'');
+ $('out').className='verdict '+d.state;
+ txt('count',n===0?'No selectable aim passes':n===1?'Only 1 of 401 aims passes':n+' of 401 aims pass');txt('outcome',result);
+ txt('next',!n&&d.feasible?'A narrow range works on paper, but the dial skips it. No 0.1° step fits.':!n?'Pause. Recheck what needs protection and what the installation can guarantee.':!win?'A different aim is needed in this test.':'These checks cover only the selected area.');
+ txt('choiceNote',n?'Passing aims · '+listed(d.pass)+' at ±'+tol+'°.':'No passing 0.1° step at ±'+tol+'°.');
+ const trial=d.pass[Math.floor(n/2)];
+ $('again').hidden=!n||win;
+ $('again').onclick=null;if(n&&!win){txt('again','Try '+deg(trial)+' in the model');$('again').onclick=()=>{$('aim').value=trial;render();$('out').scrollIntoView({block:'nearest'})}}
+ const key=$('objection').value;
+ const skipped=!n&&d.feasible?' A continuous interval exists between dial steps.':'';
+ txt('reviewText','Broll · Fictional Liwa camp\n'+walks[route]+' · '+asks[route]+'\nSeparate 8 m lamp test · '+area+' · '+n+' passing aims out of 401. '+result+skipped+'\n'+issues[key]+(key!=='open'?' What should we check first?':'')+' No site finding.');
+ detail(mode,start,aim,tol,d);
+ const blocked=key!=='open';
+ $('choiceNote').hidden=blocked;
+ if(blocked){
+  const reason=notices[key]||'Review required';
+  $('out').className='verdict unknown';
+  txt('count','Hold · '+reason);
+  txt('outcome',issues[key]||'Pause and check the review question.');
+  txt('next','No site decision. The numerical details describe a fictional lamp only.');
+  $('again').hidden=true;$('again').onclick=null;$('safe').hidden=true;
+  txt('windowTitle','Model only · '+$('windowTitle').textContent);
+  txt('reviewText','HOLD · '+reason+'\n'+issues[key]+'\nBroll · Fictional Liwa camp\n'+walks[route]+' · '+asks[route]+'\nSeparate model only · '+area+' · '+deg(aim)+' ±'+tol+'°. No site decision.');
+ }
+}
+function reset(){route=1;mode='two';tol=5;$('objection').value='open';$('aim').value=-5;$('edge').value=205;document.querySelectorAll('details').forEach(x=>x.open=false);resetDetail();render()}
+for(let k=0;k<3;k++)$('r'+k).onclick=()=>{route=k;render()};
+for(const m of ['two','three','band'])$(m).onclick=()=>{if(mode==='three'&&m==='band')$('edge').value=200;mode=m;render();$('out').scrollIntoView({block:'nearest'})};
+for(const t of [3,5])$('t'+t).onclick=()=>{tol=t;render();$('out').scrollIntoView({block:'nearest'})};
+for(const id of ['narrow','wide'])$(id).onclick=()=>{$('edge').value=id==='wide'?200:205;render();$('out').scrollIntoView({block:'nearest'})};
+for(const [id,v] of [['back',-1],['forward',1]])$(id).onclick=()=>{$('aim').value=(Math.round(Number($('aim').value)*10)+v)/10;render()};
+$('edge').oninput=$('aim').oninput=$('objection').onchange=render;
+$('reset').onclick=()=>{reset();window.scrollTo(0,0)};
+$('print').onclick=()=>window.print();
+$('select').onclick=()=>{const r=document.createRange(),s=window.getSelection();r.selectNodeContents($('reviewText'));s.removeAllRanges();s.addRange(r)};
+let plane,inspect,yawChoice;
+const htmlEl=(tag,t)=>{const o=document.createElement(tag);o.textContent=t;return o};
+const attr=(id,k,v)=>$(id).setAttribute(k,v);
+function annulus(map,a,b,inner,outer){
+ const point=(u,r)=>map(u,r).map(x=>x.toFixed(3)).join(' ');
+ const trace=(a,b,r)=>Array.from({length:41},(_,i)=>point(a+(b-a)*i/40,r)).join(' L');
+ return 'M'+trace(a,b,inner)+' L'+trace(b,a,outer)+' Z';
+}
+const crop=(b,r)=>[200+132*r*Math.sin((b-207.5)*R),1029-132*r*Math.cos((b-207.5)*R)];
+const plan=(b,r)=>[320+27.5*r*Math.cos(b*R),153-27.5*r*Math.sin(b*R)];
+function include(b,g){
+ return mode==='band'?b>=Number($('edge').value)&&b<=215:sites.slice(0,mode==='two'?2:3).some(p=>p.bearing===b&&p.gamma===g);
+}
+function plot(start,d){
+ const shape=(map,a)=>annulus(map,a,215,radius(45),radius(47.5));
+ attr('strip','d',shape(crop,200));attr('shade','d',mode==='band'?shape(crop,start):'M0 0');
+ attr('taskArc','d',annulus(plan,145,155,radius(42.5,0),radius(47.5,0)));
+ attr('zoneArc','d',shape(plan,200));attr('partArc','d',mode==='band'?shape(plan,start):'M0 0');
+ $('mapDots').replaceChildren();
+ sites.forEach((p,i)=>{
+  const r=radius(p.gamma),[x,y]=crop(p.bearing,r),on=include(p.bearing,p.gamma);
+  attr('dot'+i,'cx',x);attr('dot'+i,'cy',y);attr('dot'+i,'class','pin'+(on?' active':''));
+  const circle=document.createElementNS('http://www.w3.org/2000/svg','circle'),[px,py]=plan(p.bearing,r);
+  circle.setAttribute('cx',px);circle.setAttribute('cy',py);circle.setAttribute('r',4);
+  circle.setAttribute('fill',on?'#ffcf86':'#0b1b29');circle.setAttribute('stroke','#e9eae0');$('mapDots').append(circle);
+ });
+ const strip=$('safe');strip.hidden=!d.pass.length;
+ if(d.pass.length){
+  strip.style.left=(d.pass[0]-L)/40*100+'%';strip.style.width=Math.max(.35,(d.pass.at(-1)-d.pass[0])/40*100)+'%';
+ }
+ $('pointer').style.left=(Number($('aim').value)-L)/40*100+'%';
+}
+const pretty=pair=>pair?deg(pair[0],6)+' to '+deg(pair[1],6):'none';
+function listed(a){return !a.length?'none':a.length===1?deg(a[0]):deg(a[0])+' to '+deg(a.at(-1))}
+function audit(m,start,aim,t,d){
+ for(const [key,b] of [['leftLimit',202.5],['betweenLimit',202.55],['rightLimit',202.6]])press(key,m==='band'&&t===5&&start===b);
+ txt('windowTitle',(m==='band'?'Band from '+deg(start,2):m==='two'?'Two checks':'Three checks')+' · '+d.pass.length+' of 401 · installed '+deg(d.lo)+' to '+deg(d.hi));
+ for(const [id,p] of [['min',d.t],['max',d.s]]){
+  txt(id,lx(p.e));txt(id+'At','At yaw '+deg(p.y)+' · β '+deg(p.b,3)+' · γ '+deg(p.g,4));
+ }
+ txt('windowNote',d.covered?'Full yaw window covered. The worst task and spill can occur at different angles.':'Partial coverage only. The extremes shown cover only the supported portion. A known miss still rules out this aim.');
+ txt('installed','Installed angles meeting both limits ≈ '+pretty(d.installed)+'.');
+ txt('robust','Continuous nominal aims at ±'+t+'° ≈ '+pretty(d.feasible)+'.');
+ txt('discrete','Selectable · '+listed(d.pass)+' ('+d.pass.length+' of 401).');
+ const x=edgeLimit(5),move=2*radius(45)*Math.sin((205-x.selectable)*R/2);
+ txt('threshold','At ±5°, widening from 205° past about '+deg(x.selectable,6)+' removes the last selectable aim. That is about '+(move*100).toFixed(1)+' cm along a straight chord at radius 7 m. Continuous aims vanish below '+deg(x.continuous,6)+'.');
+ txt('boundary','At ±3° every tested band start from 200° to 205° retains at least one choice. This assumes the tighter accuracy can be achieved.');
+ $('receipt').replaceChildren();
+ for(const [label,type,edge] of [['S1 + S2','two',205],['S1 + S2 + S3','three',200],['Band 205–215°','band',205],['Band 200–215°','band',200]]){
+  const box=htmlEl('div','');box.append(htmlEl('b',label));
+  for(const t of [5,3]){
+   const z=ranges(type,edge,t);box.append(htmlEl('p','±'+t+'° · '+z.pass.length+' choices · '+listed(z.pass)+' · continuous '+pretty(z.feasible)));
+  }
+  $('receipt').append(box);
+ }
+}
+function probe(y){
+ const [b,g]=inspect,v=sample(b,g,y,1),h=sample(b,g,y,0),on=include(b,g);
+ txt('probeTitle','β '+deg(b)+' · radius '+v.r.toFixed(3)+' m · yaw '+deg(y));
+ txt('probeRead','Vertical '+v.e.toFixed(4)+' lx (γ '+deg(g)+'). Ground '+(h.e===null?'unknown':h.e.toFixed(4)+' lx')+' (γ '+deg(h.angle,3)+').');
+ txt('probeFlag',on?'Vertical at this yaw '+(v.e>spill.max?'exceeds':'meets')+' the 12.5 lx cap. Ground has no spill cap.':'Outside selected checks. No limit applied here.');
+}
+function scan(d){
+ const y=yawChoice==='follow'?Number(d.s.y.toFixed(1)):Number($('yaw').value);
+ $('yaw').value=y;txt('yawVal',deg(y));press('zero',y===0&&yawChoice!=='follow');press('adverse',yawChoice==='follow');
+ press('vertical',plane===1);press('ground',plane===0);
+ txt('planeText',plane?'Vertical · z = 1 m · normal horizontally toward the pole · lx':'Horizontal · z = 0 m · normal upward · lx. No vertical limit applied.');
+ txt('snapshot',(yawChoice==='follow'?'Following the supported peak spill angle. ':'Fixed snapshot. ')+(y<d.lo||y>d.hi?'Outside the selected aim window.':'Inside the selected aim window.'));
+ const pts=$('points');pts.replaceChildren();
+ for(const p of sites){
+  const e=ray(p,y),on=include(p.bearing,p.gamma);
+  pts.append(htmlEl('p',p.id+' · β '+deg(p.bearing)+' · γ '+deg(p.gamma)+' · '+lx(e)+' · '+(on?e>spill.max?'over cap':'within cap':'outside selection')));
+ }
+ txt('angleTask','Task minimum at this yaw · '+lx(taskLow(y,y).e)+'.');
+ const grid=$('grid');grid.replaceChildren();grid.append(htmlEl('span','β / γ'));
+ for(let i=0;i<6;i++)grid.append(htmlEl('span',deg(45+i/2)));
+ let worst=null,unknown=0,chosen=null;
+ for(let b=200;b<=215;b++){
+  grid.append(htmlEl('span',deg(b)));
+  for(let j=0;j<6;j++){
+   const g=45+j/2,p=sample(b,g,y,plane),n=p.e;
+   if(n===null)unknown++;else if(!worst||n>worst.e)worst=p;
+   const cell=htmlEl('button',n===null?'—':n.toFixed(1));
+   cell.className=n===null?'na':n>=16?'over':n>=12?'bright':n>=8?'mid':'';
+   const active=b===inspect[0]&&g===inspect[1];if(active)chosen=cell;
+   cell.setAttribute('aria-pressed',String(active));
+   cell.setAttribute('aria-label','Bearing '+b+'°, radius '+p.r.toFixed(3)+' m, '+(n===null?'outside photometry':n.toFixed(4)+' lux'));
+   cell.onclick=()=>{if(chosen)chosen.setAttribute('aria-pressed','false');chosen=cell;cell.setAttribute('aria-pressed','true');inspect=[b,g];probe(y)};
+   grid.append(cell);
+  }
+ }
+ txt('gridMax','Full grid · '+(96-unknown)+' supported, '+unknown+' unknown. Highest supported sample '+worst.e.toFixed(4)+' lx at β '+deg(worst.b)+', radius '+worst.r.toFixed(3)+' m.'+(plane?'':' Missing directions fall below γ 42.5°.'));
+ const continuous=peak(200-y);
+ txt('gridBound',plane?'Full 200–215° band at this yaw · continuous peak '+continuous.e.toFixed(4)+' lx at β 200°, γ '+deg(continuous.g,4)+'. This wider comparison does not change your selection.':'The ground maximum covers only supported samples. The missing area remains unknown.');
+ probe(y);
+}
+function detail(m,start,aim,t,d){
+ plot(start,d);audit(m,start,aim,t,d);scan(d);
+}
+function resetDetail(){inspect=[200,45];plane=1;yawChoice='fixed';$('yaw').value=0}
+for(const [id,v] of [['vertical',1],['ground',0]])$(id).onclick=()=>{plane=v;render()};
+$('yaw').oninput=()=>{yawChoice='fixed';render()};
+$('adverse').onclick=()=>{yawChoice='follow';render()};
+$('zero').onclick=()=>{yawChoice='fixed';$('yaw').value=0;render()};
+for(const [id,b] of [['leftLimit',202.5],['betweenLimit',202.55],['rightLimit',202.6]])$(id).onclick=()=>{mode='band';tol=5;$('edge').value=b;render();$('windowTitle').scrollIntoView({block:'nearest'})};
+for(const [id,target] of [['openGrid','scan'],['openLimits','what']])$(id).onclick=()=>{$(target).open=true;$(target).scrollIntoView({block:'start'})};
+
+reset();
+</script></body></html>

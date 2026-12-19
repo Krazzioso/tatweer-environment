@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081d23">
+<script>
+if (['view','allowance','familiarize'].some(key=>new URLSearchParams(location.search).has(key))) {
+  location.replace('Aiming.html'+location.search+location.hash);
+}
+</script>
+<title>Broll · Al Dhafra lighting simulator | Tatweer Environment</title>
+<meta name="description" content="Try a fictional two-lamp lighting decision in Al Dhafra. Compare light at a path and its edge, then decide which record to check.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--night:#081d23;--line:#325055;--a:#ffcc82;--t:#9fe7d5;--m:#bad0ce}
+body{margin:auto;max-width:1250px;padding:0 5%;background:radial-gradient(ellipse at 76% 22%,#12393d,transparent 52%),var(--night);color:#f8f6e9;font:16px/1.52 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:5px}
+a:focus-visible,input:focus-visible+label{outline:3px solid white;outline-offset:3px}
+header,footer,nav,.brand,.cta{display:flex;align-items:center;gap:1em}
+header,footer{justify-content:space-between;padding:21px 0}
+header{border-bottom:1px solid var(--line)}
+.brand{font-weight:750;font-size:23px;letter-spacing:-1px;gap:9px}
+.brand span{font-size:13px;color:var(--m);letter-spacing:0;font-weight:500;padding-left:13px;margin-left:5px;border-left:1px solid var(--line)}
+nav{font-size:14px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--a);text-decoration:underline}
+main{display:grid;grid-template-columns:.89fr 1.11fr;gap:5%;align-items:center;margin:clamp(40px,6vw,84px) 0}
+.k{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--t);font-weight:700}
+h1{font:500 clamp(48px,5.5vw,74px)/1.04 Georgia,serif;letter-spacing:-.048em;margin:20px 0}
+em{color:var(--a)}
+p,footer{color:var(--m)}
+p{font-size:clamp(17px,1.5vw,20px);max-width:40ch}
+p b{color:var(--a)}
+.cta{display:inline-flex;justify-content:center;border-radius:10px;background:var(--a);color:#11292d;padding:16px 21px;font-weight:750;text-decoration:none;margin:9px 0 14px}
+.cta:hover{background:#ffe0ac}
+small{display:block;color:var(--m);font-size:14px}
+section small{max-width:42ch}
+fieldset{min-width:0;position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0d292f;padding:0;margin:0;box-shadow:0 20px 60px #05131855}
+.sr,input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.preview{width:100%;display:block}
+label{display:inline-block;vertical-align:top;width:43%;margin:0 0 16px 4.5%;padding:9px 2px;border:1px solid #547078;text-align:center;font-size:14px;border-radius:10px;color:var(--m);cursor:pointer}
+label+input+label{margin-left:5%}
+label b{display:block;font-size:16px}
+label:hover{border-color:var(--t)}
+:checked+label{background:var(--t);color:var(--night);border-color:var(--t)}
+.strip{margin:16px 5% 10px;font-size:12px}
+.readings{margin:0 5% 18px;font-size:14px;color:var(--m)}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+strong{font-variant-numeric:tabular-nums;color:#fff8e5;font-size:18px}
+.track{height:6px;background:#305056;border-radius:6px;position:relative;margin:6px 0 11px}
+.track:after{content:"";position:absolute;top:-3px;height:12px;width:2px;background:white;left:70%}
+.edge:after{left:62.5%}
+.track i{display:block;background:var(--t);height:100%;border-radius:6px;width:78.764%}
+.edge i{width:59.843%;background:var(--a)}
+#off:checked~.readings .edge i{width:53.766%}
+.alt,#off:checked~.readings .base{display:none}
+#off:checked~.readings .alt{display:inline}
+#off:checked~svg #beamB{opacity:0}
+#off:checked~svg #beamA{opacity:1}
+@media(prefers-reduced-motion:no-preference){#beamA,#beamB{transition:opacity .35s}.track i{transition:width .35s}}
+aside{border-top:1px solid var(--line);padding:26px 0 36px}
+h2{margin:0 0 20px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:13px;border:1px solid var(--line);text-decoration:none;font-weight:650;font-size:17px}
+.links a:hover{background:#12383e;border-color:var(--t)}
+.links a:after{content:"↗";color:var(--t)}
+footer{font-size:13px;border-top:1px solid var(--line);align-items:start}
+@media(max-width:880px){
+body{max-width:680px}main{display:block;margin:28px 0}fieldset{margin-top:24px}h1{font-size:clamp(42px,10vw,60px);margin:12px 0}p{max-width:56ch;margin:12px 0}.cta{margin:5px 0 10px}
+}
+@media(max-width:560px){
+.brand{flex-wrap:wrap;gap:5px;font-size:20px}.brand span{flex-basis:100%;margin:0;padding:0;border:0;font-size:12px}header{padding:12px 0}.cta{display:flex;padding:15px 8px}.readings,label,small{font-size:13px}label b,strong{font-size:15px}footer{display:block}footer span{display:block;margin-bottom:7px}
+}
+.movie{color:var(--t);display:inline-flex;align-items:center;gap:10px;font-weight:650;padding:12px 0;margin-top:7px}.movie:hover{color:#fff}header nav{white-space:nowrap}fieldset{min-inline-size:0}.track{overflow:visible}@media(max-width:380px){nav{font-size:13px;gap:9px}.brand span{font-size:11px}}@media(min-width:881px) and (max-width:1030px){.links{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="31" height="28" viewBox="0 0 31 28" aria-hidden="true"><path fill="#ffcc82" d="M15 0a10 10 0 1 0 15 12A13 13 0 0 1 15 0"/><path fill="none" stroke="#9fe7d5" stroke-width="2" d="M1 21Q9 15 17 21T31 21M1 26Q9 20 17 26"/></svg>Broll<span>Tatweer Environment</span></div>
+<nav><a href="Evidence.html">Evidence</a><a href="https://github.com/Krazzioso/tatweer-environment">GitHub</a></nav>
+</header>
+<main>
+<section>
+<div class="k">Al Dhafra · Night simulation</div>
+<h1>One lamp off.<br><em>Less spill?</em></h1>
+<p>Turn lamp B off and raise A from 56% to 58%. In this fictional example, the minimum light at the path point stays the same. The maximum at one edge point drops <b>10.2%</b>.</p>
+<a class="cta" href="Guide.html">Open two-lamp simulator <span aria-hidden="true">→</span></a>
+<small>Try your own settings, then choose which record to check if the lamp labels might be reversed.</small>
+<a class="movie" href="Film.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor"/><path d="M10 7.8v10.4l8-5.2z" fill="currentColor"/></svg> Watch the demo · 1:26</a>
+</section>
+<fieldset>
+<legend class="sr">Compare lamp settings</legend>
+<div class="strip k">Switch settings to compare</div>
+<input id="both" type="radio" name="pair" checked aria-describedby="bothValue"><label for="both">Both on<b>A 56% · B 14%</b></label><input id="off" type="radio" name="pair" aria-describedby="offValue"><label for="off">B off<b>A 58% · B 0%</b></label>
+<svg class="preview" viewBox="0 0 600 242" role="img" aria-label="Illustration of lamps A and B on a path among dunes. Beam shapes are schematic.">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#09202e"/><stop offset=".6" stop-color="#27626b"/><stop offset="1" stop-color="#df9770"/></linearGradient>
+<linearGradient id="cone" x2="0" y2="1"><stop stop-color="#ffefbf" stop-opacity=".8"/><stop offset="1" stop-color="#ffb457" stop-opacity=".06"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#ffe2a3"/><stop offset="1" stop-color="#ffad50" stop-opacity="0"/></radialGradient>
+<g id="palm" fill="#102c34"><path d="M0 0Q6-25 0-56Q1-21-6 0M0-54Q-21-60-26-43Q-12-55 0-54Q-14-63-9-75L0-54Q10-73 23-66Q10-64 0-54Q22-59 26-39Q14-52 0-54Q16-43 8-31Q9-43 0-54Q-9-48-15-35Q-16-49 0-54Q-16-64-26-59Q-16-70 0-54"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H600V160H0z"/>
+<path fill="#ffe9b8" d="M498 22a19 19 0 1 0 21 24 21 21 0 0 1-21-24"/>
+<path stroke="#fff5ca" stroke-linecap="round" stroke-width="2" d="M40 66h.2M78 19h.2M97 40h.2M221 18h.2M262 69h.2M296 37h.2M374 15h.2M453 53h.2M552 72h.2M579 22h.2M335 64h.2M15 33h.2"/>
+<path fill="#9a7264" d="M0 89Q87 122 181 103T342 116Q405 122 502 91Q547 81 600 103V175H0"/>
+<path fill="#5e5658" d="M0 125Q58 133 150 114Q196 102 286 128Q411 150 502 91Q481 115 600 119V171H0"/>
+<path fill="#30434a" d="M0 124Q74 110 165 136T405 132T600 110V242H0"/>
+<use href="#palm" transform="translate(544 147) scale(.83)"/>
+<use href="#palm" transform="translate(568 145) scale(-.54 .54)"/>
+<path fill="#132f35" d="M0 140Q110 126 267 150T600 139V242H0"/>
+<path fill="#526064" d="M51 242 341 143H370L316 242"/>
+<path stroke="#a5a28e" fill="none" d="M34 242 341 143M329 242 370 143"/>
+<path fill="none" stroke="#0a2029" stroke-width="5" d="M146 183V69q0-11 12-11h24M421 156V90q0-9-9-9h-20"/>
+<path fill="#0a2029" d="M164 63l5-9h20l8 9zM379 85l6-8h17l7 8zM139 185v-12h14v12zM416 157v-9h10v9z"/>
+<g id="beamA" opacity=".96"><path fill="url(#cone)" d="M167 63 51 193Q194 230 365 180L194 63Z"/><ellipse cx="194" cy="188" rx="175" ry="45" fill="url(#light)" opacity=".86"/><ellipse cx="180" cy="65" rx="52" ry="26" fill="url(#light)"/><path d="M167 63h27" stroke="#fff3ca" stroke-width="4"/></g>
+<g id="beamB" opacity=".6"><path fill="url(#cone)" d="M382 85 265 166Q379 182 504 160L406 85Z"/><ellipse cx="393" cy="161" rx="115" ry="21" fill="url(#light)"/><ellipse cx="394" cy="86" rx="36" ry="18" fill="url(#light)"/><path d="M382 85h24" stroke="#fff3ca" stroke-width="3"/></g>
+<g fill="#fff9de" font-size="23" font-weight="700" text-anchor="middle"><text x="179" y="43">A</text><text x="393" y="67">B</text></g>
+<g stroke="#0d292f" stroke-width="3" fill="#9fe7d5"><circle cx="245" cy="187" r="7"/><circle cx="450" cy="174" r="7" fill="#ffcc82"/></g>
+<g text-anchor="middle" font-size="21" font-weight="600" stroke="#132f35" stroke-width="5" paint-order="stroke" fill="white"><text x="245" y="219">Path</text><text x="450" y="206">Edge</text></g>
+</svg>
+<div class="readings">
+<div class="row">Path minimum<strong>15.7528 lx</strong></div>
+<div class="track"><i></i></div>
+<div class="row">Edge maximum<strong><span class="base">11.9686</span><span class="alt">10.7532</span> lx</strong></div>
+<div class="track edge"><i></i></div>
+<small>White marks show the example limits of at least 14 lx on the path and at most 12.5 lx at the edge. Both scales run from 0 to 20 lux.</small>
+</div>
+<span hidden id="bothValue">Path minimum 15.7528 lux. Edge maximum 11.9686 lux.</span>
+<span hidden id="offValue">Path minimum 15.7528 lux. Edge maximum 10.7532 lux.</span>
+</fieldset>
+</main>
+<aside>
+<h2 class="k">Explore another question</h2>
+<div class="links">
+<a href="Aiming.html">How far can one lamp turn?</a>
+<a href="Restart.html">What happens when power returns?</a>
+<a href="Liwa.html">Where should light stop in Liwa?</a>
+<a href="Evidence.html">What did the test show?</a>
+</div>
+</aside>
+<footer><span>Team Broll · Tatweer Environment</span><span>Night model with ±3% output variation · Path record as listed · Either edge order<br>Two fictional points only · No site measurements or approval</span></footer>
+</body>
+</html>

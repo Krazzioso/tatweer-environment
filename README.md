@@ -1,47 +1,56 @@
-# Outdoor lighting in Al Dhafra | Team Broll
+# Broll · Where should the light stop?
 
-**Milestone 3 · Environment track · 15 December 2026**
+**Team Broll · Tatweer Edition 2 · Environment · Al Dhafra**
 
-**[Open the live simulator](https://krazzioso.github.io/tatweer-environment/)** · [Try four settings and see the results](DEMO.md) · [Offline copy](Aiming.html) · [Calculation and data](examples/lighting-tolerance/README.md)
+**[Try the simulator](https://krazzioso.github.io/tatweer-environment/)** · [Watch the 86-second film](https://krazzioso.github.io/tatweer-environment/Film.html) · [Reproduce the demo](DEMO.md) · [See the evidence](https://krazzioso.github.io/tatweer-environment/Evidence.html)
 
-A light can be aimed correctly on paper and still spill too much light beyond a path after installation. Choose an angle for one fixture and check every possible installed angle within a stated tolerance. The simulator explains which requirement rules out a setting and when no choice works.
+At a Liwa desert camp, guests need to see the walk between their tents, the dining area and the toilets. The operator also wants the dunes beyond the walk to stay dark. Where should the light stop, and what would make a proposed setting unacceptable?
 
-We selected the outdoor lighting example from Check-in 2 for this working prototype. The proposed use is planning lighting near an Al Dhafra waterfront path. The layout, light limits and installation errors are synthetic. We have no field measurements or evidence of ecological benefit at a real site.
+Broll lets an operator and a lighting reviewer explore that question before commissioning a site study. Each exercise shows a condition that changes the decision, such as a wider boundary, a start-up setting or a lamp record with reversed labels. The examples are fictional and run in a browser.
 
----
+## Try this first
 
-# Check-in 2 | Environment first work (archived as of 9 December)
+Open [the two-lamp exercise](https://krazzioso.github.io/tatweer-environment/Guide.html). The proposed pair can fail at the edge. Imagine either record could have its lamp labels reversed and you can request just one corrected record. **Which would you ask for?**
 
-Khalifa Nasser and Mansoor Eisa · Grade 12, ATS Bani Yas · Personal student project  
-Tatweer Hackathon Edition 2 · Environment track · Liwa and wider Al Dhafra · 9 December 2026 UAE
+In **4 Records**, try fixing the edge row while the path remains unknown. Either answer still leaves zero pairs that meet both limits in every remaining case. Select **Make both unknown** and try fixing just the path. Either answer gives **278 choices**, and the preferred lamp changes with the answer. A reviewer now has a specific reason to request the path record first.
 
-This package contains two completed computational examples. The soil-history investigation is our original first-work record. The outdoor-lighting comparison is supplementary. **The final MVP task and intended user are unresolved.** Neither example is a local field validation, a tested product or evidence that the real-person milestone has been met.
+In **2 Setting**, compare the film preset with **Preferred**. With the path record as listed, the edge record uncertain and ±3% output variation, Broll checks all 10,201 whole-percent pairs.
 
-## Original first work · Soil treatment history
+| Night setting | Path lower bound | Edge upper bound |
+|---|---:|---:|
+| A 56%, B 14% | 15.7528 lx | 11.9686 lx |
+| A 58%, B off | 15.7528 lx | 10.7532 lx |
 
-We asked whether the order of an existing water or gypsum allocation affects soil permeability, and whether that effect establishes an advantage over ordinary treatment. Published nonlocal laboratory experiments show that treatment history can change measured hydraulic conductivity.
+The **10.2% reduction** applies to the upper bound at one simulated edge point. It says nothing about energy use, overall light pollution or wildlife. The model ranks choices by the smaller margin to the two limits. A worksheet can reproduce the calculations.
 
-In a published gypsum experiment, conductivity at hour 24 was 0.094 cm/hour with the whole dose incorporated before leaching, 0.110 with equal dissolved doses and 0.119 with decreasing dissolved doses. The gap between the two dissolved schedules was 0.009 cm/hour, below the reported 1% least significant difference of 0.016. The difference between those schedules stayed below the reported threshold at every measurement time. A smaller real difference remains possible. [Şahin, Öztaş and Anapalı, 2003, Table 3](https://doi.org/10.1002/jpln.200321115)
+## Changes since Milestone 3
 
-In a separate equal-budget study, increasing water pulses left an estimated 3.71 g less sodium on exchange sites than equal pulses, conditional on the reported geometry, representative depth means and unchanged exchange capacity. Another 3.71 g in pore water, solids or other retained pools would cancel that apparent export advantage. The available measurements leave extra total sodium export over competent conventional treatment unresolved. A different claim, such as delivering a specified water volume sooner or at lower head, would require its own whole-profile service comparison. [Şahin, Anapalı and Hanay, 2002, Tables 1–4](https://doi.org/10.1079/SUM2002109)
+- **Professional feedback.** A lighting designer tried an earlier Broll exercise and asked when to re-aim a fixture, tighten the installation tolerance or rethink the design. His feedback on multiple fixtures and boundary spill helped shape the two-lamp exercise.
+- **Local use.** A Liwa operator described night walks and the surrounding dunes. The [camp exercise](https://krazzioso.github.io/tatweer-environment/Liwa.html) asks where darkness should start. In a separate synthetic model, widening the protected band by about 61 cm at its inner radius removes all 25 selectable aims at ±5°. The camp sketch is illustrative. The route changes the question. The lamp geometry stays fixed.
+- **Spatial coverage.** The camp exercise also compares upright and ground readings at 96 locations and marks missing data as unknown. It keeps upward light and sky brightness outside the calculation.
+- **Real-user trials.** Two early testers highlighted confusing terms and the need for a drawing. We simplified the verdicts and illustrated the later model. We also recruited adults with no lighting experience for a separate four-case comparison. In 12 complete anonymous sessions the earlier Broll view and prepared worksheet each scored **4/24** for decision plus reason. On decisions alone the worksheet led **13/24 to 9/24**. [Read all counts and limitations](Comparison.md).
+- **Restart redesign.** The weakest Broll case involved a power cut. The [new exercise](https://krazzioso.github.io/tatweer-environment/Restart.html) keeps night and restart readings together. Compare 98% and 99%. A fresh user test is still needed.
 
-[Soil example instructions](examples/soil-history/README.md) · [Soil inputs](examples/soil-history/inputs.json) · [Soil results](examples/soil-history/results.json)
+The original [one-lamp simulator](https://krazzioso.github.io/tatweer-environment/Aiming.html) remains available with its ordinary worksheet. Try 0°, then −5°, then change the tolerance to ±7°. [Milestone 3 snapshot](https://github.com/Krazzioso/tatweer-environment/tree/1f0625ba511cf2291ab1a6399da69fa85eba42a2) · [Earlier check-in and soil investigation](https://github.com/Krazzioso/tatweer-environment/blob/1f0625ba511cf2291ab1a6399da69fa85eba42a2/README.md#check-in-2--environment-first-work-archived-as-of-9-december)
 
-## Supplementary work · Outdoor-lighting aiming tolerance
+## A practical first use
 
-We asked which nominal aim angles keep a synthetic task area lit and limit direct spill at two specified points when installation aim varies. The model uses one preliminary manufacturer-attributed BEGA 84659K4 photometric extract. With a 14 lx task minimum, 12.5 lx spill cap and illustrative ±5° yaw allowance, only the −5° setting passed throughout the allowance among the five tested. The model’s acceptable nominal band is approximately −5.53° to −3.06°, or −5.5° to −3.1° rounded inward to tenths.
+The operator marks a guest route and the first place they want to keep dark while the route is lit. The facilities lead checks what is adjustable and what happens after a power cut. The lighting reviewer uses the exercises to show which missing record or condition could change the decision, then requests the real data.
 
-An equally informed ordinary calculation returned the same limits and decisions. The example establishes no measured practitioner time or error benefit, local compliance or environmental saving. The limits apply to the disclosed direct-light geometry, with no actual site, background light or measured aiming-error distribution supplied.
+The exercises require an existing browser and no account or new equipment. A real assessment still needs staff time, site access, verified fixture and control records, professional modelling and calibrated field measurements. We have no measured savings or deployment costs. Broll cannot import or approve a real site. Check background light, obstructions, spill beyond the boundary and light on both horizontal and vertical surfaces. Upward emission, reflected light, skyglow, glare and ecological effects require separate evidence.
 
-[Lighting example instructions](examples/lighting-tolerance/README.md) · [Lighting inputs](examples/lighting-tolerance/input.json) · [Lighting results](examples/lighting-tolerance/results.json)
+## Run and verify
 
-## Run both examples
+Download the repository, unzip the files and open **index.html** in a browser with JavaScript enabled. Each exercise also runs as a standalone HTML file. The film page uses **Broll.mp4** in the same directory. English captions are on screen and the [transcript](https://krazzioso.github.io/tatweer-environment/Film.html) is available below the player.
 
-With Node.js available, run these commands from the root of this folder. Both use the bundled input and recorded results. They require no additional packages, network access or private archive access.
+With Node.js installed, run these checks at the repository root.
 
 ```sh
-node examples/soil-history/run.cjs --verify
-node examples/lighting-tolerance/run.cjs --verify
+node verify-guide.cjs
+node verify-restart.cjs
+node verify-liwa.cjs --baseline Aiming.html
 ```
 
-[Public sources, assumptions and provenance](SOURCES.md)
+The checks enumerate the two-lamp choices, compare restart readings across output extremes, and test the boundary and grid against the original aiming model. They verify software behaviour. [One-lamp geometry and calculations](examples/lighting-tolerance/README.md) · [Sources and attribution](SOURCES.md) · [Licence](LICENSE)
+
+The one-lamp and Liwa exercises use the same preliminary BEGA-attributed photometric extract. The two-lamp exercises use invented readings. All layouts, criteria and tolerances are illustrative.

@@ -1,0 +1,123 @@
+1
+00:00:00,405 --> 00:00:01,772
+Two lamps light this path.
+
+2
+00:00:01,777 --> 00:00:04,550
+Could we switch one off and still meet the target?
+
+3
+00:00:04,970 --> 00:00:05,836
+This is Broll.
+
+4
+00:00:05,842 --> 00:00:08,174
+Imagine a waterfront in Al Dhafra.
+
+5
+00:00:08,454 --> 00:00:10,750
+One of our first testers asked for a drawing.
+
+6
+00:00:10,755 --> 00:00:13,396
+So we marked the two places we care about.
+
+7
+00:00:13,616 --> 00:00:16,093
+On the path, we want at least 14 lux.
+
+8
+00:00:16,098 --> 00:00:19,000
+At the water’s edge, no more than 12.5.
+
+9
+00:00:19,300 --> 00:00:21,447
+The proposed setting looks fine on paper.
+
+10
+00:00:21,452 --> 00:00:24,903
+But what if the edge report has the lamps backwards?
+
+11
+00:00:25,053 --> 00:00:26,802
+Suddenly, we’re over the limit.
+
+12
+00:00:27,112 --> 00:00:31,651
+Broll tests all 10,201 settings against both orders.
+
+13
+00:00:31,656 --> 00:00:35,650
+It allows for a 3% variation in light output.
+
+14
+00:00:35,830 --> 00:00:41,160
+Let’s start with A at 56%, and B at 14%.
+
+15
+00:00:41,165 --> 00:00:42,196
+Both points pass.
+
+16
+00:00:42,386 --> 00:00:43,932
+Now, switch B off.
+
+17
+00:00:43,937 --> 00:00:47,238
+And raise A by just two percentage points.
+
+18
+00:00:47,578 --> 00:00:50,379
+The minimum on the path stays exactly the same.
+
+19
+00:00:50,449 --> 00:00:52,136
+But the worst case at the edge?
+
+20
+00:00:52,141 --> 00:00:54,403
+That drops by 10.2%.
+
+21
+00:00:55,023 --> 00:00:57,069
+Now imagine both records are in doubt.
+
+22
+00:00:57,074 --> 00:00:59,896
+You can check just one. Which do you choose?
+
+23
+00:01:00,086 --> 00:01:02,062
+Check the edge, and we’re still stuck.
+
+24
+00:01:02,067 --> 00:01:04,148
+No setting works in every case.
+
+25
+00:01:04,348 --> 00:01:05,644
+Check the path instead.
+
+26
+00:01:05,648 --> 00:01:09,371
+Either answer gives us 278 choices.
+
+27
+00:01:09,651 --> 00:01:12,350
+Watch what happens when we reverse the labels.
+
+28
+00:01:12,355 --> 00:01:15,740
+The preferred lamp switches from A to B.
+
+29
+00:01:15,990 --> 00:01:18,482
+That’s why we’d ask for the path record first.
+
+30
+00:01:18,942 --> 00:01:21,710
+These results cover two simulated points.
+
+31
+00:01:21,715 --> 00:01:24,098
+Next, we’d measure the light on site.
