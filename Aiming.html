@@ -135,7 +135,7 @@ footer { padding: 16px 0 20px; color: var(--muted); font-size: .76rem; }
   </header>
   <main class="shell">
     <section class="intro" aria-labelledby="title">
-      <h1>Choose the light’s<br class="title-break"> aiming angle</h1>
+      <h1 id="title">Choose the light’s<br class="title-break"> aiming angle</h1>
       <p>You are rotating one light fixture. Choose an angle that gives the task area at least the required light and keeps light at two spill sample points at or below the stated maximum, even if the installed angle differs from your choice.</p>
       <p class="exercise-note">This is a synthetic exercise with illustrative limits. Lux (lx) measures the light arriving at a surface.</p>
     </section>
@@ -425,10 +425,10 @@ const dot = (a, b) => a.reduce((total, v, i) => total + v * b[i], 0);
 const lerp = (a, b, t) => a + t * (b - a);
 
 function bracket(axis, value) {
-  if (!Number.isFinite(value) || value < axis[0] - EPS || value > axis.at(-1) + EPS) {
-    throw new RangeError('Direction ' + value + ' outside photometric extract [' + axis[0] + ', ' + axis.at(-1) + ']');
+  if (!Number.isFinite(value) || value < axis[0] - EPS || value > axis[axis.length - 1] + EPS) {
+    throw new RangeError('Direction ' + value + ' outside photometric extract [' + axis[0] + ', ' + axis[axis.length - 1] + ']');
   }
-  const v = Math.min(axis.at(-1), Math.max(axis[0], value));
+  const v = Math.min(axis[axis.length - 1], Math.max(axis[0], value));
   const j = Math.max(1, axis.findIndex(x => x >= v));
   return [j - 1, j, (v - axis[j - 1]) / (axis[j] - axis[j - 1])];
 }
@@ -483,7 +483,7 @@ function rayLux(model, p, yaw, cdOffset = 0) {
 
 function append(intervals, lo, hi) {
   if (hi < lo - EPS) return;
-  const last = intervals.at(-1);
+  const last = intervals[intervals.length - 1];
   if (last && lo <= last[1] + EPS) last[1] = Math.max(last[1], hi);
   else intervals.push([lo, Math.max(lo, hi)]);
 }
@@ -587,7 +587,7 @@ function grid(lo, hi, step) {
 }
 
 function bracket(axis, value, label) {
-  value = within(value, axis[0], axis.at(-1), label);
+  value = within(value, axis[0], axis[axis.length - 1], label);
   let left = 0;
   let right = axis.length - 1;
   while (right - left > 1) {
@@ -641,7 +641,7 @@ function pointsFor(input, spatialStep) {
 function merge(ranges, low, high) {
   if (low > high + ANGLE_EPS) return;
   if (low > high) low = high = (low + high) / 2;
-  const last = ranges.at(-1);
+  const last = ranges[ranges.length - 1];
   if (last && low <= last[1] + ANGLE_EPS) last[1] = Math.max(last[1], high);
   else ranges.push([low, high]);
 }
@@ -677,7 +677,7 @@ function solve(input, spatialStep, gridSteps = [0.25, 0.05]) {
       const { taskMin, spillMax } = summary(yaw);
       const pass = taskMin >= input.task.min - LUX_EPS && spillMax <= input.spill.max + LUX_EPS;
       if (pass && !inRun) ranges.push([yaw, yaw]);
-      if (pass && inRun) ranges.at(-1)[1] = yaw;
+      if (pass && inRun) ranges[ranges.length - 1][1] = yaw;
       inRun = pass;
     }
     samples[String(step)] = { count: angles.length, ranges };
@@ -962,7 +962,7 @@ function showPresentation(info, result, masked = false) {
       body.append(row);
     }
     table.append(body);
-    host.replaceChildren(table);
+    host.textContent = ''; host.appendChild(table);
     return;
   }
   const scale = [Math.min(info.domain[0], result.requested?.[0] ?? Infinity),
@@ -985,7 +985,7 @@ function showPresentation(info, result, masked = false) {
   axis.setAttribute('aria-hidden', 'true');
   axis.append(element('span', '', signed(scale[0])), element('span', '', 'Rotation angle'), element('span', '', signed(scale[1])));
   chart.append(axis);
-  host.replaceChildren(chart);
+  host.textContent = ''; host.appendChild(chart);
 }
 
 function violation(failure, nominalFailure) {

@@ -185,7 +185,7 @@ button:disabled{opacity:.5;cursor:default}
 </section>
 <section><div class="eyebrow">Illustrative one-lamp test</div>
 <h2 style="margin-top:6px">Where should darkness start?</h2>
-<p class="fine">Try to keep the path at or above 14 lx and vertical spill at or below 12.5 lx. The 8 m lamp and limits belong only to this separate test.</p>
+<p class="fine">Try to keep the path at or above 14 lx and vertical spill at or below 12.5 lx. These example limits allow some spill. The lamp is 8 m high in this fictional layout.</p>
 <div class="options tight"><button id="two">S1 + S2 only</button><button id="three">Include S3</button><button id="band">Whole band</button></div>
 <div id="edgeBox" hidden><div class="options"><button id="narrow">Exclude S3 · 205°</button><button id="wide">Include S3 · 200°</button></div><label for="edge" class="row" style="margin-top:12px">Start bearing <b id="edgeVal"></b></label><input type="range" min="200" max="205" step=".05" value="205" id="edge"><div class="row fine"><span>200° · wider</span><span>205° · narrower</span></div><p id="extension"></p></div>
 <svg id="footprint" viewBox="0 0 400 148" role="img" aria-labelledby="sketchTitle">
@@ -200,7 +200,7 @@ button:disabled{opacity:.5;cursor:default}
 </svg><p class="fine" id="coverage"></p>
 <div id="out" class="verdict" role="status" aria-atomic="true"><h3 id="count">Hold · Calculation has not loaded</h3><p id="outcome"></p><p id="next"></p></div>
 <div class="row rule" style="margin-bottom:0"><b>Possible aim error</b><div class="options" style="margin:0"><button id="t5">±5°</button><button id="t3">±3°</button></div></div>
-<p class="fine">Allow for error when installing the lamp. Verify that the tighter accuracy is achievable.</p>
+<p class="fine">The main test holds lamp output fixed. Check that the installer can achieve the selected accuracy.</p>
 <label for="aim" class="row" style="margin-top:12px">Selected aim <b id="aimVal"></b></label><div class="row nudge"><button id="back" aria-label="Decrease aim by 0.1 degree">−</button><input type="range" id="aim" min="-20" max="20" step=".1" value="-5"><button id="forward" aria-label="Increase aim by 0.1 degree">+</button></div>
 <div id="aimline" aria-hidden="true"><span id="safe"></span><i id="pointer"></i></div><div class="row fine"><span>−20°</span><span>401 choices · 0.1° steps</span><span>+20°</span></div>
 <div class="fine" id="choiceNote"></div><button id="again" class="main" hidden></button>
@@ -215,7 +215,13 @@ button:disabled{opacity:.5;cursor:default}
 <div class="half"><div>
 <h3 id="windowTitle"></h3><div id="stats"><div class="metric"><small>Lowest path light</small><b id="min"></b><small id="minAt"></small></div><div class="metric"><small>Highest spill</small><b id="max"></b><small id="maxAt"></small></div></div>
 <p id="windowNote"></p><p id="installed"></p><p id="robust"></p><p id="discrete"></p><p class="fine">All angles are degrees. Continuous ranges are closed and endpoints displayed approximately. Selectable aims are exact tenths. Decisions use unrounded values.</p>
-</div><div><h3>Where does the last choice disappear?</h3><p id="threshold"></p><p id="boundary"></p><p class="fine">The line is a test of what needs protection. Moving it to make a light pass would change the question.</p>
+</div><div>
+<div id="outputCheck" style="padding:14px 16px 12px;border-left:3px solid #ffcf86;background:#0c2030;margin-bottom:22px">
+<h3>What if lamp output varies by ±2%?</h3>
+<p id="outputVerdict"></p><p id="outputAims"></p>
+<p class="fine">Separate test. The main verdict assumes fixed output. Here every intensity scales together from 98% to 102%. We keep the same aim error and check both extremes. The 2% is hypothetical.</p>
+</div>
+<h3>Where does the last choice disappear?</h3><p id="threshold"></p><p id="boundary"></p><p class="fine">The line is a test of what needs protection. Moving it to make a light pass would change the question.</p>
 <div class="options"><button id="leftLimit">202.5°</button><button id="betweenLimit">202.55°</button><button id="rightLimit">202.6°</button></div><p class="fine">Compare these starts at ±5° with the selected aim unchanged. The middle one tests whether a continuous solution is selectable.</p></div></div>
 <div id="receipt"></div>
 </details>
@@ -269,7 +275,7 @@ const R=Math.PI/180,{photometry:{rows:table,gamma:G},task,spill,height:H,domain:
 const C=table.map(row=>row[0]), sites=[...spill.points,{id:'S3',bearing:200,gamma:45,z:1}];
 const aims=Array.from({length:401},(_,i)=>(i-200)/10);
 function cd(c,g){
- if(!Number.isFinite(c+g)||c<C[0]||c>C.at(-1)||g<G[0]||g>G.at(-1))return null;
+ if(!Number.isFinite(c+g)||c<C[0]||c>C[C.length - 1]||g<G[0]||g>G[G.length - 1])return null;
  const i=Math.max(1,C.findIndex(n=>n>=c)),j=Math.max(1,G.findIndex(n=>n>=g));
  const a=(c-C[i-1])/(C[i]-C[i-1]),b=(g-G[j-1])/(G[j]-G[j-1]);
  const blend=row=>row[j]+b*(row[j+1]-row[j]);
@@ -357,6 +363,11 @@ const edgeLimit=t=>({continuous:roots.min+2*t+roots.sector,selectable:Math.ceil(
 </script>
 <script>
 'use strict';
+function clearNode(node){
+ if(node.replaceChildren)node.replaceChildren();
+ else node.textContent='';
+}
+
 const $=id=>document.getElementById(id),txt=(id,x)=>$(id).textContent=x;
 const press=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
 const deg=(x,n=1)=>Number(x.toFixed(n))+'°',lx=x=>x.toFixed(2)+' lx',gap=x=>x>0&&x<.01?'less than 0.01 lx':lx(x);
@@ -367,7 +378,7 @@ const issues={
  open:'Which stretch should stay dark, if any?',
  missing:'Pause. Trace the missing walk and mark any stops before testing it.',
  fixed:'Pause. Check the installed direction and explore shielding or operating hours instead.',
- zero:'Pause. A positive spill cap cannot prove zero. Review shielding, geometry or hours.',
+ zero:'Pause. A 12.5 lx limit allows some light. To require none, review shielding, lamp position or operating hours.',
  other:'Pause. What would describe the actual night walk more accurately?'
 };
 let mode,tol,route;
@@ -395,7 +406,7 @@ function render(){
  $('again').onclick=null;if(n&&!win){txt('again','Try '+deg(trial)+' in the model');$('again').onclick=()=>{$('aim').value=trial;render();$('out').scrollIntoView({block:'nearest'})}}
  const key=$('objection').value;
  const skipped=!n&&d.feasible?' A continuous interval exists between dial steps.':'';
- txt('reviewText','Broll · Fictional Liwa camp\n'+walks[route]+' · '+asks[route]+'\nSeparate 8 m lamp test · '+area+' · '+n+' passing aims out of 401. '+result+skipped+'\n'+issues[key]+(key!=='open'?' What should we check first?':'')+' No site finding.');
+ txt('reviewText','Broll · Fictional Liwa camp\n'+walks[route]+' · '+asks[route]+'\nSeparate 8 m lamp test · '+area+' · '+n+' passing aims out of 401. '+result+skipped+'\n'+issues[key]+(key!=='open'?' What should we check first?':'')+' Fixed lamp output assumed. No site finding.');
  detail(mode,start,aim,tol,d);
  const blocked=key!=='open';
  $('choiceNote').hidden=blocked;
@@ -438,7 +449,7 @@ function plot(start,d){
  attr('strip','d',shape(crop,200));attr('shade','d',mode==='band'?shape(crop,start):'M0 0');
  attr('taskArc','d',annulus(plan,145,155,radius(42.5,0),radius(47.5,0)));
  attr('zoneArc','d',shape(plan,200));attr('partArc','d',mode==='band'?shape(plan,start):'M0 0');
- $('mapDots').replaceChildren();
+ clearNode($('mapDots'));
  sites.forEach((p,i)=>{
   const r=radius(p.gamma),[x,y]=crop(p.bearing,r),on=include(p.bearing,p.gamma);
   attr('dot'+i,'cx',x);attr('dot'+i,'cy',y);attr('dot'+i,'class','pin'+(on?' active':''));
@@ -448,26 +459,45 @@ function plot(start,d){
  });
  const strip=$('safe');strip.hidden=!d.pass.length;
  if(d.pass.length){
-  strip.style.left=(d.pass[0]-L)/40*100+'%';strip.style.width=Math.max(.35,(d.pass.at(-1)-d.pass[0])/40*100)+'%';
+  strip.style.left=(d.pass[0]-L)/40*100+'%';strip.style.width=Math.max(.35,(d.pass[d.pass.length - 1]-d.pass[0])/40*100)+'%';
  }
  $('pointer').style.left=(Number($('aim').value)-L)/40*100+'%';
 }
 const pretty=pair=>pair?deg(pair[0],6)+' to '+deg(pair[1],6):'none';
-function listed(a){return !a.length?'none':a.length===1?deg(a[0]):deg(a[0])+' to '+deg(a.at(-1))}
+function listed(a){return !a.length?'none':a.length===1?deg(a[0]):deg(a[0])+' to '+deg(a[a.length - 1])}
+// At fixed beam shape, lux scales linearly with lamp output. The
+// lowest output limits the path and the highest limits the boundary.
+// Since 100% is included, only fixed-output passes can remain.
+function assessOutput(m,start,aim,t,d){
+ const blocked=$('objection').value!=='open';
+ $('outputCheck').hidden=blocked;
+ if(blocked){txt('outputVerdict','');txt('outputAims','');return}
+ const survives=v=>v.covered&&v.t.e*0.98>=task.min&&v.s.e*1.02<=spill.max;
+ const kept=d.pass.filter(a=>survives(judge(m,start,a,t)));
+ const low=d.t.e*0.98,high=d.s.e*1.02;
+ const lost=low<task.min||high>spill.max;
+ const verdict=lost?'fails':d.covered?'passes':'is unresolved';
+ const why=(!d.covered?' Only part of the angle range is covered.':'')+
+  (d.covered||lost?' Path low '+low.toFixed(4)+' lx. Peak spill '+high.toFixed(4)+' lx.':'');
+ txt('outputVerdict',deg(aim)+' with ±'+t+'° error '+verdict+'.'+why);
+ txt('outputAims',d.pass.length?'Aims remaining from the fixed-output test · '+kept.length+' of '+d.pass.length+
+  (kept.length>0&&kept.length<=5?' · '+kept.map(a=>deg(a)).join(', '):'')+'.':'No aim passed at fixed output, so none can pass this test.');
+}
 function audit(m,start,aim,t,d){
+ assessOutput(m,start,aim,t,d);
  for(const [key,b] of [['leftLimit',202.5],['betweenLimit',202.55],['rightLimit',202.6]])press(key,m==='band'&&t===5&&start===b);
  txt('windowTitle',(m==='band'?'Band from '+deg(start,2):m==='two'?'Two checks':'Three checks')+' · '+d.pass.length+' of 401 · installed '+deg(d.lo)+' to '+deg(d.hi));
  for(const [id,p] of [['min',d.t],['max',d.s]]){
   txt(id,lx(p.e));txt(id+'At','At yaw '+deg(p.y)+' · β '+deg(p.b,3)+' · γ '+deg(p.g,4));
  }
  txt('windowNote',d.covered?'Full yaw window covered. The worst task and spill can occur at different angles.':'Partial coverage only. The extremes shown cover only the supported portion. A known miss still rules out this aim.');
- txt('installed','Installed angles meeting both limits ≈ '+pretty(d.installed)+'.');
- txt('robust','Continuous nominal aims at ±'+t+'° ≈ '+pretty(d.feasible)+'.');
+ txt('installed','Installed angles meeting both limits (approx.) · '+pretty(d.installed)+'.');
+ txt('robust','Continuous nominal aims at ±'+t+'° (approx.) · '+pretty(d.feasible)+'.');
  txt('discrete','Selectable · '+listed(d.pass)+' ('+d.pass.length+' of 401).');
  const x=edgeLimit(5),move=2*radius(45)*Math.sin((205-x.selectable)*R/2);
  txt('threshold','At ±5°, widening from 205° past about '+deg(x.selectable,6)+' removes the last selectable aim. That is about '+(move*100).toFixed(1)+' cm along a straight chord at radius 7 m. Continuous aims vanish below '+deg(x.continuous,6)+'.');
  txt('boundary','At ±3° every tested band start from 200° to 205° retains at least one choice. This assumes the tighter accuracy can be achieved.');
- $('receipt').replaceChildren();
+ clearNode($('receipt'));
  for(const [label,type,edge] of [['S1 + S2','two',205],['S1 + S2 + S3','three',200],['Band 205–215°','band',205],['Band 200–215°','band',200]]){
   const box=htmlEl('div','');box.append(htmlEl('b',label));
   for(const t of [5,3]){
@@ -487,14 +517,18 @@ function scan(d){
  $('yaw').value=y;txt('yawVal',deg(y));press('zero',y===0&&yawChoice!=='follow');press('adverse',yawChoice==='follow');
  press('vertical',plane===1);press('ground',plane===0);
  txt('planeText',plane?'Vertical · z = 1 m · normal horizontally toward the pole · lx':'Horizontal · z = 0 m · normal upward · lx. No vertical limit applied.');
- txt('snapshot',(yawChoice==='follow'?'Following the supported peak spill angle. ':'Fixed snapshot. ')+(y<d.lo||y>d.hi?'Outside the selected aim window.':'Inside the selected aim window.'));
- const pts=$('points');pts.replaceChildren();
+ // Both dials use tenths of a degree. Compare their ticks so a rounded
+ // endpoint such as -3.9 is inside the window for -6.9 with ±3° error.
+ const tick=angle=>Math.round(angle*10);
+ const outside=tick(y)<tick(d.lo)||tick(y)>tick(d.hi);
+ txt('snapshot',(yawChoice==='follow'?'Following the supported peak spill angle. ':'Fixed snapshot. ')+(outside?'Outside the selected aim window.':'Inside the selected aim window.'));
+ const pts=$('points');clearNode(pts);
  for(const p of sites){
   const e=ray(p,y),on=include(p.bearing,p.gamma);
   pts.append(htmlEl('p',p.id+' · β '+deg(p.bearing)+' · γ '+deg(p.gamma)+' · '+lx(e)+' · '+(on?e>spill.max?'over cap':'within cap':'outside selection')));
  }
  txt('angleTask','Task minimum at this yaw · '+lx(taskLow(y,y).e)+'.');
- const grid=$('grid');grid.replaceChildren();grid.append(htmlEl('span','β / γ'));
+ const grid=$('grid');clearNode(grid);grid.append(htmlEl('span','β / γ'));
  for(let i=0;i<6;i++)grid.append(htmlEl('span',deg(45+i/2)));
  let worst=null,unknown=0,chosen=null;
  for(let b=200;b<=215;b++){
