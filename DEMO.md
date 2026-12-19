@@ -1,6 +1,6 @@
 # Try a lighting decision in Broll
 
-[Open the two-lamp simulator](https://krazzioso.github.io/tatweer-environment/Guide.html) · [Watch the 86-second demo](https://krazzioso.github.io/tatweer-environment/Film.html) · [Download English captions](Broll-EN.srt)
+[Open the two-lamp simulator](https://krazzioso.github.io/tatweer-environment/Guide.html) · [Watch the 83-second demo](https://krazzioso.github.io/tatweer-environment/Film.html) · [Download English captions](Broll-EN.srt)
 
 The [Liwa camp](https://krazzioso.github.io/tatweer-environment/Liwa.html) is the main example. The film uses a separate waterfront to demonstrate how two lamps interact. The farm letter documents feedback on where to restrict spill along access roads.
 
@@ -28,7 +28,7 @@ The direct-light calculation and grid use preliminary fixture data. Neither repr
 
 ## Can the night setting survive a restart?
 
-[Open the restart exercise](https://krazzioso.github.io/tatweer-environment/Restart.html). The 55% night command stays fixed. At 98% restart the edge maximum is 12.4156 lx. At 99% it reaches 12.5423 lx and breaches the 12.5 lx cap. At 45% the path falls below its minimum. This is a separate set of lamp contributions. The previous user test used different cases.
+[Open the restart exercise](https://krazzioso.github.io/tatweer-environment/Restart.html). The 55% night command stays fixed. At 98% restart the edge maximum is 12.4156 lx. At 99% it reaches 12.5423 lx and breaches the 12.5 lx cap. At 45% the path falls below its minimum. This is a separate set of lamp contributions.
 
 ## Can the darkest spot get brighter and still fail?
 
@@ -40,7 +40,7 @@ The direct-light calculation and grid use preliminary fixture data. Neither repr
 
 Bringing both lamp outputs up in the same proportion leaves this ratio unchanged. Check how closely the lamps match, how accurately they can be aimed and whether the real site permits that height. The [calculation record](Layout-checks.md) explains the sampled limits and the independent checks.
 
-## The original one-lamp test
+## The original one-lamp calculation
 
 **[Open the live simulator](https://krazzioso.github.io/tatweer-environment/Aiming.html)** · No account or installation required.
 
@@ -57,6 +57,6 @@ This synthetic exercise models one light beside a path. The path needs at least 
 | −5° | ±5° | −10° to 0° | Every angle in this range passes both checks. |
 | −5° | ±7° | −12° to +2° | This fails. No alternative angle can fit the entire 14° window within the roughly 12.47° acceptable interval. |
 
-The acceptable installed range is approximately −10.5255° to +1.9436°. With ±5° installation error the available choices at tenth-degree resolution include 25 settings running from −5.5° to −3.1°. The task minimum limits the low end and spill at S1 limits the high end. At ±7°, no setting works. Both calculation methods agreed on the pass or fail decision at all 401 choices spaced 0.1° apart from −20° to +20° for each tolerance. This is a software check, separate from the user feedback.
+The acceptable installed range is approximately −10.5255° to +1.9436°. With ±5° installation error the available choices at tenth-degree resolution include 25 settings running from −5.5° to −3.1°. The task minimum limits the low end and spill at S1 limits the high end. At ±7°, no setting works. Both calculation methods agreed on the pass or fail decision at all 401 choices spaced 0.1° apart from −20° to +20° for each tolerance.
 
 See the [geometry, data and reproduction steps](https://github.com/Krazzioso/tatweer-environment/tree/485b571e91f5c3805ae09ab7f89458a4e944d3a8/examples/lighting-tolerance). The model uses preliminary BEGA-attributed photometry, direct light and yaw only. It omits reflections and obstructions. All thresholds and installation errors are illustrative. These outputs do not establish site compliance, ecological benefit or the amount of light reaching a real waterfront.

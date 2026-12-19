@@ -2,7 +2,7 @@
 
 **Team Broll · Tatweer Edition 2 · Environment · Al Dhafra**
 
-**[Judges’ walkthrough](JUDGES.md)** · [Start with Liwa](https://krazzioso.github.io/tatweer-environment/Liwa.html) · [Watch the two-lamp film · 1:26](https://krazzioso.github.io/tatweer-environment/Film.html)
+**[Judges’ walkthrough](JUDGES.md)** · [Start with Liwa](https://krazzioso.github.io/tatweer-environment/Liwa.html) · [Watch the two-lamp film · 1:23](https://krazzioso.github.io/tatweer-environment/Film.html)
 
 [Eight-slide pitch](Broll-Pitch.pdf) · [Existing tools, our contribution and AI use](Broll-Tools-and-Alternatives.md) · [Signed farm letter](evidence/Broll-Liwa-Farm-Letter.pdf)
 
@@ -30,7 +30,7 @@ A lighting designer tried our original one-lamp simulator and asked when to re-a
 
 A second technical reviewer pointed out that two readings can miss spill elsewhere. They suggested a wider grid of ground and vertical readings near the path and vegetation. In the [Liwa exercise](https://krazzioso.github.io/tatweer-environment/Liwa.html), choose **Inspect the 96 locations** to examine one installed angle or **Whole band** to check the selected area across the full error range.
 
-[How we used the feedback](https://krazzioso.github.io/tatweer-environment/Evidence.html) · [Earlier worksheet comparison and limitations](Comparison.md)
+[How we used the feedback](https://krazzioso.github.io/tatweer-environment/Evidence.html)
 
 ## Run offline
 

@@ -9,11 +9,12 @@ run(src,console.log);
 if(process.argv.includes('--baseline')){
  const ref=fs.readFileSync(process.argv[process.argv.indexOf('--baseline')+1],'utf8').replace(/\r\n/g,'\n');
  // Exact LF Git blobs for the original exercise, the home-link revision
- // and the current accessible version with older-browser support.
+ // and the accessible versions before and after the preview label change.
  const allowed=[
   'c328c38d4add876d8362a79be8a14330ebfda37e',
   '2a43d3ded6b46776fc39fc11b2d8ecb2992f0c40',
-  '7aa383bf8f8f12255a741d81d9ff1b1031b5dca4'
+  '7aa383bf8f8f12255a741d81d9ff1b1031b5dca4',
+  '08430562c58bf8eb2dd0985074cc793e9d9c213f'
  ];
  if(!allowed.includes(blob(ref)))throw Error('Wrong Aiming.html');
  compareReference(ref,src,console.log);

@@ -2,7 +2,7 @@
 
 **Tatweer Edition 2 · Environment · Al Dhafra**
 
-[**Start with Liwa**](https://krazzioso.github.io/tatweer-environment/Liwa.html) · [Watch the 86-second two-lamp film](https://krazzioso.github.io/tatweer-environment/Film.html) · [All exercises](https://krazzioso.github.io/tatweer-environment/)
+[**Start with Liwa**](https://krazzioso.github.io/tatweer-environment/Liwa.html) · [Watch the 83-second two-lamp film](https://krazzioso.github.io/tatweer-environment/Film.html) · [All exercises](https://krazzioso.github.io/tatweer-environment/)
 
 [Eight-slide pitch](Broll-Pitch.pdf) · [Existing tools and AI disclosure](Broll-Tools-and-Alternatives.md) · [All walkthroughs](DEMO.md)
 
@@ -79,7 +79,7 @@ The **film** uses a fictional waterfront, separate from the camp. It uses the sa
 
 We added a [96-location inspection grid](https://krazzioso.github.io/tatweer-environment/Liwa.html) and a separate continuous boundary check. Choose **Reset → Inspect the 96 locations → Installed 0° → Ground**. The data support only 48 of the 96 ground readings. The other 48 remain unknown. Neither plane measures upward emission or skyglow.
 
-These are anonymous summaries of feedback on the original simulator. [Review the changes](https://krazzioso.github.io/tatweer-environment/Evidence.html) or [check the earlier worksheet comparison and limitations](Comparison.md).
+These are anonymous summaries of feedback on the original simulator. [Review the changes](https://krazzioso.github.io/tatweer-environment/Evidence.html).
 
 ## What runs and what is simulated
 

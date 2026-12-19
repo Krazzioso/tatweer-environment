@@ -11,7 +11,7 @@ node verify-layout.cjs
 node verify-layout.cjs --browser
 ```
 
-**Reproduced on 19 December.** The checks ran in Node.js and Chrome 158. The browser used four emulated viewports. No physical device, human trial or field measurement is implied.
+**Reproduced on 19 December.** The checks ran in Node.js and Chrome 158. The browser used four emulated viewports. These checks used simulated screen sizes and lighting conditions.
 
 ## A brighter low point can still fail
 

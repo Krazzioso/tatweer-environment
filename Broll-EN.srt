@@ -15,109 +15,105 @@ This is Broll.
 Imagine a waterfront in Al Dhafra.
 
 5
-00:00:08,454 --> 00:00:10,750
-One of our first testers asked for a drawing.
-
-6
-00:00:10,755 --> 00:00:13,396
+00:00:08,400 --> 00:00:10,916
 So we marked the two places we care about.
 
-7
-00:00:13,616 --> 00:00:16,093
+6
+00:00:11,136 --> 00:00:13,613
 On the path, we want at least 14 lux.
 
-8
-00:00:16,098 --> 00:00:19,000
+7
+00:00:13,618 --> 00:00:16,520
 At the water’s edge, no more than 12.5.
 
-9
-00:00:19,300 --> 00:00:21,447
+8
+00:00:16,820 --> 00:00:18,967
 The proposed setting looks fine on paper.
 
-10
-00:00:21,452 --> 00:00:24,903
+9
+00:00:18,972 --> 00:00:22,423
 But what if the edge report has the lamps backwards?
 
-11
-00:00:25,053 --> 00:00:26,802
+10
+00:00:22,573 --> 00:00:24,322
 Suddenly, we’re over the limit.
 
-12
-00:00:27,112 --> 00:00:31,651
+11
+00:00:24,632 --> 00:00:29,171
 Broll tests all 10,201 settings against both orders.
 
-13
-00:00:31,656 --> 00:00:35,650
+12
+00:00:29,176 --> 00:00:33,170
 It allows for a 3% variation in light output.
 
-14
-00:00:35,830 --> 00:00:41,160
+13
+00:00:33,350 --> 00:00:38,680
 Let’s start with A at 56%, and B at 14%.
 
-15
-00:00:41,165 --> 00:00:42,196
+14
+00:00:38,685 --> 00:00:39,716
 Both points pass.
 
-16
-00:00:42,386 --> 00:00:43,932
+15
+00:00:39,906 --> 00:00:41,452
 Now, switch B off.
 
-17
-00:00:43,937 --> 00:00:47,238
+16
+00:00:41,457 --> 00:00:44,758
 And raise A by just two percentage points.
 
-18
-00:00:47,578 --> 00:00:50,379
+17
+00:00:45,098 --> 00:00:47,899
 The minimum on the path stays exactly the same.
 
-19
-00:00:50,449 --> 00:00:52,136
+18
+00:00:47,969 --> 00:00:49,656
 But the worst case at the edge?
 
-20
-00:00:52,141 --> 00:00:54,403
+19
+00:00:49,661 --> 00:00:51,923
 That drops by 10.2%.
 
-21
-00:00:55,023 --> 00:00:57,069
+20
+00:00:52,543 --> 00:00:54,589
 Now imagine both records are in doubt.
 
-22
-00:00:57,074 --> 00:00:59,896
+21
+00:00:54,594 --> 00:00:57,416
 You can check just one. Which do you choose?
 
-23
-00:01:00,086 --> 00:01:02,062
+22
+00:00:57,606 --> 00:00:59,582
 Check the edge, and we’re still stuck.
 
-24
-00:01:02,067 --> 00:01:04,148
+23
+00:00:59,587 --> 00:01:01,668
 No setting works in every case.
 
-25
-00:01:04,348 --> 00:01:05,644
+24
+00:01:01,868 --> 00:01:03,164
 Check the path instead.
 
-26
-00:01:05,648 --> 00:01:09,371
+25
+00:01:03,168 --> 00:01:06,891
 Either answer gives us 278 choices.
 
-27
-00:01:09,651 --> 00:01:12,350
+26
+00:01:07,171 --> 00:01:09,870
 Watch what happens when we reverse the labels.
 
-28
-00:01:12,355 --> 00:01:15,740
+27
+00:01:09,875 --> 00:01:13,260
 The preferred lamp switches from A to B.
 
-29
-00:01:15,990 --> 00:01:18,482
+28
+00:01:13,510 --> 00:01:16,002
 That’s why we’d ask for the path record first.
 
-30
-00:01:18,942 --> 00:01:21,710
+29
+00:01:16,462 --> 00:01:19,230
 These results cover two simulated points.
 
-31
-00:01:21,715 --> 00:01:24,098
+30
+00:01:19,235 --> 00:01:21,618
 Next, we’d measure the light on site.
