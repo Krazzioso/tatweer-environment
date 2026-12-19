@@ -1,1096 +1,144 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aiming tolerance | Tatweer Environment</title>
-  <style>:root {
-  color-scheme: light;
-  --ink: #142d39;
-  --muted: #435c66;
-  --page: #f2f5f2;
-  --card: #fff;
-  --rule: #d3dedb;
-  --teal: #006455;
-  --mint: #dcefe6;
-  --red: #8e3526;
-  --peach: #f9e8df;
-  --blue: #345584;
-  --sky: #e5edf8;
-  font-family: "Segoe UI", system-ui, sans-serif;
-  color: var(--ink);
-  background: var(--page);
-  line-height: 1.5;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081d23">
+<script>
+if (['view','allowance','familiarize'].some(key=>new URLSearchParams(location.search).has(key))) {
+  location.replace('Aiming.html'+location.search+location.hash);
 }
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; }
-[hidden] { display: none !important; }
-button, input { font: inherit; }
-button { cursor: pointer; }
-button:disabled { cursor: default; }
-:focus-visible { outline: 3px solid #25639b; outline-offset: 3px; }
-.shell { width: min(calc(100% - 48px), 1140px); margin: auto; }
-.masthead { background: #142d39; color: #eff7f3; }
-.masthead-inner { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.brand { font-size: .85rem; font-weight: 750; letter-spacing: .12em; }
-.brand span { border-left: 1px solid #587078; margin-left: 8px; padding-left: 10px; text-transform: none; letter-spacing: normal; font-weight: 500; }
-.badge { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #657d81; border-radius: 99px; padding: 4px 11px; font-size: .78rem; white-space: nowrap; }
-.badge span { width: 7px; height: 7px; border-radius: 50%; background: #e3ae69; }
-.intro { margin: 35px 0 22px; }
-h1 { margin: 0; font-size: clamp(2rem, 4.8vw, 3.6rem); line-height: 1.06; letter-spacing: -.045em; font-weight: 750; }
-.title-break { display: none; }
-.intro p { color: var(--muted); margin: 12px 0 0; max-width: 640px; }
-.intro .exercise-note { font-size: .85rem; }
-.how-to { color: var(--muted); max-width: 900px; font-size: .9rem; margin: 14px 0 0; }
-.requirements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: 12px; background: #e8eeea; }
-.requirements > div { padding: 12px 18px; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: baseline; }
-.requirements > div + div { border-left: 1px solid var(--rule); }
-.requirements span, .limits span, .readout span { font-weight: 650; font-size: .86rem; }
-.requirements strong { font-size: 1.55rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.requirements small { font-size: .8rem; }
-.requirements p { color: var(--muted); font-size: .8rem; margin: 2px 0 0; grid-column: 1 / -1; }
-.viewbar { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin: 22px 0 12px; }
-.viewbar p { margin: 0; font-size: .84rem; color: var(--muted); }
-.switch { display: inline-flex; gap: 4px; padding: 4px; background: #e2ebe7; border-radius: 10px; }
-.switch button, .presets button { border: 1px solid transparent; background: transparent; border-radius: 7px; padding: 6px 12px; color: var(--ink); font-size: .85rem; font-weight: 650; }
-.switch button[aria-pressed="true"] { color: #fff; background: var(--ink); }
-.switch button[aria-pressed="false"]:hover, .presets button:hover { background: var(--mint); }
-.workspace { display: grid; grid-template-columns: minmax(265px, .88fr) minmax(0, 1.9fr); gap: 14px; align-items: start; }
-.panel { border: 1px solid var(--rule); border-radius: 14px; background: var(--card); padding: 20px; }
-h2 { font-size: 1.18rem; letter-spacing: -.018em; margin: 0; }
-.controls fieldset { border: 0; margin: 16px 0 0; padding: 0; min-width: 0; }
-.controls legend, .angle-heading label { font-size: .88rem; font-weight: 680; padding: 0; }
-.scenario-options { display: flex; gap: 7px; flex-wrap: wrap; margin: 6px 0 20px; }
-#error-help { margin: -9px 0 18px; }
-.scenario-options label { display: flex; gap: 5px; align-items: center; padding: 7px 8px; border: 1px solid var(--rule); border-radius: 7px; font-size: .8rem; }
-.scenario-options label:has(:checked) { border-color: var(--teal); background: var(--mint); }
-.scenario-options input { margin: 0; }
-input { accent-color: var(--teal); }
-.angle-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.number-control { display: flex; align-items: center; gap: 5px; }
-.number-control input { width: 105px; max-width: 100%; padding: 6px 8px; border: 1px solid #829894; border-radius: 6px; font-weight: 650; color: var(--ink); }
-.number-control input[aria-invalid="true"] { border-color: var(--red); }
-#yaw-slider { width: 100%; margin: 16px 0 0; }
-.slider-labels { display: flex; justify-content: space-between; font-size: .76rem; color: var(--muted); }
-.muted { font-size: .84rem; color: var(--muted); }
-.input-error { color: var(--red); font-size: .85rem; }
-.presets { display: flex; gap: 5px; flex-wrap: wrap; }
-.presets button { border-color: var(--rule); padding: 4px 8px; min-width: 41px; }
-.decision-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; flex-wrap: wrap; }
-.decision-heading p { margin: 2px 0 0; }
-#verdict { font-size: .78rem; max-width: 100%; padding: 4px 9px; border-radius: 5px; background: #e8eeea; }
-#verdict[data-state="pass"] { color: var(--teal); background: var(--mint); }
-#verdict[data-state="fail"] { color: var(--red); background: var(--peach); }
-#verdict[data-state="unknown"], #verdict[data-state="invalid"] { color: var(--blue); background: var(--sky); }
-.band-summary { margin: 13px 0 3px; font-weight: 720; font-size: 1.12rem; }
-.conflict { background: var(--peach); color: var(--red); padding: 8px 10px; border-radius: 6px; margin: 4px 0 11px; font-size: .88rem; }
-.chart { margin: 12px 0; padding: 9px 12px 12px; border: 1px solid var(--rule); border-radius: 9px; background: #f6f9f6; }
-.chart-row { margin: 3px 0 8px; }
-.chart-label { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; color: var(--muted); font-size: .79rem; }
-.chart-label strong { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
-.track { height: 10px; position: relative; background: #dce5e1; border-radius: 3px; margin-top: 4px; }
-.track span { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 2px; }
-.tick-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: .71rem; }
-.mark-actual, .mark-robust { background: var(--teal); }
-.mark-requested { background: var(--blue); }
-.mark-unknown { background: repeating-linear-gradient(135deg, #b2c1d7 0 3px, #385781 3px 5px); }
-.worksheet { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .85rem; }
-.worksheet th, .worksheet td { border-top: 1px solid var(--rule); padding: 7px 6px; text-align: left; overflow-wrap: anywhere; }
-.worksheet th { font-weight: 620; width: 50%; color: var(--muted); }
-.readout, .limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-.readout > div, .limits > div { background: #f0f4f1; border-radius: 7px; padding: 8px 10px; }
-.readout strong { display: block; font-size: .89rem; }
-.limits p { font-size: .82rem; margin: 2px 0 0; }
-#nominal-lux, #failure, #untested { margin: 8px 0; }
-#failure { font-size: .9rem; }
-.fineprint { color: var(--muted); font-size: .75rem; margin: 8px 0 0; }
-.scope { border-top: 1px solid var(--rule); margin-top: 18px; padding-top: 12px; }
-.scope summary { cursor: pointer; font-size: .9rem; font-weight: 660; }
-.scope p { color: var(--muted); font-size: .85rem; max-width: 900px; }
-a { color: var(--teal); }
-.notice { background: var(--sky); color: #203d63; border-radius: 7px; padding: 10px; font-size: .9rem; }
-footer { padding: 16px 0 20px; color: var(--muted); font-size: .76rem; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 740px) {
-  .shell { width: calc(100% - 28px); }
-  .workspace { grid-template-columns: 1fr; }
-  .panel { padding: 15px; }
-  .intro { margin-top: 24px; }
-  .viewbar { gap: 6px; margin-top: 15px; }
+</script>
+<title>Broll · Al Dhafra lighting simulator | Tatweer Environment</title>
+<meta name="description" content="Try a fictional two-lamp lighting decision in Al Dhafra. Compare light at a path and its edge, then decide which record to check.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--night:#081d23;--line:#325055;--a:#ffcc82;--t:#9fe7d5;--m:#bad0ce}
+body{margin:auto;max-width:1250px;padding:0 5%;background:radial-gradient(ellipse at 76% 22%,#12393d,transparent 52%),var(--night);color:#f8f6e9;font:16px/1.52 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:5px}
+a:focus-visible,input:focus-visible+label{outline:3px solid white;outline-offset:3px}
+header,footer,nav,.brand,.cta{display:flex;align-items:center;gap:1em}
+header,footer{justify-content:space-between;padding:21px 0}
+header{border-bottom:1px solid var(--line)}
+.brand{font-weight:750;font-size:23px;letter-spacing:-1px;gap:9px}
+.brand span{font-size:13px;color:var(--m);letter-spacing:0;font-weight:500;padding-left:13px;margin-left:5px;border-left:1px solid var(--line)}
+nav{font-size:14px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--a);text-decoration:underline}
+main{display:grid;grid-template-columns:.89fr 1.11fr;gap:5%;align-items:center;margin:clamp(40px,6vw,84px) 0}
+.k{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--t);font-weight:700}
+h1{font:500 clamp(48px,5.5vw,74px)/1.04 Georgia,serif;letter-spacing:-.048em;margin:20px 0}
+em{color:var(--a)}
+p,footer{color:var(--m)}
+p{font-size:clamp(17px,1.5vw,20px);max-width:40ch}
+p b{color:var(--a)}
+.cta{display:inline-flex;justify-content:center;border-radius:10px;background:var(--a);color:#11292d;padding:16px 21px;font-weight:750;text-decoration:none;margin:9px 0 14px}
+.cta:hover{background:#ffe0ac}
+small{display:block;color:var(--m);font-size:14px}
+section small{max-width:42ch}
+fieldset{min-width:0;position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0d292f;padding:0;margin:0;box-shadow:0 20px 60px #05131855}
+.sr,input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.preview{width:100%;display:block}
+label{display:inline-block;vertical-align:top;width:43%;margin:0 0 16px 4.5%;padding:9px 2px;border:1px solid #547078;text-align:center;font-size:14px;border-radius:10px;color:var(--m);cursor:pointer}
+label+input+label{margin-left:5%}
+label b{display:block;font-size:16px}
+label:hover{border-color:var(--t)}
+:checked+label{background:var(--t);color:var(--night);border-color:var(--t)}
+.strip{margin:16px 5% 10px;font-size:12px}
+.readings{margin:0 5% 18px;font-size:14px;color:var(--m)}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+strong{font-variant-numeric:tabular-nums;color:#fff8e5;font-size:18px}
+.track{height:6px;background:#305056;border-radius:6px;position:relative;margin:6px 0 11px}
+.track:after{content:"";position:absolute;top:-3px;height:12px;width:2px;background:white;left:70%}
+.edge:after{left:62.5%}
+.track i{display:block;background:var(--t);height:100%;border-radius:6px;width:78.764%}
+.edge i{width:59.843%;background:var(--a)}
+#off:checked~.readings .edge i{width:53.766%}
+.alt,#off:checked~.readings .base{display:none}
+#off:checked~.readings .alt{display:inline}
+#off:checked~svg #beamB{opacity:0}
+#off:checked~svg #beamA{opacity:1}
+@media(prefers-reduced-motion:no-preference){#beamA,#beamB{transition:opacity .35s}.track i{transition:width .35s}}
+aside{border-top:1px solid var(--line);padding:26px 0 36px}
+h2{margin:0 0 20px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:13px;border:1px solid var(--line);text-decoration:none;font-weight:650;font-size:17px}
+.links a:hover{background:#12383e;border-color:var(--t)}
+.links a:after{content:"↗";color:var(--t)}
+footer{font-size:13px;border-top:1px solid var(--line);align-items:start}
+@media(max-width:880px){
+body{max-width:680px}main{display:block;margin:28px 0}fieldset{margin-top:24px}h1{font-size:clamp(42px,10vw,60px);margin:12px 0}p{max-width:56ch;margin:12px 0}.cta{margin:5px 0 10px}
 }
-@media (max-width: 450px) {
-  .title-break { display: initial; }
-  .requirements > div { grid-template-columns: 1fr; padding: 9px; }
-  .brand span { display: none; }
-  .readout, .limits { grid-template-columns: 1fr; }
+@media(max-width:560px){
+.brand{flex-wrap:wrap;gap:5px;font-size:20px}.brand span{flex-basis:100%;margin:0;padding:0;border:0;font-size:12px}header{padding:12px 0}.cta{display:flex;padding:15px 8px}.readings,label,small{font-size:13px}label b,strong{font-size:15px}footer{display:block}footer span{display:block;margin-bottom:7px}
 }
+.movie{color:var(--t);display:inline-flex;align-items:center;gap:10px;font-weight:650;padding:12px 0;margin-top:7px}.movie:hover{color:#fff}header nav{white-space:nowrap}fieldset{min-inline-size:0}.track{overflow:visible}@media(max-width:380px){nav{font-size:13px;gap:9px}.brand span{font-size:11px}}@media(min-width:881px) and (max-width:1030px){.links{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-  <header class="masthead">
-    <div class="shell masthead-inner">
-      <span class="brand">TATWEER <span>Environment</span></span>
-      <span class="badge"><span aria-hidden="true"></span>Synthetic example</span>
-    </div>
-  </header>
-  <main class="shell">
-    <section class="intro" aria-labelledby="title">
-      <h1>Choose the light’s<br class="title-break"> aiming angle</h1>
-      <p>You are rotating one light fixture. Choose an angle that gives the task area at least the required light and keeps light at two spill sample points at or below the stated maximum, even if the installed angle differs from your choice.</p>
-      <p class="exercise-note">This is a synthetic exercise with illustrative limits. Lux (lx) measures the light arriving at a surface.</p>
-    </section>
-    <section class="requirements" aria-label="Illustrative lighting requirements">
-      <div><span>Light needed in the task area</span><strong>≥14 <small>lx</small></strong><p>Everywhere across the modelled ground sector</p></div>
-      <div><span>Light allowed at the spill points</span><strong>≤12.5 <small>lx</small></strong><p>At each of two vertical sample points, S1 and S2</p></div>
-    </section>
-    <p class="how-to"><strong>Your task:</strong> set the installation error, change your chosen angle, then check whether <strong>every possible installed angle</strong> meets both limits. Identify which requirement limits each end of the available range.</p>
-    <div class="viewbar">
-      <div class="switch" aria-label="Comparison view" role="group">
-        <button type="button" data-view="candidate" aria-pressed="true">Aim view</button>
-        <button type="button" data-view="ordinary" aria-pressed="false">Ordinary worksheet</button>
-      </div>
-      <p id="view-help"></p>
-    </div>
-    <p id="app-error" class="notice" role="alert" hidden></p>
-    <div class="workspace">
-      <section class="panel controls" aria-labelledby="setup-title">
-        <h2 id="setup-title">1. Choose a setting</h2>
-        <fieldset id="setup">
-          <legend>Installation error</legend>
-          <div class="scenario-options">
-            <label><input type="radio" name="allowance" value="5" checked><span><b>±5°</b> Reference</span></label>
-            <label><input type="radio" name="allowance" value="7"><span><b>±7°</b> Stress case</span></label>
-          </div>
-          <p id="error-help" class="muted"></p>
-          <div class="angle-heading">
-            <label for="nominal-input">Angle you choose<br><span class="muted">Nominal yaw</span></label>
-            <div class="number-control"><input type="number" id="nominal-input" min="-20" max="20" step="any" value="0" aria-describedby="angle-help angle-error"><span aria-hidden="true">°</span></div>
-          </div>
-          <label class="sr-only" for="yaw-slider">Angle you choose in degrees (nominal yaw)</label>
-          <input type="range" id="yaw-slider" min="-20" max="20" step="0.1" value="0" aria-describedby="angle-help">
-          <div class="slider-labels" aria-hidden="true"><span>−20°</span><span>0°</span><span>+20°</span></div>
-          <p id="angle-help" class="muted">Yaw is rotation around the fixture’s vertical axis. 0° is the model’s reference position, independent of north.</p>
-          <p id="angle-error" class="input-error" hidden></p>
-          <div class="presets" aria-label="Example yaw settings" role="group">
-            <button type="button" data-nominal="-15">−15°</button>
-            <button type="button" data-nominal="-9">−9°</button>
-            <button type="button" data-nominal="-5">−5°</button>
-            <button type="button" data-nominal="0">0°</button>
-            <button type="button" data-nominal="15">+15°</button>
-          </div>
-        </fieldset>
-      </section>
-      <section class="panel decision" aria-labelledby="decision-title">
-        <div class="decision-heading">
-          <div><h2 id="decision-title">2. Check the whole error range</h2><p id="scenario-label" class="muted"></p></div>
-          <strong id="verdict" data-state="idle" role="status">Loading…</strong>
-        </div>
-        <div id="familiarize" class="notice" hidden>Layout walkthrough. Scored results are hidden and setting controls are disabled during familiarisation.</div>
-        <div id="decision-body" hidden>
-          <p id="band-summary" class="band-summary"></p>
-          <p id="conflict" class="conflict" hidden></p>
-          <div id="presentation"></div>
-          <div class="readout" aria-label="Calculated results">
-            <div><span>At your chosen angle</span><strong id="nominal-state"></strong></div>
-            <div><span>With installation error included</span><strong id="allowance-state"></strong></div>
-          </div>
-          <p id="nominal-lux" class="muted"></p>
-          <p id="failure"></p>
-          <p id="untested" class="muted" hidden></p>
-          <div class="limits" aria-label="What limits each side">
-            <div><span>What limits lower installed angles?</span><p id="lower-limit"></p></div>
-            <div><span>What limits higher installed angles?</span><p id="upper-limit"></p></div>
-          </div>
-          <p class="fineprint">Permitted bands are rounded inward to tenths for display. Decisions use calculated bounds before display rounding.</p>
-        </div>
-      </section>
-    </div>
-    <details class="scope" id="scope">
-      <summary>Model, coverage and source</summary>
-      <div>
-        <p>One luminaire, 8 m optical-centre height, yaw only. Positive yaw turns from the file’s C0 direction toward C90. Calculations use the preliminary manufacturer-attributed BEGA 84659K4 extract and bilinear candela interpolation. Laboratory uncertainty and production equivalence are unknown. The model checks direct light across the synthetic task sector and spill at two points only.</p>
-        <p>Search domain: −20° to +20°. No extrapolation. Reflections, obstructions, background light, pitch, roll, placement and output errors are excluded. The two target levels and the ±5° and ±7° allowances are illustrative. The example does not assess local compliance, on-site effectiveness or practitioner usefulness.</p>
-        <p>Preliminary BEGA-attributed 84659K4 data, 69 candela samples. The full file carries a LUMCat copyright notice and is excluded. <a href="https://github.com/Krazzioso/tatweer-environment/tree/485b571e91f5c3805ae09ab7f89458a4e944d3a8/examples/lighting-tolerance">Geometry, inputs and reproducible calculations (online)</a></p>
-      </div>
-    </details>
-    <footer>Direct light · One luminaire · Two spill points</footer>
-  </main>
-<script>
-globalThis.aimReference = Object.freeze({input:{
-  "source": {
-    "fixture": "BEGA 84659K4 (Preliminary)",
-    "format": "IESNA:LM-63-1995",
-    "blob": "fcf33147fc956bd4f1144938d445c6f8c47b8398",
-    "sha256": "904c25a329a1dd38d00c1c5985ec56aae9cbf43cc45a00e2d48a77de98941925",
-    "multiplier": 1,
-    "heads": 1
-  },
-  "height": 8,
-  "domain": [
-    -20,
-    20
-  ],
-  "nominal": [
-    -15,
-    -9,
-    -5,
-    0,
-    15
-  ],
-  "allowance": 5,
-  "task": {
-    "bearing": [
-      145,
-      155
-    ],
-    "gamma": [
-      42.5,
-      47.5
-    ],
-    "min": 14
-  },
-  "spill": {
-    "max": 12.5,
-    "points": [
-      {
-        "id": "S1",
-        "bearing": 205,
-        "gamma": 45,
-        "z": 1,
-        "surface": "spill"
-      },
-      {
-        "id": "S2",
-        "bearing": 215,
-        "gamma": 47.5,
-        "z": 1,
-        "surface": "spill"
-      }
-    ]
-  },
-  "photometry": {
-    "gamma": [
-      42.5,
-      45,
-      47.5
-    ],
-    "rows": [
-      [
-        125,
-        3484.4,
-        3392.6,
-        3203.7
-      ],
-      [
-        130,
-        3661.2,
-        3584.7,
-        3460.9
-      ],
-      [
-        135,
-        3871.8,
-        3869.9,
-        3803.3
-      ],
-      [
-        140,
-        3983.7,
-        4070.7,
-        4087.8
-      ],
-      [
-        145,
-        4053.3,
-        4183.4,
-        4293.1
-      ],
-      [
-        150,
-        4054.3,
-        4243,
-        4393.5
-      ],
-      [
-        155,
-        3729.7,
-        4009,
-        4277.9
-      ],
-      [
-        160,
-        3095.8,
-        3322.8,
-        3611.9
-      ],
-      [
-        165,
-        2649,
-        2758.2,
-        2933.2
-      ],
-      [
-        170,
-        2478.7,
-        2555.6,
-        2672
-      ],
-      [
-        175,
-        2439.1,
-        2522,
-        2651.4
-      ],
-      [
-        180,
-        2456,
-        2566,
-        2716.8
-      ],
-      [
-        185,
-        2428.6,
-        2529.8,
-        2693
-      ],
-      [
-        190,
-        2341.5,
-        2413.9,
-        2555.7
-      ],
-      [
-        195,
-        2207.3,
-        2257.9,
-        2335.9
-      ],
-      [
-        200,
-        1996.4,
-        1977.9,
-        1933.3
-      ],
-      [
-        205,
-        1646.3,
-        1576.3,
-        1483.8
-      ],
-      [
-        210,
-        1324.8,
-        1200.9,
-        1070.9
-      ],
-      [
-        215,
-        1054.8,
-        883,
-        738.7
-      ],
-      [
-        220,
-        804.6,
-        659.8,
-        523.7
-      ],
-      [
-        225,
-        629.6,
-        489.6,
-        373
-      ],
-      [
-        230,
-        488.9,
-        362.5,
-        271.5
-      ],
-      [
-        235,
-        370.1,
-        248.1,
-        237.4
-      ]
-    ]
-  }
-}
-,candidate:(function(module){
-'use strict';
-
-const deg = Math.PI / 180;
-const EPS = 1e-9;
-const dot = (a, b) => a.reduce((total, v, i) => total + v * b[i], 0);
-const lerp = (a, b, t) => a + t * (b - a);
-
-function bracket(axis, value) {
-  if (!Number.isFinite(value) || value < axis[0] - EPS || value > axis.at(-1) + EPS) {
-    throw new RangeError('Direction ' + value + ' outside photometric extract [' + axis[0] + ', ' + axis.at(-1) + ']');
-  }
-  const v = Math.min(axis.at(-1), Math.max(axis[0], value));
-  const j = Math.max(1, axis.findIndex(x => x >= v));
-  return [j - 1, j, (v - axis[j - 1]) / (axis[j] - axis[j - 1])];
-}
-
-function intensity(table, plane, gamma) {
-  const [i, j, t] = bracket(table.planes, plane);
-  const [k, l, u] = bracket(table.gamma, gamma);
-  const across = column => lerp(table.rows[i][column + 1], table.rows[j][column + 1], t);
-  return lerp(across(k), across(l), u);
-}
-
-function prepare(input, step) {
-  const table = { ...input.photometry, planes: input.photometry.rows.map(row => row[0]) };
-  const task = input.task;
-  function axis([a, b], spacing) {
-    const divisions = step === 'coarse' ? 2 : Math.round((b - a) / spacing);
-    if (!(divisions > 0) || (step !== 'coarse' && Math.abs(divisions * spacing - (b - a)) > EPS)) {
-      throw new RangeError('Spatial step must divide both task spans');
-    }
-    return Array.from({ length: divisions + 1 }, (_, i) => lerp(a, b, i / divisions));
-  }
-  const defined = [];
-  for (const bearing of axis(task.bearing, step)) {
-    for (const gamma of axis(task.gamma, step)) {
-      defined.push({ id: 'T(' + bearing + ',' + gamma + ')', surface: 'task', z: 0, bearing, gamma });
-    }
-  }
-  defined.push(...input.spill.points);
-  const receptors = defined.map(p => {
-    const b = p.bearing * deg, heightDifference = input.height - p.z;
-    const radius = heightDifference * Math.tan(p.gamma * deg);
-    const xyz = [radius * Math.cos(b), radius * Math.sin(b), p.z];
-    const normal = p.surface === 'task' ? [0, 0, 1] : [-Math.cos(b), -Math.sin(b), 0];
-    return { ...p, xyz, normal };
-  });
-  return { table, receptors, origin: [0, 0, input.height] };
-}
-
-function rayLux(model, p, yaw, cdOffset = 0) {
-  const ray = p.xyz.map((v, i) => v - model.origin[i]);
-  const r = Math.hypot(...ray);
-  if (!(r > 0)) throw new RangeError('Coincident source and receptor');
-  const u = ray.map(v => v / r);
-  const a = yaw * deg;
-  const x = u[0] * Math.cos(a) + u[1] * Math.sin(a);
-  const y = -u[0] * Math.sin(a) + u[1] * Math.cos(a);
-  const c = (Math.atan2(y, x) / deg + 360) % 360;
-  const gamma = Math.atan2(Math.hypot(x, y), -u[2]) / deg;
-  const cd = intensity(model.table, c, gamma) + cdOffset;
-  return Math.max(0, cd) * Math.max(0, -dot(u, p.normal)) / r ** 2;
-}
-
-function append(intervals, lo, hi) {
-  if (hi < lo - EPS) return;
-  const last = intervals.at(-1);
-  if (last && lo <= last[1] + EPS) last[1] = Math.max(last[1], hi);
-  else intervals.push([lo, Math.max(lo, hi)]);
-}
-
-// Closed positive set of a specified piecewise-linear signed margin, including
-// a single touching point. The full sorted knot list is required.
-function positiveSet(knots, margins) {
-  const out = [];
-  for (let i = 1; i < knots.length; i++) {
-    const a = knots[i - 1], b = knots[i];
-    const ma = Math.abs(margins[i - 1]) < 1e-10 ? 0 : margins[i - 1];
-    const mb = Math.abs(margins[i]) < 1e-10 ? 0 : margins[i];
-    if (ma < 0 && mb < 0) continue;
-    if (ma >= 0 && mb >= 0) append(out, a, b);
-    else {
-      const crossing = lerp(a, b, ma / (ma - mb));
-      append(out, ma < 0 ? crossing : a, mb < 0 ? crossing : b);
-    }
-  }
-  return out;
-}
-
-function intersect(a, b) {
-  const out = [];
-  for (const x of a) for (const y of b) append(out, Math.max(x[0], y[0]), Math.min(x[1], y[1]));
-  return out;
-}
-
-function allowed(input, model, cdUncertainty = 0) {
-  let result = [input.domain.slice()];
-  const [lo, hi] = input.domain;
-  for (const p of model.receptors) {
-    const internal = model.table.planes.map(c => p.bearing - c).filter(a => a > lo && a < hi);
-    const knots = [lo, ...internal.sort((a, b) => a - b), hi];
-    const margins = knots.map(a => p.surface === 'task'
-      ? rayLux(model, p, a, -cdUncertainty) - input.task.min
-      : input.spill.max - rayLux(model, p, a, cdUncertainty));
-    result = intersect(result, positiveSet(knots, margins));
-  }
-  return result;
-}
-
-function summarize(input, model, yaw) {
-  if (!Number.isFinite(yaw) || yaw < input.domain[0] - EPS || yaw > input.domain[1] + EPS) {
-    throw new RangeError('Yaw outside declared search domain');
-  }
-  let taskMin = Infinity, spillMax = -Infinity, taskId, spillId;
-  for (const p of model.receptors) {
-    const e = rayLux(model, p, yaw);
-    if (p.surface === 'task' && e < taskMin) { taskMin = e; taskId = p.id; }
-    if (p.surface === 'spill' && e > spillMax) { spillMax = e; spillId = p.id; }
-  }
-  return { aim: yaw, taskMin, taskId, spillMax, spillId };
-}
-
-function classify(input, intervals, aim, allowance) {
-  if (!Number.isFinite(aim) || !Number.isFinite(allowance) || allowance < 0) throw new RangeError('Invalid yaw or allowance');
-  const [lo, hi] = input.domain;
-  if (aim < lo || aim > hi) throw new RangeError('Nominal outside declared search domain');
-  const component = intervals.find(([a, b]) => aim >= a - EPS && aim <= b + EPS);
-  if (!component) return { state: 'nominal fails', component: null, symmetric_deg: null, allowance: 'fails at nominal' };
-  const minus = Math.max(0, aim - component[0]), plus = Math.max(0, component[1] - aim);
-  const limited = [Math.abs(component[0] - lo) < EPS, Math.abs(component[1] - hi) < EPS];
-  const allowanceFits = allowance <= Math.min(minus, plus) + EPS;
-  const knownFailure = aim - allowance < component[0] - EPS && !limited[0] ||
-    aim + allowance > component[1] + EPS && !limited[1];
-  return { state: component[1] - component[0] <= EPS ? 'only nominal point'
-      : limited.some(Boolean) ? 'domain-limited component' : 'bounded component',
-    positive_symmetric_tolerance_supported: Math.min(minus, plus) > EPS,
-    component, minus_deg: minus, plus_deg: plus, symmetric_deg: Math.min(minus, plus),
-    domain_limited_sides: limited,
-    allowance: allowanceFits ? 'passes throughout' : knownFailure ? 'fails within allowance' : 'unresolved outside search domain' };
-}
-
-module.exports = { prepare, rayLux, positiveSet, intersect, allowed, summarize, classify };
-
-return module.exports;})({exports:{}}),ordinary:(function(module){
-'use strict';
-
-// Stand-alone worksheet equivalent. World bearing and positive yaw run from C0
-// toward C90. Rotation about vertical changes C only; gamma is fixed per row.
-const ANGLE_EPS = 1e-10;
-const LUX_EPS = 1e-10;
-const radians = degrees => degrees * Math.PI / 180;
-
-function within(value, lo, hi, label) {
-  if (!Number.isFinite(value) || value < lo - ANGLE_EPS || value > hi + ANGLE_EPS) {
-    throw new RangeError(label + ' ' + value + ' outside [' + lo + ', ' + hi + ']');
-  }
-  return Math.min(hi, Math.max(lo, value));
-}
-
-function grid(lo, hi, step) {
-  if (!(step > 0) || !Number.isFinite(step)) throw new RangeError('Invalid grid step');
-  const points = [];
-  for (let i = 0; lo + i * step < hi - ANGLE_EPS; i++) {
-    points.push(Number((lo + i * step).toFixed(10)));
-  }
-  points.push(hi);
-  return points;
-}
-
-function bracket(axis, value, label) {
-  value = within(value, axis[0], axis.at(-1), label);
-  let left = 0;
-  let right = axis.length - 1;
-  while (right - left > 1) {
-    const mid = Math.floor((left + right) / 2);
-    if (axis[mid] <= value) left = mid;
-    else right = mid;
-  }
-  return [left, (value - axis[left]) / (axis[right] - axis[left])];
-}
-
-function prepare(input, p, planes) {
-  const h = input.height - (p.z ?? 0);
-  if (!(h > 0)) throw new RangeError('Receptor must be below the optical centre');
-  const angle = radians(p.gamma);
-  const cosine = Math.cos(angle);
-  if (p.surface !== 'task' && p.surface !== 'spill') throw new Error('Unknown receiver normal');
-  const incidence = p.surface === 'task' ? cosine : Math.sin(angle);
-  const factor = incidence * cosine * cosine / (h * h);
-  const [g, fraction] = bracket(input.photometry.gamma, p.gamma, 'gamma');
-  // Columns after each printed C label are cd in increasing gamma order.
-  const illuminances = input.photometry.rows.map(row =>
-    (row[1 + g] + fraction * (row[2 + g] - row[1 + g])) * factor);
-  return {
-    p,
-    at(yaw) {
-      const [c, t] = bracket(planes, p.bearing - yaw, 'photometric C');
-      return illuminances[c] + t * (illuminances[c + 1] - illuminances[c]);
-    }
-  };
-}
-
-function pointLux(input, p, yaw) {
-  within(yaw, ...input.domain, 'yaw');
-  return prepare(input, p, input.photometry.rows.map(row => row[0])).at(yaw);
-}
-
-function pointsFor(input, spatialStep) {
-  const task = input.task;
-  const isCoarse = spatialStep === 'coarse';
-  const cAxis = grid(...task.bearing, isCoarse ? (task.bearing[1] - task.bearing[0]) / 2 : spatialStep);
-  const gAxis = grid(...task.gamma, isCoarse ? (task.gamma[1] - task.gamma[0]) / 2 : spatialStep);
-  const points = [];
-  for (const bearing of cAxis) {
-    for (const gamma of gAxis) {
-      points.push({ id: 'T(' + bearing + ',' + gamma + ')', surface: 'task', z: 0, bearing, gamma });
-    }
-  }
-  return points.concat(input.spill.points);
-}
-
-function merge(ranges, low, high) {
-  if (low > high + ANGLE_EPS) return;
-  if (low > high) low = high = (low + high) / 2;
-  const last = ranges.at(-1);
-  if (last && low <= last[1] + ANGLE_EPS) last[1] = Math.max(last[1], high);
-  else ranges.push([low, high]);
-}
-
-function solve(input, spatialStep, gridSteps = [0.25, 0.05]) {
-  const [lo, hi] = input.domain;
-  const planes = input.photometry.rows.map(row => row[0]);
-  const rows = pointsFor(input, spatialStep).map(p => prepare(input, p, planes));
-  function summary(yaw) {
-    within(yaw, lo, hi, 'yaw');
-    let taskMin = Infinity, spillMax = -Infinity, taskId, spillId;
-    for (const row of rows) {
-      const lux = row.at(yaw);
-      if (row.p.surface === 'task' && lux < taskMin) {
-        taskMin = lux;
-        taskId = row.p.id;
-      }
-      if (row.p.surface === 'spill' && lux > spillMax) {
-        spillMax = lux;
-        spillId = row.p.id;
-      }
-    }
-    return { aim: yaw, taskMin, spillMax, taskId, spillId };
-  }
-
-  // Ordinary discrete settings: record all consecutive runs of passing samples.
-  const samples = {};
-  for (const step of gridSteps) {
-    const ranges = [];
-    let inRun = false;
-    const angles = grid(lo, hi, step);
-    for (const yaw of angles) {
-      const { taskMin, spillMax } = summary(yaw);
-      const pass = taskMin >= input.task.min - LUX_EPS && spillMax <= input.spill.max + LUX_EPS;
-      if (pass && !inRun) ranges.push([yaw, yaw]);
-      if (pass && inRun) ranges.at(-1)[1] = yaw;
-      inRun = pass;
-    }
-    samples[String(step)] = { count: angles.length, ranges };
-  }
-
-  // Add every in-domain lookup breakpoint from every receptor. Within each
-  // adjacent pair, every worksheet row is linear even if the limiting row
-  // changes. Solve every individual inequality before retaining a cell.
-  const bounds = new Set([lo, hi]);
-  for (const { p } of rows) {
-    for (const c of planes) {
-      const yaw = p.bearing - c;
-      if (yaw > lo && yaw < hi) bounds.add(yaw);
-    }
-  }
-  const knots = [...bounds].sort((a, b) => a - b);
-  const intervals = [];
-  function margin(row, yaw) {
-    const lux = row.at(yaw);
-    const m = row.p.surface === 'task' ? lux - input.task.min : input.spill.max - lux;
-    return Math.abs(m) < LUX_EPS ? 0 : m;
-  }
-  for (let i = 1; i < knots.length; i++) {
-    const a = knots[i - 1], b = knots[i];
-    let left = a, right = b;
-    for (const row of rows) {
-      const ma = margin(row, a), mb = margin(row, b);
-      if (ma < 0 && mb < 0) { left = Infinity; break; }
-      if (ma < 0 || mb < 0) {
-        const root = a + (b - a) * ma / (ma - mb);
-        if (ma < 0) left = Math.max(left, root);
-        else right = Math.min(right, root);
-      }
-      if (left > right + ANGLE_EPS) break;
-    }
-    merge(intervals, left, right);
-  }
-  return { intervals, samples, nominals: input.nominal.map(summary) };
-}
-
-module.exports = { solve, pointLux };
-
-return module.exports;})({exports:{}})});
-</script><script>
-'use strict';
-
-function createAimModel(input, candidate, ordinary) {
-  const { domain, task, spill, height, photometry } = input;
-  const [domainMin, domainMax] = domain;
-  const [bearingMin, bearingMax] = task.bearing;
-  const planes = photometry.rows.map(row => row[0]);
-  const candidateModel = candidate.prepare(input, 0.5);
-  const radians = degrees => degrees * Math.PI / 180;
-  const ground = (bearing, gamma) => ({
-    bearing, gamma, z: 0, surface: 'task', id: 'T(' + bearing + ',' + gamma + ')'
-  });
-  const pointLux = {
-    candidate(p, yaw) {
-      const bearing = radians(p.bearing);
-      const radius = (height - p.z) * Math.tan(radians(p.gamma));
-      const x = Math.cos(bearing), y = Math.sin(bearing);
-      return candidate.rayLux(candidateModel, {
-        xyz: [radius * x, radius * y, p.z],
-        normal: p.surface === 'task' ? [0, 0, 1] : [-x, -y, 0]
-      }, yaw);
-    },
-    ordinary: (p, yaw) => ordinary.pointLux(input, p, yaw)
-  };
-
-  function inSet(intervals, lower, upper = lower) {
-    // Treat the two independently computed representations of the same
-    // floating-point endpoint as equal. This is far below display resolution.
-    const endpointEps = 1e-12;
-    return intervals.some(([a, b]) => lower >= a - endpointEps && upper <= b + endpointEps);
-  }
-
-  function knots(lower, upper) {
-    return [lower, ...planes.filter(c => c > lower && c < upper), upper];
-  }
-
-  function atAngle(method, yaw) {
-    const lux = p => pointLux[method](p, yaw);
-    // For positive affine intensity, log(I cos³ gamma) is concave in
-    // each gamma cell. In C, lux is affine between knots at fixed gamma.
-    let taskMin = Infinity, taskId;
-    for (const c of knots(bearingMin - yaw, bearingMax - yaw)) {
-      for (const gamma of photometry.gamma) {
-        const p = ground(c + yaw, gamma);
-        const e = lux(p);
-        if (e < taskMin) { taskMin = e; taskId = p.id; }
-      }
-    }
-    const spillPoints = spill.points.map(p => ({ id: p.id, lux: lux(p) }));
-    const peak = spillPoints.reduce((a, b) => a.lux >= b.lux ? a : b);
-    return { taskMin, taskId, spillMax: peak.lux, spillId: peak.id, spillPoints };
-  }
-
-  const sets = {
-    candidate: candidate.allowed(input, candidateModel),
-    ordinary: ordinary.solve(input, 0.5, []).intervals
-  };
-  const ownMethod = method => Object.prototype.hasOwnProperty.call(sets, method);
-
-  // Each solved component is a necessary condition from the frozen receptor
-  // mesh. Verify it is sufficient for the continuous sector as well. The
-  // union of C swept by a rectangle in yaw and bearing is one interval.
-  // At its endpoints and every interior C/gamma knot we can evaluate the
-  // corresponding allowed yaw/bearing using the originating method.
-  for (const [method, intervals] of Object.entries(sets)) {
-    for (const [a, b] of intervals) {
-      for (const c of knots(bearingMin - b, bearingMax - a)) {
-        const yaw = Math.min(b, Math.max(a, bearingMin - c));
-        for (const gamma of photometry.gamma) {
-          if (pointLux[method](ground(c + yaw, gamma), yaw) < task.min - 1e-9) {
-            throw Error('The frozen sector is not covered by the ' + method + ' interval');
-          }
-        }
-      }
-    }
-  }
-
-  function inward(intervals) {
-    return intervals.map(([a, b]) => [Math.ceil(a * 10) / 10, Math.floor(b * 10) / 10])
-      .filter(([a, b]) => a <= b);
-  }
-
-  function exampleAt(kind, values) {
-    return kind === 'task'
-      ? { kind, id: values.taskId, lux: values.taskMin, threshold: task.min }
-      : { kind, id: values.spillId, lux: values.spillMax, threshold: spill.max };
-  }
-
-  function limit(method, angle) {
-    if (angle === domainMin || angle === domainMax) {
-      return { angle, kind: 'domain', id: null, lux: null, threshold: null };
-    }
-    const values = atAngle(method, angle);
-    const closer = Math.abs(values.taskMin - task.min) < Math.abs(values.spillMax - spill.max)
-      ? 'task' : 'spill';
-    return { angle, ...exampleAt(closer, values) };
-  }
-
-  const widest = Object.fromEntries(Object.entries(sets).map(([method, intervals]) => [
-    method, intervals.reduce((best, pair) => !best || pair[1] - pair[0] > best[1] - best[0] ? pair : best, null)
-  ]));
-
-  function info(method, allowance) {
-    if (!ownMethod(method) || (allowance !== 5 && allowance !== 7)) throw RangeError('Unknown method or scenario');
-    const actual = sets[method];
-    const robust = actual.map(([a, b]) => [a + allowance, b - allowance]).filter(([a, b]) => a <= b);
-    const longest = widest[method];
-    const bounds = longest ? { lower: longest[0] + allowance, upper: longest[1] - allowance } : null;
-    return { actual, robust, displayActual: inward(actual), displayRobust: inward(robust),
-      bounds, gap: bounds ? Math.max(0, bounds.lower - bounds.upper) : null,
-      width: longest ? longest[1] - longest[0] : 0, domain, allowance,
-      limits: longest ? { lower: limit(method, longest[0]), upper: limit(method, longest[1]) } : null };
-  }
-
-  function witness(intervals, low, high) {
-    if (!inSet(intervals, low)) return low;
-    if (!inSet(intervals, high)) return high;
-    // Endpoints can both pass across a gap between disconnected components.
-    for (let i = 1; i < intervals.length; i++) {
-      const a = Math.max(low, intervals[i - 1][1]), b = Math.min(high, intervals[i][0]);
-      if (a < b) return a + (b - a) / 2;
-    }
-    return null;
-  }
-
-  function evaluate(method, nominalYaw, allowance) {
-    if (!ownMethod(method) || (allowance !== 5 && allowance !== 7) ||
-        !Number.isFinite(nominalYaw) || nominalYaw < domainMin || nominalYaw > domainMax) {
-      return { valid: false, state: 'invalid', reason: 'invalid', requested: null, nominal: null, failure: null };
-    }
-    const requested = [nominalYaw - allowance, nominalYaw + allowance];
-    const domainClipped = requested[0] < domainMin || requested[1] > domainMax;
-    const actual = sets[method];
-    const nominal = { ...atAngle(method, nominalYaw), pass: inSet(actual, nominalYaw) };
-    const out = { valid: true, nominalYaw, allowance, requested, nominal, domainClipped, failure: null };
-    if (!domainClipped && inSet(actual, ...requested)) return { ...out, state: 'pass', reason: 'pass' };
-
-    const lower = Math.max(requested[0], domainMin), upper = Math.min(requested[1], domainMax);
-    const angle = nominal.pass ? witness(actual, lower, upper) : nominalYaw;
-    if (angle !== null) {
-      const values = atAngle(method, angle);
-      // At a floating-point boundary, pick the more nearly violated constraint.
-      const kind = values.taskMin - task.min < spill.max - values.spillMax ? 'task' : 'spill';
-      return { ...out, state: 'fail', reason: nominal.pass ? 'allowance' : 'nominal',
-        failure: { angle, ...values, ...exampleAt(kind, values) } };
-    }
-    return { ...out, state: 'unknown', reason: 'domain' };
-  }
-
-  return { info, evaluate };
-}
-
-if (typeof module === 'object' && module.exports) module.exports = { createAimModel };
-else globalThis.createAimModel = createAimModel;
-
-</script><script>
-'use strict';
-
-const byId = id => document.getElementById(id);
-const angleInput = byId('nominal-input');
-const slider = byId('yaw-slider');
-const query = new URLSearchParams(location.search);
-const familiar = query.get('familiarize') === '1';
-let view = query.get('view') === 'ordinary' ? 'ordinary' : 'candidate';
-let allowance = query.get('allowance') === '7' ? 7 : 5;
-let model;
-
-function number(value, digits) {
-  return Number(value.toFixed(digits)).toString().replace('-', '−');
-}
-
-function signed(value, digits = 4) {
-  return (value > 0 ? '+' : '') + number(value, digits) + '°';
-}
-
-function ranges(intervals, digits) {
-  return intervals.map(([a, b]) => signed(a, digits) + ' to ' + signed(b, digits)).join(' · ');
-}
-
-function element(tag, className = '', text = '') {
-  const node = document.createElement(tag);
-  node.className = className;
-  node.textContent = text;
-  return node;
-}
-
-function receptor(id) {
-  if (id === 'T(155,47.5)') return 'far corner of the task area (T 155°, 47.5°)';
-  if (id && id.startsWith('T(')) return 'task point ' + id;
-  return 'spill point ' + id;
-}
-
-function limitText(limit) {
-  if (!limit) return 'No calculated boundary.';
-  if (limit.kind === 'domain') return 'The searched domain ends at ' + signed(limit.angle) + '.';
-  return (limit.kind === 'task' ? 'Task minimum' : 'Spill maximum') + ' at the ' +
-    receptor(limit.id) + ' reaches ' + number(limit.threshold, 2) + ' lx near ' + signed(limit.angle) + '.';
-}
-
-function plotRow(label, display, marks, scale) {
-  const row = element('div', 'chart-row');
-  const title = element('div', 'chart-label');
-  title.append(element('span', '', label), element('strong', '', display));
-  const track = element('div', 'track');
-  track.setAttribute('aria-hidden', 'true');
-  const percent = a => 100 * (a - scale[0]) / (scale[1] - scale[0]);
-  for (const { interval, kind } of marks) {
-    const bar = element('span', 'mark-' + kind);
-    bar.style.left = percent(interval[0]) + '%';
-    bar.style.width = (percent(interval[1]) - percent(interval[0])) + '%';
-    track.append(bar);
-  }
-  row.append(title, track);
-  return row;
-}
-
-function showPresentation(info, result, masked = false) {
-  const actual = masked ? 'Shown in timed task' :
-    ranges(info.displayActual, 1) || (info.actual.length ? 'Narrower than 0.1° display' : 'None');
-  const robust = masked ? 'Shown in timed task' :
-    ranges(info.displayRobust, 1) || (info.robust.length ? 'Narrower than 0.1° display' : 'None');
-  const requested = masked ? 'Shown in timed task' :
-    result.valid ? ranges([result.requested], 8) : 'Enter a valid angle';
-  const label = 'Choices that tolerate the full error';
-  const host = byId('presentation');
-  if (view === 'ordinary') {
-    const table = element('table', 'worksheet');
-    const body = element('tbody');
-    for (const [name, value] of [
-      ['Installed angles that meet both limits', actual],
-      ['Where your fixture could end up', requested],
-      [label, robust]
-    ]) {
-      const row = element('tr');
-      const th = element('th', '', name);
-      th.scope = 'row';
-      row.append(th, element('td', '', value));
-      body.append(row);
-    }
-    table.append(body);
-    host.replaceChildren(table);
-    return;
-  }
-  const scale = [Math.min(info.domain[0], result.requested?.[0] ?? Infinity),
-    Math.max(info.domain[1], result.requested?.[1] ?? -Infinity)];
-  const asMarks = (intervals, kind) => intervals.map(interval => ({ interval, kind }));
-  const selected = result.valid ? asMarks([result.requested], 'requested') : [];
-  if (result.domainClipped) {
-    const [a, b] = result.requested;
-    const [lo, hi] = info.domain;
-    if (a < lo) selected.push({ interval: [a, lo], kind: 'unknown' });
-    if (b > hi) selected.push({ interval: [hi, b], kind: 'unknown' });
-  }
-  const chart = element('div', 'chart');
-  chart.append(
-    plotRow('Installed angles that meet both limits', actual, asMarks(info.actual, 'actual'), scale),
-    plotRow('Where your fixture could end up', requested, selected, scale),
-    plotRow(label, robust, asMarks(info.robust, 'robust'), scale)
-  );
-  const axis = element('div', 'tick-labels');
-  axis.setAttribute('aria-hidden', 'true');
-  axis.append(element('span', '', signed(scale[0])), element('span', '', 'Rotation angle'), element('span', '', signed(scale[1])));
-  chart.append(axis);
-  host.replaceChildren(chart);
-}
-
-function violation(failure, nominalFailure) {
-  const task = failure.kind === 'task';
-  const relation = task ? 'below' : 'above';
-  const rounded = Number(failure.lux.toFixed(4));
-  const magnitude = rounded === failure.threshold
-    ? 'just ' + relation + ' the ' + failure.threshold + ' lx limit'
-    : number(failure.lux, 4) + ' lx, ' + relation + ' the ' + failure.threshold + ' lx limit';
-  return (nominalFailure ? 'At your chosen angle ' : 'One failing installed angle is ') +
-    signed(failure.angle, 8) + ', the ' + receptor(failure.id) + ' is ' + magnitude + '.';
-}
-
-function update() {
-  document.querySelectorAll('[data-view]').forEach(button => {
-    button.setAttribute('aria-pressed', String(view === button.dataset.view));
-  });
-  document.querySelectorAll('input[name="allowance"]').forEach(radio => { radio.checked = Number(radio.value) === allowance; });
-  byId('view-help').textContent = view === 'candidate'
-    ? 'Read the ranges as bars'
-    : 'Read the same information as a table';
-  byId('scenario-label').textContent = 'Installation error: up to ' + allowance + '° below or above your choice';
-  byId('error-help').textContent = '±' + allowance + '° means the fixture may end up as much as ' + allowance + '° below or above the angle you choose.';
-  const verdict = byId('verdict');
-  if (familiar) {
-    byId('setup').disabled = true;
-    byId('familiarize').hidden = false;
-    verdict.textContent = 'Familiarisation';
-    showPresentation({ actual: [], robust: [], domain: [-20, 20] }, {}, true);
-    byId('decision-body').hidden = false;
-    for (const id of ['band-summary','conflict','nominal-lux','failure','untested','lower-limit','upper-limit']) byId(id).hidden = true;
-    byId('nominal-state').textContent = 'Shown in timed task';
-    byId('allowance-state').textContent = 'Shown in timed task';
-    return;
-  }
-
-  const info = model.info(view, allowance);
-  const result = model.evaluate(view, angleInput.valueAsNumber, allowance);
-  if (result.valid) slider.value = angleInput.value;
-  angleInput.setAttribute('aria-invalid', String(!result.valid));
-  const error = byId('angle-error');
-  error.hidden = result.valid;
-  error.textContent = result.valid ? '' : 'Choose an angle between −20° and +20°.';
-  byId('band-summary').textContent = info.robust.length
-    ? 'Angles you can choose for ±' + allowance + '° error: ' + (ranges(info.displayRobust, 1) || 'narrower than the rounded display')
-    : 'No setting in the checked range tolerates this installation error';
-  const conflict = byId('conflict');
-  conflict.hidden = info.robust.length > 0 || !info.bounds;
-  if (!conflict.hidden) {
-    conflict.textContent = 'Installed angles that meet both limits span about ' + number(info.width, 3) +
-      '°, but ±' + allowance + '° needs a ' + 2 * allowance + '° range. To keep enough task light, you must choose at least about ' +
-      signed(info.bounds.lower) + '; to keep spill at or below the maximum, at most about ' + signed(info.bounds.upper) + '. No checked choice can satisfy both.';
-  }
-  const stateWords = {
-    invalid: ['Invalid input', 'Not evaluated'],
-    unknown: ['Outside checked range', 'Unresolved outside search domain'],
-    pass: ['Passes with installation error', 'Passes at every possible installed angle'],
-    fail: ['Can fail within the error range', 'At least one installed angle fails']
-  };
-  verdict.dataset.state = result.state;
-  verdict.textContent = stateWords[result.state][0];
-  byId('nominal-state').textContent = !result.valid ? 'Not evaluated' :
-    result.nominal.pass ? 'Passes both requirements' : 'Fails a requirement';
-  byId('allowance-state').textContent = stateWords[result.state][1];
-  byId('nominal-lux').textContent = !result.valid ? '' :
-    'At your chosen angle: task minimum ' + number(result.nominal.taskMin, 4) + ' lx. ' +
-    result.nominal.spillPoints.map(p => p.id + ' spill ' + number(p.lux, 4) + ' lx').join(' · ') + '.';
-  byId('failure').textContent = result.failure ? violation(result.failure, result.reason === 'nominal') : '';
-  const untested = byId('untested');
-  untested.hidden = !result.domainClipped;
-  untested.textContent = 'Part of this request is outside the searched −20° to +20° domain and was not evaluated.';
-  byId('lower-limit').textContent = limitText(info.limits?.lower);
-  byId('upper-limit').textContent = limitText(info.limits?.upper);
-  showPresentation(info, result);
-  byId('decision-body').hidden = false;
-}
-
-try {
-  if (!familiar) {
-    const { input, candidate, ordinary } = globalThis.aimReference;
-    model = globalThis.createAimModel(input, candidate, ordinary);
-  }
-  document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
-    view = button.dataset.view;
-    update();
-  }));
-  document.querySelectorAll('input[name="allowance"]').forEach(radio => radio.addEventListener('change', () => {
-    allowance = Number(radio.value);
-    update();
-  }));
-  document.querySelectorAll('[data-nominal]').forEach(button => button.addEventListener('click', () => {
-    angleInput.value = button.dataset.nominal;
-    update();
-  }));
-  slider.addEventListener('input', () => { angleInput.value = slider.value; update(); });
-  angleInput.addEventListener('input', update);
-  update();
-} catch (error) {
-  byId('setup').disabled = true;
-  byId('verdict').textContent = 'Calculation unavailable';
-  const notice = byId('app-error');
-  notice.textContent = 'Launch the demo using the local server described in the README. The calculation could not load.';
-  notice.hidden = false;
-  console.error(error);
-}
-
-</script></body>
+<header>
+<div class="brand"><svg width="31" height="28" viewBox="0 0 31 28" aria-hidden="true"><path fill="#ffcc82" d="M15 0a10 10 0 1 0 15 12A13 13 0 0 1 15 0"/><path fill="none" stroke="#9fe7d5" stroke-width="2" d="M1 21Q9 15 17 21T31 21M1 26Q9 20 17 26"/></svg>Broll<span>Tatweer Environment</span></div>
+<nav><a href="Evidence.html">Evidence</a><a href="https://github.com/Krazzioso/tatweer-environment">GitHub</a></nav>
+</header>
+<main>
+<section>
+<div class="k">Al Dhafra · Night simulation</div>
+<h1>One lamp off.<br><em>Less spill?</em></h1>
+<p>Turn lamp B off and raise A from 56% to 58%. In this fictional example, the minimum light at the path point stays the same. The maximum at one edge point drops <b>10.2%</b>.</p>
+<a class="cta" href="Guide.html">Open two-lamp simulator <span aria-hidden="true">→</span></a>
+<small>Try your own settings, then choose which record to check if the lamp labels might be reversed.</small>
+<a class="movie" href="Film.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor"/><path d="M10 7.8v10.4l8-5.2z" fill="currentColor"/></svg> Watch the demo · 1:26</a>
+</section>
+<fieldset>
+<legend class="sr">Compare lamp settings</legend>
+<div class="strip k">Switch settings to compare</div>
+<input id="both" type="radio" name="pair" checked aria-describedby="bothValue"><label for="both">Both on<b>A 56% · B 14%</b></label><input id="off" type="radio" name="pair" aria-describedby="offValue"><label for="off">B off<b>A 58% · B 0%</b></label>
+<svg class="preview" viewBox="0 0 600 242" role="img" aria-label="Illustration of lamps A and B on a path among dunes. Beam shapes are schematic.">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#09202e"/><stop offset=".6" stop-color="#27626b"/><stop offset="1" stop-color="#df9770"/></linearGradient>
+<linearGradient id="cone" x2="0" y2="1"><stop stop-color="#ffefbf" stop-opacity=".8"/><stop offset="1" stop-color="#ffb457" stop-opacity=".06"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#ffe2a3"/><stop offset="1" stop-color="#ffad50" stop-opacity="0"/></radialGradient>
+<g id="palm" fill="#102c34"><path d="M0 0Q6-25 0-56Q1-21-6 0M0-54Q-21-60-26-43Q-12-55 0-54Q-14-63-9-75L0-54Q10-73 23-66Q10-64 0-54Q22-59 26-39Q14-52 0-54Q16-43 8-31Q9-43 0-54Q-9-48-15-35Q-16-49 0-54Q-16-64-26-59Q-16-70 0-54"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H600V160H0z"/>
+<path fill="#ffe9b8" d="M498 22a19 19 0 1 0 21 24 21 21 0 0 1-21-24"/>
+<path stroke="#fff5ca" stroke-linecap="round" stroke-width="2" d="M40 66h.2M78 19h.2M97 40h.2M221 18h.2M262 69h.2M296 37h.2M374 15h.2M453 53h.2M552 72h.2M579 22h.2M335 64h.2M15 33h.2"/>
+<path fill="#9a7264" d="M0 89Q87 122 181 103T342 116Q405 122 502 91Q547 81 600 103V175H0"/>
+<path fill="#5e5658" d="M0 125Q58 133 150 114Q196 102 286 128Q411 150 502 91Q481 115 600 119V171H0"/>
+<path fill="#30434a" d="M0 124Q74 110 165 136T405 132T600 110V242H0"/>
+<use href="#palm" transform="translate(544 147) scale(.83)"/>
+<use href="#palm" transform="translate(568 145) scale(-.54 .54)"/>
+<path fill="#132f35" d="M0 140Q110 126 267 150T600 139V242H0"/>
+<path fill="#526064" d="M51 242 341 143H370L316 242"/>
+<path stroke="#a5a28e" fill="none" d="M34 242 341 143M329 242 370 143"/>
+<path fill="none" stroke="#0a2029" stroke-width="5" d="M146 183V69q0-11 12-11h24M421 156V90q0-9-9-9h-20"/>
+<path fill="#0a2029" d="M164 63l5-9h20l8 9zM379 85l6-8h17l7 8zM139 185v-12h14v12zM416 157v-9h10v9z"/>
+<g id="beamA" opacity=".96"><path fill="url(#cone)" d="M167 63 51 193Q194 230 365 180L194 63Z"/><ellipse cx="194" cy="188" rx="175" ry="45" fill="url(#light)" opacity=".86"/><ellipse cx="180" cy="65" rx="52" ry="26" fill="url(#light)"/><path d="M167 63h27" stroke="#fff3ca" stroke-width="4"/></g>
+<g id="beamB" opacity=".6"><path fill="url(#cone)" d="M382 85 265 166Q379 182 504 160L406 85Z"/><ellipse cx="393" cy="161" rx="115" ry="21" fill="url(#light)"/><ellipse cx="394" cy="86" rx="36" ry="18" fill="url(#light)"/><path d="M382 85h24" stroke="#fff3ca" stroke-width="3"/></g>
+<g fill="#fff9de" font-size="23" font-weight="700" text-anchor="middle"><text x="179" y="43">A</text><text x="393" y="67">B</text></g>
+<g stroke="#0d292f" stroke-width="3" fill="#9fe7d5"><circle cx="245" cy="187" r="7"/><circle cx="450" cy="174" r="7" fill="#ffcc82"/></g>
+<g text-anchor="middle" font-size="21" font-weight="600" stroke="#132f35" stroke-width="5" paint-order="stroke" fill="white"><text x="245" y="219">Path</text><text x="450" y="206">Edge</text></g>
+</svg>
+<div class="readings">
+<div class="row">Path minimum<strong>15.7528 lx</strong></div>
+<div class="track"><i></i></div>
+<div class="row">Edge maximum<strong><span class="base">11.9686</span><span class="alt">10.7532</span> lx</strong></div>
+<div class="track edge"><i></i></div>
+<small>White marks show the example limits of at least 14 lx on the path and at most 12.5 lx at the edge. Both scales run from 0 to 20 lux.</small>
+</div>
+<span hidden id="bothValue">Path minimum 15.7528 lux. Edge maximum 11.9686 lux.</span>
+<span hidden id="offValue">Path minimum 15.7528 lux. Edge maximum 10.7532 lux.</span>
+</fieldset>
+</main>
+<aside>
+<h2 class="k">Explore another question</h2>
+<div class="links">
+<a href="Aiming.html">How far can one lamp turn?</a>
+<a href="Restart.html">What happens when power returns?</a>
+<a href="Liwa.html">Where should light stop in Liwa?</a>
+<a href="Evidence.html">What did the test show?</a>
+</div>
+</aside>
+<footer><span>Team Broll · Tatweer Environment</span><span>Night model with ±3% output variation · Path record as listed · Either edge order<br>Two fictional points only · No site measurements or approval</span></footer>
+</body>
 </html>

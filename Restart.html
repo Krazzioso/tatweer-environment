@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Broll · After a power cut</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#112e38;font:17px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(870px,92%);margin:auto;padding:22px 0 38px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #afbfbe;padding-bottom:12px;gap:10px}header b{font-size:24px;letter-spacing:-1px}small,.tag{display:block;font-size:14px;line-height:1.45}.tag{text-transform:uppercase;letter-spacing:.11em;font-weight:750;color:#196561}h1{font:normal clamp(34px,5.7vw,52px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:.6em 0 .28em}p{margin:0 0 16px}#answer{background:#142f3b;color:#fff;border-radius:16px;margin:23px 0 16px;padding:20px 23px}#answer p{margin:5px 0 0}#result{font-size:clamp(21px,4vw,27px);margin:0;line-height:1.2;color:#ffcc87}#answer.ok #result{color:#9df0d0}.box{background:#fff;border:1px solid #cad6d3;border-radius:16px;overflow:hidden}
+.row{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:8px;align-items:center;padding:16px 20px}.row+.row{border-top:1px solid #dce4df}.row span{display:block}strong{font-weight:680}#return{background:#fff3e4}#return.ok{background:#e3f6ea}.line{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px}label{font-weight:670}output{font-size:24px;font-weight:730}input{width:100%;min-height:39px;accent-color:#00665d;cursor:pointer;margin:2px 0;display:block}.rail{margin:18px 0}button{background:#f7f6f0;color:#113c40;border:1px solid #6c8e8a;border-radius:10px;font:inherit;padding:9px 14px;cursor:pointer;min-height:44px}button:hover{background:white}button[aria-pressed=true]{background:#125c56;color:#fff}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ab581b;outline-offset:3px}.shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}details{border-top:1px solid #bccdc6;padding:15px 0}summary{cursor:pointer;font-weight:680}details p{margin-top:12px}footer{color:#47636c}#backEdge{font-weight:720}
+@media(max-width:540px){body{font-size:16px}main{padding:14px 0}.row{grid-template-columns:1fr 1fr;padding:12px 14px}.row strong{grid-column:1/-1}#answer{padding:16px}.shortcuts button{padding:8px 11px;flex:auto}.tag{font-size:12px}.row span{font-size:16px}small{font-size:13px}}
+@media print{body{background:white}.shortcuts,input{display:none}#answer,#answer #result{background:white;color:black;padding:0}}
+</style></head><body><main>
+<header><a href="index.html" aria-label="Broll home" style="color:inherit;text-underline-offset:4px"><b>Broll</b></a><span class="tag">Al Dhafra · Model exercise</span></header>
+<h1>What happens when power returns?</h1>
+<p>Two path lights run at 55% overnight. After a power cut, both restart at a setting of their own. Would the route still meet both limits?</p>
+<noscript>This exercise needs JavaScript. No decision has been calculated.</noscript>
+<section id="answer" role="status" aria-atomic="true"><h2 id="result">Waiting for the model</h2><p id="why"></p></section>
+<div class="box" aria-label="Worst cases in each operating state">
+<div class="row"><strong>Night · 55%</strong><span><small>Path minimum</small><span id="nightPath"></span></span><span><small>Edge maximum</small><span id="nightEdge"></span></span></div>
+<div class="row" id="return"><strong id="back"></strong><span><small>Path minimum</small><span id="backPath"></span></span><span><small>Edge maximum</small><span id="backEdge"></span></span></div>
+<div class="row"><strong>Example limits</strong><span>At least 14 lx</span><span>At most 12.5 lx</span></div></div>
+<div class="rail"><div class="line"><label for="power">Restart setting for both lamps</label><output for="power" id="read"></output></div>
+<input type="range" min="40" max="100" step="1" value="100" id="power" aria-describedby="range">
+<div class="line" id="range"><small>40% · dimmer</small><small>100% · full output</small></div>
+<div class="shortcuts"><button type="button" id="low">45%</button><button type="button" id="same">Match night</button><button type="button" id="near">98%</button><button type="button" id="over">99%</button><button type="button" id="full">Reset to 100%</button></div></div>
+<p><b>Try 98%, then 99%.</b> Watch the edge while the night setting stays fixed. At 45%, check which point changes the decision.</p>
+<details><summary>How does Broll check this?</summary>
+<p>Lux (lx) measures light arriving on a surface. At the 100% command, the two lamps contribute 16 and 13 lx at the path point, and 7 and 5.3 lx at the edge point. These are invented values. The lamps scale linearly with the command and each can vary by ±3% of the requested output. We use zero background and allow that variation even at full command.</p>
+<p>Multiply 29 lx by the command fraction and 0.97 for the lowest path reading. Multiply 12.3 lx by that fraction and 1.03 for the highest edge reading. Compare unrounded values in both states. The extremes may occur separately.</p>
+<p>Real equipment may return to a fixed state. Verify the controller behavior, site criteria and actual lighting before drawing a site conclusion.</p></details>
+<footer><small>Team Broll · Two simulated points · This exercise sends or saves no settings. This example explains a decision. It cannot assess a site or ecological outcomes.</small></footer>
+</main>
+<script id="math">
+'use strict';
+function testState(p){
+ if(!Number.isInteger(p)||p<40||p>100)throw Error('Outside the example');
+ const path=29*97*p/10000,edge=123*103*p/100000;
+ return {path,edge,holds:path<14?'path':edge>12.5?'edge':''};
+}
+function evaluate(p){
+ const night=testState(55),back=testState(p);
+ return {night,back,clear:!night.holds&&!back.holds};
+}
+</script>
+<script>
+const by=id=>document.getElementById(id),put=(id,value)=>by(id).textContent=value;
+const fmt=n=>n.toFixed(4)+' lx';
+const presets={low:45,same:55,near:98,over:99,full:100};
+function draw(){
+ const p=Number(by('power').value),{night,back,clear}=evaluate(p);
+ put('read',p+'%');put('back','Restart · '+p+'%');
+ for(const [key,v] of Object.entries({night,back})){put(key+'Path',fmt(v.path));put(key+'Edge',fmt(v.edge))}
+ by('answer').className=clear?'ok':'';by('return').className=clear?'row ok':'row';
+ put('result',clear?'Both states meet the limits':back.holds==='path'?'Hold · The path can be too dim at restart':'Hold · The edge can be too bright at restart');
+ put('why',clear?'Both path minimums reach 14 lx. Both edge maximums stay at or below 12.5 lx.':back.holds==='path'?'The night setting passes. At restart the path can fall '+fmt(14-back.path)+' below its minimum.':'The night setting passes. At restart the edge can exceed its limit by '+fmt(back.edge-12.5)+'.');
+ for(const [id,v] of Object.entries(presets))by(id).setAttribute('aria-pressed',String(v===p));
+}
+by('power').oninput=draw;
+for(const [id,v] of Object.entries(presets))by(id).onclick=()=>{by('power').value=v;draw()};
+draw();
+</script></body></html>
