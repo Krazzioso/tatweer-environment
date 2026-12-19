@@ -185,7 +185,7 @@ footer { padding: 16px 0 20px; color: var(--muted); font-size: .76rem; }
           <div><h2 id="decision-title">2. Check the whole error range</h2><p id="scenario-label" class="muted"></p></div>
           <strong id="verdict" data-state="idle" role="status">Loading…</strong>
         </div>
-        <div id="familiarize" class="notice" hidden>Layout walkthrough. Scored results are hidden and setting controls are disabled during familiarisation.</div>
+        <div id="familiarize" class="notice" hidden>Layout preview. <a href="Aiming.html">Open the simulator</a> to change settings and see the calculations.</div>
         <div id="decision-body" hidden>
           <p id="band-summary" class="band-summary"></p>
           <p id="conflict" class="conflict" hidden></p>
@@ -939,11 +939,11 @@ function plotRow(label, display, marks, scale) {
 }
 
 function showPresentation(info, result, masked = false) {
-  const actual = masked ? 'Shown in timed task' :
+  const actual = masked ? 'Hidden in preview' :
     ranges(info.displayActual, 1) || (info.actual.length ? 'Narrower than 0.1° display' : 'None');
-  const robust = masked ? 'Shown in timed task' :
+  const robust = masked ? 'Hidden in preview' :
     ranges(info.displayRobust, 1) || (info.robust.length ? 'Narrower than 0.1° display' : 'None');
-  const requested = masked ? 'Shown in timed task' :
+  const requested = masked ? 'Hidden in preview' :
     result.valid ? ranges([result.requested], 8) : 'Enter a valid angle';
   const label = 'Choices that tolerate the full error';
   const host = byId('presentation');
@@ -1013,12 +1013,12 @@ function update() {
   if (familiar) {
     byId('setup').disabled = true;
     byId('familiarize').hidden = false;
-    verdict.textContent = 'Familiarisation';
+    verdict.textContent = 'Layout preview';
     showPresentation({ actual: [], robust: [], domain: [-20, 20] }, {}, true);
     byId('decision-body').hidden = false;
     for (const id of ['band-summary','conflict','nominal-lux','failure','untested','lower-limit','upper-limit']) byId(id).hidden = true;
-    byId('nominal-state').textContent = 'Shown in timed task';
-    byId('allowance-state').textContent = 'Shown in timed task';
+    byId('nominal-state').textContent = 'Hidden in preview';
+    byId('allowance-state').textContent = 'Hidden in preview';
     return;
   }
 
