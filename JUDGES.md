@@ -29,18 +29,24 @@ S3 extends the original span. Its distance from S1 belongs to this fictional lay
 
 Return to the controls. Select **Whole band** with S3 included, then **±3°**. The band now covers 200° to 215°. If it starts at 205°, select **Include S3 · 200°**. Fifteen aims work, but −5° still fails. Open **Check all aim ranges** to see both extremes. Scroll back to the controls and select **Try -6.8° in the model**.
 
+### A reviewer compares two aims
+
 | Nominal aim with ±3° error | Lowest path light | Highest vertical spill |
 |---|---:|---:|
 | −5° | 15.44 lux at −8° | 13.11 lux at −2° |
 | −6.8° | 14.26 lux at −9.8° | 12.07 lux at −3.8° |
 
-Re-aiming reduces peak direct spill by **1.04 lux** at the same tolerance. The path loses **1.18 lux** and clears its minimum by just **0.26 lux**. The two extremes occur at different angles.
+**Reviewer’s decision.** In this simulated comparison, a reviewer favoured **−6.8° for further review**. At fixed output, it was the only one of the two that met both limits. Peak spill fell by 1.04 lux, but the path cleared its minimum by just 0.26 lux. The two extremes occur at different angles.
+
+**What to verify on site.** The reviewer saw little room for lower output. They would check the installed angle, lamp output and position of the protected boundary, then measure light at the darkest points on the path and vertical spill along the boundary. We summarised their reasoning anonymously with permission.
+
+**Team Broll’s check.** At −6.8°, a 2% drop in output lowers the path minimum from 14.26 to 13.98 lux, below the 14 lux requirement. Neither aim passes the separate ±2% output test. [See our simulator screenshot](evidence/Team-Liwa-output-check.png). We captured it in a separate run of the same example.
 
 **Does the fixed view still apply?** Tap **Installed 0°**. S3 reads 14.27 lux, but that angle is outside the new range of −9.8° to −3.8°. Tap **Peak spill** at the top or **Inspect the 96 locations → Peak spill angle** to see 12.07 lux at −3.8°. The path low at that angle is 18.17 lux. The minimum across the range is 14.26 lux at −9.8°.
 
 **What would overturn the pass?** Keep the band at 200° to 215° and the aim at −6.8°. Change one assumption at a time.
 
-1. **Lamp output.** Choose **Check all aim ranges**. The main verdict assumes fixed output. A separate [sensitivity check](https://github.com/Krazzioso/tatweer-environment/blob/main/Liwa.html#L569-L586) lets all intensities vary together between 98% and 102%. The path minimum can fall to **13.98 lux** (14.2631 × 0.98). Just **3 of 15** aims survive both output extremes at ±3° error. Step up once to −6.7° to try one, then return to −6.8°. The 2% is hypothetical.
+1. **Lamp output.** Choose **Check all aim ranges**. The main verdict assumes fixed output. A separate [sensitivity check](https://github.com/Krazzioso/tatweer-environment/blob/main/Liwa.html#L569-L586) lets all intensities vary together between 98% and 102%. With ±3° aiming error, **3 of 15** fixed-output choices survive both output extremes (−6.7°, −6.6° and −6.5°). Step up once from −6.8° to −6.7° to see the path minimum rise from 13.9778 to 14.0419 lux at 98% output. Return to −6.8°. The 2% is hypothetical.
 2. **Zero direct spill.** Under **Challenge the example**, select **I need zero direct spill**. The verdict and printable summary switch to **Hold**. The lamp meets the example cap, but 12.07 lux still lights the boundary. Discuss shielding, lamp position or operating hours. Restore **Check the proposed boundary**.
 3. **Installation error.** Switch back to **±5°**. At −6.8° the path can fall to 13.68 lux and spill can reach 13.23 lux. No aim on the dial passes.
 
@@ -59,7 +65,7 @@ Two reviewers went through the updated Liwa example and gave us permission to su
 - **Checking spill.** One reviewer said the ground and vertical views made spill easier to see than two readings alone. They valued the checks for aiming error and small changes in lamp output and would use Broll for preliminary outdoor lighting reviews.
 - **Planning camp paths.** The other reviewer said the example matched how they plan lighting for paths between tents, dining and toilets while keeping the dunes darker. They would use Broll in early planning discussions to check what happens if the installed angle differs from the plan.
 
-[See the changes](https://krazzioso.github.io/tatweer-environment/Evidence.html#follow-up) or [try the model](https://krazzioso.github.io/tatweer-environment/Liwa.html). The route sketch frames the planning question. The lamp calculation uses a fixed, fictional layout.
+[Read the reviewer’s decision](#a-reviewer-compares-two-aims) or [try the model](https://krazzioso.github.io/tatweer-environment/Liwa.html). The lamp calculation uses a fixed, fictional layout.
 
 ### Local collaboration
 

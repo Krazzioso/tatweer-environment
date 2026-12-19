@@ -34,7 +34,7 @@ In the separate [two-lamp example](https://krazzioso.github.io/tatweer-environme
 
 A second technical reviewer asked about spill near paths and vegetation. We added ground and vertical views across 96 locations and a continuous boundary check over the full aim tolerance. An operator can challenge the assumptions and print a handover for a lighting reviewer.
 
-[Two reviewers examined the updated Liwa example](JUDGES.md#follow-up-on-the-liwa-update). One would use the grid and tolerance checks for preliminary outdoor lighting reviews. The other would use Broll to discuss how to light camp paths while keeping the dunes darker.
+[Two reviewers described how they would use the update](JUDGES.md#follow-up-on-the-liwa-update) for outdoor lighting reviews and camp planning. In [a comparison of two aims](JUDGES.md#a-reviewer-compares-two-aims), a reviewer favoured −6.8° for further investigation and recommended checks on site. Our replay shows why lamp output matters. A 2% drop takes the path below the minimum.
 
 A farm owner in Mahdar Shah [recommended marking where light should stop](evidence/Broll-Liwa-Farm-Letter.pdf) beside access roads. After trying the updated simulator, he asked for a clearer view of spill. See [his farm road, his feedback and the new comparison](JUDGES.md#local-collaboration). The comparison uses the fictional camp. The film uses a separate fictional waterfront.
 
