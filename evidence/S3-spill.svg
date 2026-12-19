@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="278" viewBox="0 0 536 278" role="img" aria-labelledby="chartTitle chartDesc">
+<title id="chartTitle">Spill at S3 in the simulated Liwa camp</title>
+<desc id="chartDesc">At the planned angle of minus five degrees, S3 receives 11.37 lux. At zero degrees it receives 14.27 lux, exceeding the example limit by 1.77 lux.</desc>
+<rect width="536" height="278" rx="16" fill="#102536"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#f2f6fa">
+<text x="28" y="36" font-weight="700" fill="#ffcf86" font-size="16" letter-spacing="1.2">FICTIONAL CAMP  /  S3</text>
+<text x="508" y="36" font-size="17" text-anchor="end" fill="#d1e1eb">Fixed lamp output</text>
+<text x="28" y="78" font-size="21" font-weight="bold">As aimed (−5°)</text>
+<text x="508" y="78" font-size="21" font-weight="bold" text-anchor="end" fill="#92ebd4">11.37 lux</text>
+<rect x="28" y="94" width="480" height="20" rx="4" fill="#294658"/><rect x="28" y="94" width="318.46" height="20" rx="4" fill="#92ebd4"/>
+<text x="28" y="159" font-size="21" font-weight="bold">Peak spill (0°)</text>
+<text x="508" y="159" font-size="21" font-weight="bold" text-anchor="end" fill="#ffb798">14.27 lux</text>
+<rect x="28" y="175" width="480" height="20" rx="4" fill="#294658"/><rect x="28" y="175" width="350" height="20" rx="4" fill="#92ebd4"/><rect x="378" y="175" width="49.60" height="20" fill="#ffab85"/>
+<path d="M378 85 V211" stroke="#fff" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="378" y="232" text-anchor="middle" font-size="18" font-weight="bold">12.5 lux limit</text>
+<text x="28" y="232" font-size="17" fill="#c3d4e0">0 lux</text>
+<text x="28" y="259" fill="#ffbb9b" font-size="17">At 0°, S3 is 1.77 lux above the limit.</text>
+</g></svg>

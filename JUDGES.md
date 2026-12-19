@@ -6,7 +6,7 @@
 
 A Liwa camp operator wants guests to see the paths between tents, dining and toilets while the dunes stay dark. We used that question with permission. In our simulation, an operator and a lighting reviewer must decide whether to accept a proposed **−5°** aim, ask for tighter installation accuracy or reconsider the layout.
 
-[Professional feedback](#how-professional-feedback-changed-broll) · [Local collaboration](#local-collaboration) · [Novelty](#what-broll-adds-to-a-lighting-review) · [Model and data flow](#how-the-files-and-data-fit-together) · [Run the checks](#run-it-yourself)
+[Professional feedback](#how-professional-feedback-changed-broll) · [Farm photo and owner feedback](#local-collaboration) · [Novelty](#what-broll-adds-to-a-lighting-review) · [Model and data flow](#how-the-files-and-data-fit-together) · [Run the checks](#run-it-yourself)
 
 ## Try to make the proposed aim pass
 
@@ -56,9 +56,23 @@ These are anonymous summaries of feedback on the original simulator. [Review the
 
 ### Local collaboration
 
-[Signed letter from a Liwa farm owner](evidence/Broll-Liwa-Farm-Letter.pdf)
+**A farm road after dark.** A farm owner in Mahdar Shah, Liwa, described the dirt track his workers use at night for irrigation and equipment checks. He said one lamp leaves long stretches dark, slowing work and making the route feel unsafe for workers and drivers.
 
-On 18 December 2026, a farm owner in Mahdar Shah, Al Dhafra, gave us feedback on lighting access roads without illuminating nearby farmland. He recommended marking the areas to keep dark and comparing lamp angles. Try both steps in the [Liwa exercise](https://krazzioso.github.io/tatweer-environment/Liwa.html). The readings are simulated. The letter confirms feedback. The signature and signing date were white on white, so this reading copy places dark backgrounds behind the original marks.
+<a href="evidence/Farm-access-road.jpg"><img src="evidence/Farm-access-road.jpg" width="260" alt="A lamp lights part of a dirt track beside a palm and fence. The track continues towards the dunes."></a>
+
+*The owner’s [photo of the access road](evidence/Farm-access-road.jpg), shared with permission. The lighting observations are his.*
+
+**After trying the updated simulator**, he favoured directing light along the track while keeping the dunes and distant edges darker. He found it easy to compare lamp angles and said he would consider using Broll for a project on the farm. He asked for a clearer view of spill and more terrain options.
+
+The [signed letter](evidence/Broll-Liwa-Farm-Letter.pdf) documents his earlier advice on 18 December to mark where light should stop and compare lamp angles. The reading copy adds dark backing behind the original white signature and date. The owner approved the separate follow-up summary above.
+
+#### Seeing the spill in the camp example
+
+In response, we plotted the planned and peak spill at S3 on one scale. Both values come from the **fictional camp**. We have no light measurements from the farm.
+
+![Simulated spill at S3 is 11.37 lux as aimed and 14.27 lux at the peak, above the example cap of 12.5 lux.](evidence/S3-spill.svg)
+
+Try [Liwa](https://krazzioso.github.io/tatweer-environment/Liwa.html) → **Reset → Include S3 → As aimed → Peak spill**. With ±5° installation error, a lamp aimed at −5° can land at 0°. The plan passes at −5° but fails the full tolerance check. The model does not yet let users change the terrain.
 
 ## What Broll adds to a lighting review
 
