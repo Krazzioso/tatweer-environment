@@ -9,89 +9,275 @@ if (['view','allowance','familiarize'].some(key=>new URLSearchParams(location.se
   location.replace('Aiming.html'+location.search+location.hash);
 }
 </script>
-<title>Broll · Al Dhafra lighting simulator | Tatweer Environment</title>
-<meta name="description" content="Try a fictional two-lamp lighting decision in Al Dhafra. Compare light at a path and its edge, then decide which record to check.">
+<title>Broll · Where should light stop in Liwa?</title>
+<meta name="description" content="Try a simulated lighting decision at a Liwa desert camp. See how a third spill check changes which lamp aims pass.">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--night:#081d23;--line:#325055;--a:#ffcc82;--t:#9fe7d5;--m:#bad0ce}
-body{margin:auto;max-width:1250px;padding:0 5%;background:radial-gradient(ellipse at 76% 22%,#12393d,transparent 52%),var(--night);color:#f8f6e9;font:16px/1.52 system-ui,sans-serif}
-a{color:inherit;text-underline-offset:5px}
-a:focus-visible,input:focus-visible+label{outline:3px solid white;outline-offset:3px}
-header,footer,nav,.brand,.cta{display:flex;align-items:center;gap:1em}
-header,footer{justify-content:space-between;padding:21px 0}
-header{border-bottom:1px solid var(--line)}
-.brand{font-weight:750;font-size:23px;letter-spacing:-1px;gap:9px}
-.brand span{font-size:13px;color:var(--m);letter-spacing:0;font-weight:500;padding-left:13px;margin-left:5px;border-left:1px solid var(--line)}
-nav{font-size:14px}
-nav a{text-decoration:none}
-nav a:hover{color:var(--a);text-decoration:underline}
-main{display:grid;grid-template-columns:.89fr 1.11fr;gap:5%;align-items:center;margin:clamp(40px,6vw,84px) 0}
-.k{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--t);font-weight:700}
-h1{font:500 clamp(48px,5.5vw,74px)/1.04 Georgia,serif;letter-spacing:-.048em;margin:20px 0}
+:root{color-scheme:dark;--night:#081d23;--paper:#fff9e9;--line:#335257;--a:#ffcc82;--t:#9fe7d5;--m:#bfd4d2;--hot:#ffb294}
+body{margin:0;color:var(--paper);background:radial-gradient(ellipse 72% 560px at 78% 170px,#113c42,transparent),var(--night);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Open Sans",Arial,"DejaVu Sans",sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:91%;max-width:1160px;margin:auto}
+h1,h2,p,figure,fieldset{margin:0}
+h1,h2{font:500 44px/1.045 Georgia,serif;font-size:clamp(45px,5.05vw,69px);letter-spacing:-.043em;text-wrap:balance}
+h1{margin:14px 0 18px}
+h2{font-size:clamp(34px,4vw,52px);margin:12px 0 18px}
 em{color:var(--a)}
-p,footer{color:var(--m)}
-p{font-size:clamp(17px,1.5vw,20px);max-width:40ch}
-p b{color:var(--a)}
-.cta{display:inline-flex;justify-content:center;border-radius:10px;background:var(--a);color:#11292d;padding:16px 21px;font-weight:750;text-decoration:none;margin:9px 0 14px}
-.cta:hover{background:#ffe0ac}
-small{display:block;color:var(--m);font-size:14px}
-section small{max-width:42ch}
-fieldset{min-width:0;position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0d292f;padding:0;margin:0;box-shadow:0 20px 60px #05131855}
-.sr,input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
-.preview{width:100%;display:block}
-label{display:inline-block;vertical-align:top;width:43%;margin:0 0 16px 4.5%;padding:9px 2px;border:1px solid #547078;text-align:center;font-size:14px;border-radius:10px;color:var(--m);cursor:pointer}
+p,small,footer{color:var(--m)}
+small{display:block;font-size:14px}
+p{max-width:51ch}
+b{color:var(--paper)}
+a{color:inherit;text-underline-offset:4px}
+a:focus,summary:focus,input:focus+label{outline:3px solid #fff;outline-offset:3px}
+.sr,fieldset input{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden}
+.skip{position:absolute;top:8px;left:5%;transform:translateY(-170%);padding:12px 18px;border-radius:8px;color:var(--night);background:var(--t);z-index:1}
+.skip:focus{transform:none}
+@supports selector(:focus-visible){a:focus:not(:focus-visible),summary:focus:not(:focus-visible),input:focus:not(:focus-visible)+label{outline:none}}
+header,footer,nav,.brand,.cta,.movie,.tools a,.row,.legend{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between;flex-wrap:wrap;padding:14px 0}
+header{border-bottom:1px solid var(--line)}
+.brand{font-weight:750;font-size:24px;letter-spacing:-1px;gap:9px}
+.brand span{font-size:13px;color:var(--m);letter-spacing:0;font-weight:500;padding-left:13px;margin-left:5px;border-left:1px solid var(--line)}
+nav{font-size:15px;gap:0;flex-wrap:wrap;font-weight:600}
+nav a+a{margin-left:20px}
+nav a,footer a,.movie{display:inline-flex;align-items:center;min-height:44px;min-width:44px;gap:7px}
+nav a,footer a{text-decoration:none}
+nav a[href="Film.html"]{justify-content:center}
+nav .length{white-space:nowrap}
+nav a:hover,footer a:hover,.movie:hover{color:var(--a);text-decoration:underline}
+.movie,nav a[href="Film.html"],footer a{color:var(--t)}
+.duo{display:grid;padding:38px 0;gap:32px;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:center;gap:clamp(26px,5vw,80px);padding:clamp(34px,4vw,62px) 0}
+.k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--t);font-weight:730}
+.lead{font-size:17px;font-size:clamp(17px,1.46vw,20px);line-height:1.5;max-width:41ch}
+.cta{display:inline-flex;justify-content:space-between;gap:24px;background:var(--a);color:#10282c;border-radius:10px;padding:14px 21px;font-size:17px;font-weight:750;text-decoration:none;margin:22px 0 13px;min-height:52px}
+.cta:hover{background:#ffdfa9}
+.cta span,.tools a:after{font-size:22px;line-height:1;font-weight:500}
+.cue{font-size:15px;max-width:43ch}
+.cue b{color:var(--t)}
+figure,fieldset{min-inline-size:0;background:#0d292f;border:1px solid var(--line);padding:0;border-radius:20px;box-shadow:0 22px 55px #03111752}
+.camp,.preview{width:100%;display:block}.camp{border-radius:19px 19px 0 0}
+figcaption{padding:18px 5% 20px}
+figcaption strong{font:normal 24px/1.15 Georgia,serif;font-size:clamp(24px,2.25vw,33px);letter-spacing:-.025em}
+.legend{justify-content:space-between;flex-wrap:wrap;font-size:14px;gap:3px 12px;color:var(--m);margin:7px 0 12px}
+.triplet{display:grid;align-items:center;grid-template-columns:1.6em minmax(0,1fr) 5.4em 2.6em;gap:10px;text-align:right;font-size:16px;padding:3px 0}
+.triplet b{text-align:left}.triplet span:last-child{color:var(--t);font-weight:700}
+.triplet.added span:last-child,.added b{color:var(--hot)}
+.bar,.track{height:6px;background:#305056;border-radius:8px;position:relative}
+.bar:after,.track:after{content:"";position:absolute;top:-4px;height:14px;width:2px;margin-left:-1px;background:var(--paper);box-shadow:0 0 0 1px #0d292f;left:62.5%}
+.bar i,.track i{display:block;background:var(--t);height:100%;border-radius:8px}
+.added i{background:var(--hot)}
+figcaption small{margin-top:11px}
+.decision{display:grid;gap:32px;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(26px,5vw,80px);padding:25px 0 30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.decision h2{font:650 18px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI","Open Sans",Arial,"DejaVu Sans",sans-serif;letter-spacing:-.015em;color:var(--t);margin:0 0 8px}
+.decision p{font-size:16px}
+details{margin-top:5px}
+summary{color:var(--a);font-size:15px;font-weight:650;cursor:pointer;min-height:46px;padding:12px 0}
+summary:hover{text-decoration:underline;text-underline-offset:4px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:10px}
+caption{text-align:left;color:var(--m);padding:4px 0 8px}
+th,td{text-align:right;padding:7px 0;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+td:last-child{color:var(--t);font-weight:700}
+tbody tr:last-child td:last-child{color:var(--hot)}
+.readings small+small{margin-top:8px}
+#two-lamps{scroll-margin-top:8px}
+#two-lamps .cta{background:var(--t);font-size:16px;margin:18px 0 10px}
+#two-lamps .cta:hover{background:#c5f9eb}
+#two-lamps .movie{font-size:15px;margin-top:9px;font-weight:650}
+fieldset{position:relative;min-width:0}
+fieldset input{margin:0;width:1px;height:1px}
+label{display:inline-block;vertical-align:top;width:43%;margin:0 0 16px 4.5%;padding:9px 2px;overflow-wrap:anywhere;border:1px solid #648087;text-align:center;font-size:14px;border-radius:10px;color:var(--m);cursor:pointer;min-height:48px}
 label+input+label{margin-left:5%}
-label b{display:block;font-size:16px}
+label b{display:block;font-size:16px;color:inherit}
 label:hover{border-color:var(--t)}
-:checked+label{background:var(--t);color:var(--night);border-color:var(--t)}
+:checked+label{background:var(--t);color:var(--night);border-color:var(--t);box-shadow:inset 0 -3px #488c82}
 .strip{margin:16px 5% 10px;font-size:12px}
-.readings{margin:0 5% 18px;font-size:14px;color:var(--m)}
-.row{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
-strong{font-variant-numeric:tabular-nums;color:#fff8e5;font-size:18px}
-.track{height:6px;background:#305056;border-radius:6px;position:relative;margin:6px 0 11px}
-.track:after{content:"";position:absolute;top:-3px;height:12px;width:2px;background:white;left:70%}
-.edge:after{left:62.5%}
-.track i{display:block;background:var(--t);height:100%;border-radius:6px;width:78.764%}
-.edge i{width:59.843%;background:var(--a)}
+.readings{margin:13px 5% 18px;font-size:14px;color:var(--m)}
+.row{align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.readings strong{color:var(--paper);font-size:18px}
+.track{margin:6px 0 11px}
+.track:after{left:70%}.edge:after{left:62.5%}
+.track i{width:78.764%}.edge i{width:59.843%;background:var(--a)}
 #off:checked~.readings .edge i{width:53.766%}
 .alt,#off:checked~.readings .base{display:none}
 #off:checked~.readings .alt{display:inline}
 #off:checked~svg #beamB{opacity:0}
 #off:checked~svg #beamA{opacity:1}
 @media(prefers-reduced-motion:no-preference){#beamA,#beamB{transition:opacity .35s}.track i{transition:width .35s}}
-aside{border-top:1px solid var(--line);padding:26px 0 36px}
-h2{margin:0}.explore{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;column-gap:16px;margin-bottom:14px}.explore a{display:inline-flex;align-items:center;min-height:44px;color:var(--t);font-size:15px}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
-.links a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:13px;border:1px solid var(--line);text-decoration:none;font-weight:650;font-size:17px}
-.links a:hover{background:#12383e;border-color:var(--t)}
-.links a:after{content:"↗";color:var(--t)}
-footer{font-size:13px;border-top:1px solid var(--line);align-items:start}
-@media(max-width:880px){
-body{max-width:680px}main{display:block;margin:28px 0}fieldset{margin-top:24px}h1{font-size:clamp(42px,10vw,60px);margin:12px 0}p{max-width:56ch;margin:12px 0}.cta{margin:5px 0 10px}
+.tools{border-top:1px solid var(--line);padding:24px 0 32px}
+.tools h2{font:650 19px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","Open Sans",Arial,"DejaVu Sans",sans-serif;letter-spacing:-.015em;margin:0 0 8px}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%}
+.tools a{color:var(--paper);font-weight:630;text-decoration:none;justify-content:space-between;padding:16px 4px;min-height:56px;border-bottom:1px solid var(--line)}
+.tools a small{font-weight:400;margin-top:4px}
+.tools a:after{content:"→";color:var(--t)}
+.tools a:hover{color:var(--t);border-color:var(--t)}
+footer{font-size:14px;padding-bottom:24px}
+footer div{display:flex;align-items:center}footer a+a{margin-left:20px}
+@media(max-width:850px){
+ header,main,footer{max-width:640px}
+ .brand span{display:none}
+ .duo,.decision{grid-template-columns:minmax(0,1fr);gap:23px;padding:28px 0}
+ h1{font-size:clamp(38px,8.6vw,58px);margin:11px 0 14px}
+ h2{font-size:clamp(32px,7.4vw,46px)}
+ .lead,.cue,.decision p{max-width:none}
+ .cta{margin:17px 0 10px}
+ .decision{gap:20px;padding:22px 0}
+ footer{align-items:start;flex-wrap:wrap;padding-top:0}
 }
-@media(max-width:560px){
-.brand{flex-wrap:wrap;gap:5px;font-size:20px}.brand span{flex-basis:100%;margin:0;padding:0;border:0;font-size:12px}header{padding:12px 0}.cta{display:flex;padding:15px 8px}.readings,label,small{font-size:13px}label b,strong{font-size:15px}footer{display:block}footer span{display:block;margin-bottom:7px}
+@media(max-width:600px){
+ header{padding:6px 0}nav{font-size:14px}nav a+a{margin-left:14px}
+ .brand{font-size:21px;gap:6px}.brand svg{width:26px}
+ .cta{display:flex;width:100%;padding:13px 16px;gap:10px}
+ .links{grid-template-columns:minmax(0,1fr)}
+ .duo{padding:22px 0;gap:20px}
+ h1{font-size:36px;font-size:clamp(36px,10.25vw,54px)}
+ .lead{font-size:16px}.cue{font-size:15px}
+ .triplet{font-size:15px;gap:7px}
+ .legend{font-size:14px}
+ figcaption{padding:15px 5% 17px}
+ .readings,.readings small,label{font-size:14px}
+ label b,.readings strong{font-size:15px}
+ .k{font-size:11px;letter-spacing:.115em}
 }
-.movie{color:var(--t);display:inline-flex;align-items:center;gap:10px;font-weight:650;padding:12px 0;margin-top:7px}.movie:hover{color:#fff}header nav{white-space:nowrap}fieldset{min-inline-size:0}.track{overflow:visible}@media(max-width:380px){nav{font-size:13px;gap:9px}.brand span{font-size:11px}}@media(min-width:881px) and (max-width:1030px){.links{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){
+ nav .length{display:none}
+ nav a+a{margin-left:16px}.brand{font-size:20px}
+ .triplet{font-size:14px}
+ .lead{line-height:1.43}
+}
+@media(max-width:399px){nav svg{display:none}}
+@media(max-width:365px){
+ nav{font-size:13px}nav a+a{margin-left:12px}.brand{gap:4px}.brand svg{width:23px}
+ table{font-size:13px}.triplet{gap:4px}
+ label b{font-size:14px}.row{font-size:13px}.strip{letter-spacing:.07em}
+}
+@media(forced-colors:active){:checked+label{outline:2px solid Highlight;outline-offset:-5px}.bar i,.track i{background:Highlight;forced-color-adjust:none}}
+/* Also support engines without flex gap. */
+.brand,nav a,.movie,.cta,#two-lamps .movie{gap:0}
+.brand svg,.movie svg,nav svg{margin-right:8px}
+.brand span{margin-left:12px}
+nav .length{margin-left:5px}
+.cta span{margin-left:18px}
+@media(max-width:365px){.brand svg{margin-right:4px}.cta span{margin-left:6px}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the Liwa test</a>
 <header>
 <div class="brand"><svg width="31" height="28" viewBox="0 0 31 28" aria-hidden="true"><path fill="#ffcc82" d="M15 0a10 10 0 1 0 15 12A13 13 0 0 1 15 0"/><path fill="none" stroke="#9fe7d5" stroke-width="2" d="M1 21Q9 15 17 21T31 21M1 26Q9 20 17 26"/></svg>Broll<span>Tatweer Environment</span></div>
-<nav><a href="Evidence.html">Evidence</a><a href="https://github.com/Krazzioso/tatweer-environment">GitHub</a></nav>
+<nav aria-label="Quick links">
+<a href="#two-lamps">Two lamps</a>
+<a href="Film.html" aria-label="Film, two lamps, 1 minute 26 seconds"><svg width="19" height="19" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 6.5v9l7-4.5Z" fill="currentColor"/></svg>Film<span class="length"> · 1:26</span></a>
+<a href="Evidence.html">Evidence</a>
+</nav>
 </header>
-<main>
-<section>
-<div class="k">Al Dhafra · Night simulation</div>
-<h1>One lamp off.<br><em>Less spill?</em></h1>
-<p>Turn lamp B off and raise A from 56% to 58%. In this fictional example, the minimum light at the path point stays the same. The maximum at one edge point drops <b>10.2%</b>.</p>
-<a class="cta" href="Guide.html">Open two-lamp simulator <span aria-hidden="true">→</span></a>
-<small>Try your own settings, then choose which record to check if the lamp labels might be reversed.</small>
-<a class="movie" href="Film.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor"/><path d="M10 7.8v10.4l8-5.2z" fill="currentColor"/></svg> Watch the demo · 1:26</a>
+<main id="main" tabindex="-1">
+<section class="duo" aria-labelledby="liwa">
+<div>
+<div class="k">Al Dhafra · One-lamp simulation</div>
+<h1 id="liwa">Where should light <em>stop <span style="white-space:nowrap">in Liwa?</span></em></h1>
+<p class="lead">A camp operator wants guests to see the path between tents, dining and toilets while the dunes stay dark.</p>
+<a class="cta" id="start" href="Liwa.html" aria-describedby="first">Start with Liwa <span aria-hidden="true">→</span></a>
+<p class="cue" id="first">Choose <b>Reset → Include S3</b>. The lamp stays put. S3 lies just outside the original span, about <b>61 cm from S1</b>. With ±5° installation error, passing aims drop from <b>25 of 401 to zero</b>.</p>
+</div>
+<figure>
+<svg class="camp" viewBox="0 0 600 232" role="img" aria-label="Illustration of a winding camp path between lit tents and dark dunes. The readings below use a separate fictional lamp layout.">
+<defs>
+ <linearGradient id="twilight" x2="0" y2="1">
+  <stop stop-color="#081e30"/><stop offset=".48" stop-color="#184752"/><stop offset=".8" stop-color="#50817b"/><stop offset="1" stop-color="#e4a673"/>
+ </linearGradient>
+ <linearGradient id="ridge" x2=".75" y2=".75"><stop stop-color="#c07f60"/><stop offset=".7" stop-color="#79505a"/><stop offset="1" stop-color="#36414a"/></linearGradient>
+ <linearGradient id="silk" x2=".2" y2="1"><stop stop-color="#ffdb92"/><stop offset=".52" stop-color="#ec9c59"/><stop offset="1" stop-color="#87504c"/></linearGradient>
+ <linearGradient id="trail" x2=".15" y2="1"><stop stop-color="#efbb7a"/><stop offset=".4" stop-color="#8d775f"/><stop offset="1" stop-color="#2b494b"/></linearGradient>
+ <radialGradient id="ember"><stop stop-color="#ffcc75" stop-opacity=".85"/><stop offset="1" stop-color="#ed9d4e" stop-opacity="0"/></radialGradient>
+ <radialGradient id="haze"><stop stop-color="#fde2ab" stop-opacity=".17"/><stop offset="1" stop-color="#f4cc86" stop-opacity="0"/></radialGradient>
+ <g id="canvasTent">
+  <ellipse cx="57" cy="1" rx="87" ry="13" fill="#071d24" opacity=".7"/>
+  <ellipse cx="32" cy="1" rx="75" ry="18" fill="url(#ember)" opacity=".55"/>
+  <path d="M0 0 6-23Q24-29 36-52Q55-37 94-41L118-12V-2L69 2Z" fill="#573f40"/>
+  <path d="M36-52Q56-37 94-41Q103-25 125-17L69-19Z" fill="#a46144"/>
+  <path d="M36-52Q55-35 69-19L71 2L0 0L4-23Q25-32 36-52Z" fill="url(#silk)"/>
+  <path d="M36-46L18 0H51Z" fill="#623d39"/>
+  <path d="M35-37L25 0H46Z" fill="#ffda85"/>
+  <path d="M29 0L37-28L43 0Z" fill="#fff1b9"/>
+  <path d="M70-19L119-17V-2L70 2Z" fill="#834943"/>
+  <path d="M74-15L114-14V-8L74-6Z" fill="#ec9a4f" opacity=".7"/>
+  <path d="M36-56V-51M-3-22Q19-30 36-52Q51-30 72-18L125-16M94-45V-41M69-18V2M4-21L2 1M88-18V0M108-16V-2M119-15V-1" fill="none" stroke="#352e34" stroke-width="2.4"/>
+  <path d="M-16 3L4-23M69-19L85 4M124-16L136 0" fill="none" stroke="#d6b27f" stroke-width="1"/>
+ </g>
+ <g id="wayLight">
+  <ellipse cy="1" rx="35" ry="7" fill="url(#ember)" opacity=".72"/>
+  <path d="M0 0V-15" stroke="#061920" stroke-width="4"/>
+  <path fill="url(#ember)" d="M0-12L-32 9H32Z" opacity=".68"/>
+  <path d="M-4-13H4" stroke="#ffe49e" stroke-width="3"/>
+  <path d="M-6-15H6" stroke="#0d252f" stroke-width="3"/>
+ </g>
+</defs>
+<path fill="url(#twilight)" d="M0 0H600V148H0Z"/>
+<circle cx="476" cy="48" r="91" fill="url(#haze)"/>
+<path fill="#ffedc1" d="M483 24a23 23 0 1 0 16 34a22 22 0 0 1-16-34Z"/>
+<g stroke="#fff5d4" fill="none" stroke-linecap="round">
+ <path stroke-width="2.1" d="M19 63h.1M80 51h.1M102 19h.1M155 67h.1M243 32h.1M271 64h.1M331 41h.1M369 22h.1M388 73h.1M421 39h.1M535 19h.1M572 52h.1"/>
+ <path opacity=".7" stroke-width="1.4" d="M35 22h.1M65 14h.1M93 26h.1M100 59h.1M147 36h.1M168 16h.1M180 51h.1M218 23h.1M222 73h.1M261 18h.1M286 27h.1M296 73h.1M312 47h.1M350 12h.1M373 39h.1M423 9h.1M453 16h.1M504 28h.1M516 67h.1M563 16h.1M580 73h.1"/>
+ <path stroke-width="1.4" d="M202 43v7m-3.5-3.5h7M66 73v5m-2.5-2.5h5M345 61v5m-2.5-2.5h5"/>
+</g>
+<path fill="#ba8166" d="M0 107Q48 124 96 112T209 115T335 110Q434 80 498 117L600 97V170H0Z"/>
+<path fill="url(#ridge)" d="M0 76C81 77 115 139 250 127C324 121 383 115 466 122Q548 133 600 87V180H0Z"/>
+<path fill="#584651" d="M0 76C139 98 66 151 310 148H0Z"/>
+<path fill="#765259" d="M600 72C506 73 465 130 305 132L600 171Z"/>
+<path fill="#35434c" d="M600 72C544 85 518 126 419 136Q504 121 600 123Z"/>
+<path fill="#273f49" d="M0 110Q77 129 152 126T302 136Q429 142 535 115L600 109V190H0Z"/>
+<path fill="#142e37" d="M0 143C109 132 183 155 318 148S485 125 600 144V233H0Z"/>
+<path fill="url(#trail)" d="M404 153C383 168 278 159 277 177S416 193 349 233H226C339 199 214 203 225 178S383 166 391 153Z"/>
+<path d="M216 232C323 201 192 204 217 175Q232 162 309 162" fill="none" stroke="#826453" stroke-width="1.5"/>
+<use href="#canvasTent" transform="translate(382 153) scale(.58)"/>
+<use href="#canvasTent" transform="translate(507 152) scale(.46)"/>
+<use href="#canvasTent" transform="translate(108 159) scale(.66)"/>
+<use href="#canvasTent" transform="translate(33 188) scale(1.12)"/>
+<use href="#wayLight" transform="translate(342 158) scale(.5)"/>
+<use href="#wayLight" transform="translate(265 164) scale(.7)"/>
+<use href="#wayLight" transform="translate(215 186) scale(.92)"/>
+<use href="#wayLight" transform="translate(361 209) scale(1.36)"/>
+<path fill="#0d282f" d="M0 186Q93 221 271 211L217 232H0ZM600 151Q544 149 471 196Q422 217 347 232H600Z"/>
+<g fill="none" stroke="#40544e" stroke-width="1.3" stroke-linecap="round"><path d="M129 211l-9-12m9 12-2-18m2 18 8-14m-8 14 12-7M475 196l-7-10m7 10 4-15m-4 15 8-7M492 189l-2-11m2 11 7-9"/></g>
+</svg>
+<figcaption>
+<strong>Two points pass. A third fails.</strong>
+<div class="legend"><span>Simulated spill · Vertical at 0°</span><span>Example limit <b>12.5 lux</b></span></div>
+<div class="triplet"><b>S1</b><span class="bar" aria-hidden="true"><i style="width:56.85%"></i></span><span>11.37 lx</span><span>Pass</span></div>
+<div class="triplet"><b>S2</b><span class="bar" aria-hidden="true"><i style="width:25.35%"></i></span><span>5.07 lx</span><span>Pass</span></div>
+<div class="triplet added"><b>S3</b><span class="bar" aria-hidden="true"><i style="width:71.35%"></i></span><span>14.27 lx</span><span>Fail</span></div>
+<small>All three readings use the same installed angle in a fictional layout. White marks show the limit on a 0–20 lux scale. The camp drawing is illustrative.</small>
+</figcaption>
+</figure>
 </section>
+<section class="decision" aria-label="How to challenge the Liwa result">
+<div><h2>Where does the protected area begin?</h2>
+<p>Mark the edge you want to keep dark before choosing an aim. A lamp aimed at −5° with ±5° error could land at 0°. To see what the first two checks missed, choose <b>Inspect the 96 locations → Installed 0°</b>. Compare the three vertical readings.</p></div>
+<div><h2>Can the installer hold ±3°?</h2>
+<p>Keep S3 included. Choose <b>Whole band</b> (200°–215°), then <b>±3°</b>. Fifteen aims pass, but −5° still fails. Choose <b>Try -6.8° in the model</b>. In the grid, switch from <b>Installed 0°</b> to <b>Peak spill angle</b>. Now return to <b>±5°</b>.</p>
+<details id="tolerance">
+<summary>Compare both tolerances at −6.8°</summary>
+<table>
+<caption>Same simulated band · S3 included</caption>
+<thead><tr><th scope="col">Error</th><th scope="col">Path low</th><th scope="col">Spill high</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">±3°</th><td>14.26 lx</td><td>12.07 lx</td><td>Pass</td></tr>
+<tr><th scope="row">±5°</th><td>13.68 lx</td><td>13.23 lx</td><td>Fail</td></tr>
+</tbody></table>
+<small>The path needs at least 14 lux. Spill must stay at or below 12.5 lux. The worst readings occur at different angles. At ±3°, the fixed 0° snapshot falls outside the possible range. Ask how the installer would verify the aim.</small>
+</details></div>
+</section>
+<section class="duo" id="two-lamps" aria-labelledby="two" tabindex="-1">
+<div>
+<div class="k">Two lamps · Separate simulation</div>
+<h2 id="two">One lamp off.<br><em>Less spill?</em></h2>
+<p class="lead">Turn B off and raise A from 56% to 58%. Both settings pass. The minimum light at one path point stays the same. The upper bound at one simulated edge point drops <b>10.2%</b>.</p>
+<a class="cta" id="guide" href="Guide.html" aria-describedby="opening">Open two-lamp simulator <span aria-hidden="true">→</span></a>
+<p class="cue" id="opening">It opens on <b>1 Proposal</b> at <b>A 69% · B 0%</b>. That can fail if the edge labels are reversed. For this preview, choose <b>2 Setting → Try the film setting → Preferred</b>.</p>
+<a class="movie" href="Film.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor"/><path d="M10 7.8v10.4l8-5.2z" fill="currentColor"/></svg> Watch the two-lamp film · 1:26</a>
+</div>
 <fieldset>
 <legend class="sr">Compare lamp settings</legend>
-<div class="strip k">Switch settings to compare</div>
+<div class="strip k">Compare two passing settings</div>
 <input id="both" type="radio" name="pair" checked aria-describedby="bothValue"><label for="both">Both on<b>A 56% · B 14%</b></label><input id="off" type="radio" name="pair" aria-describedby="offValue"><label for="off">B off<b>A 58% · B 0%</b></label>
 <svg class="preview" viewBox="0 0 600 242" role="img" aria-label="Illustration of lamps A and B on a path among dunes. Beam shapes are schematic.">
 <defs>
@@ -124,21 +310,23 @@ body{max-width:680px}main{display:block;margin:28px 0}fieldset{margin-top:24px}h
 <div class="track"><i></i></div>
 <div class="row">Edge maximum<strong><span class="base">11.9686</span><span class="alt">10.7532</span> lx</strong></div>
 <div class="track edge"><i></i></div>
-<small>White marks show the example limits of at least 14 lx on the path and at most 12.5 lx at the edge. Both scales run from 0 to 20 lux.</small>
+<small>White marks show the limits. Path at least 14 lx, edge at most 12.5 lx. Both scales run from 0 to 20 lux.</small>
+<small>Night only · Path labels as listed · Either edge order · ±3% output variation</small>
 </div>
 <span hidden id="bothValue">Path minimum 15.7528 lux. Edge maximum 11.9686 lux.</span>
 <span hidden id="offValue">Path minimum 15.7528 lux. Edge maximum 10.7532 lux.</span>
 </fieldset>
-</main>
-<aside>
-<div class="explore"><h2 class="k">Explore another question</h2><a href="Evidence.html">What did the test show?</a></div>
+</section>
+<section class="tools" aria-labelledby="more">
+<h2 id="more">What else could change the decision?</h2>
 <div class="links">
-<a href="Aiming.html">How far can one lamp turn?</a>
-<a href="Restart.html">What happens when power returns?</a>
-<a href="Liwa.html">Where should light stop in Liwa?</a>
-<a href="Layout.html">How far apart should the poles go?</a>
+<a href="Guide.html"><span>Which record should I check first?<small>In 4 Records, look for a replacement setting. Test each row alone. Choose Make both unknown between trials.</small></span></a>
+<a href="Restart.html"><span>What happens when power returns?<small>Compare 98% and 99% at restart.</small></span></a>
+<a href="Aiming.html"><span>How far can one lamp turn?<small>Try −5° in the original aiming exercise.</small></span></a>
+<a href="Layout.html"><span>Can a brighter path be less even?<small>Starts at 14 m spacing. Choose Inspect → Try the 13 m example.</small></span></a>
 </div>
-</aside>
-<footer><span>Team Broll · Tatweer Environment</span><span>Two-lamp preview with ±3% output variation · Path record as listed · Either edge order<br>Two fictional points only · No site measurements or approval</span></footer>
+</section>
+</main>
+<footer><span>Team Broll · Tatweer Environment<br>Illustrative layouts and limits. No site approval or measured savings.</span><div><a href="Evidence.html">Evidence</a><a href="https://github.com/Krazzioso/tatweer-environment">GitHub</a></div></footer>
 </body>
 </html>
