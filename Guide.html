@@ -234,7 +234,7 @@ function branches(p,e){
 const lx=v=>(v/10000).toFixed(4);
 const pair=r=>'A '+r.a+'% · B '+r.b+'%';
 const num=n=>n.toLocaleString('en-US');
-const guide=solve(1,0),offer=solve(1,1).best,topA=guide.off.at(-1);
+const guide=solve(1,0),offer=solve(1,1).best,topA=guide.off[guide.off.length - 1];
 const test=(a,b=0)=>check(a,b,1,0);
 </script>
 <script>

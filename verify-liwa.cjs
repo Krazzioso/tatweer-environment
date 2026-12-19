@@ -8,8 +8,14 @@ console.log('Liwa.html Git blob (LF)',blob(src));
 run(src,console.log);
 if(process.argv.includes('--baseline')){
  const ref=fs.readFileSync(process.argv[process.argv.indexOf('--baseline')+1],'utf8').replace(/\r\n/g,'\n');
- const original=ref.replace('<a href="index.html" class="brand" aria-label="Broll home" style="color:inherit;text-underline-offset:4px">Broll <span>Environment</span></a>','<span class="brand">TATWEER <span>Environment</span></span>');
- if(blob(original)!=='c328c38d4add876d8362a79be8a14330ebfda37e')throw Error('Wrong Aiming.html');
+ // Exact LF Git blobs for the original exercise, the home-link revision
+ // and the current accessible version with older-browser support.
+ const allowed=[
+  'c328c38d4add876d8362a79be8a14330ebfda37e',
+  '2a43d3ded6b46776fc39fc11b2d8ecb2992f0c40',
+  '7aa383bf8f8f12255a741d81d9ff1b1031b5dca4'
+ ];
+ if(!allowed.includes(blob(ref)))throw Error('Wrong Aiming.html');
  compareReference(ref,src,console.log);
 }
 if(process.argv.includes('--browser'))browser(file).catch(e=>{console.error(e);process.exitCode=1});
@@ -113,6 +119,15 @@ function run(src,log){
   }
  }
  log('Selectable boundary checks including endpoint bands',bandTrials);
+ // Separate sensitivity check on the same 200°–215° band. Light is
+ // linear in a common output multiplier. These factors are hypothetical.
+ const fixed=M.ranges('band',200,3).pass;
+ const robust=fixed.filter(a=>{
+  const d=M.judge('band',200,a,3);
+  return d.t.e*0.98>=14 && d.s.e*1.02<=12.5;
+ });
+ test(fixed.length===15 && robust.join(',')==='-6.7,-6.6,-6.5','output sensitivity');
+ log('Fixed output:',fixed.length,'aims. Hypothetical ±2% output:',robust.join(', '));
  const limit=M.edgeLimit(5);
  for(const [key,level] of Object.entries(limit)){
   const ok=b=>{const d=M.ranges('band',b,5);return key==='continuous'?!!d.feasible:d.pass.length>0};
@@ -130,13 +145,22 @@ function run(src,log){
  go('three');has('outcome','1.77');has('reviewText','S3');go('band');has('count','No selectable aim');has('coverage','S3 included');go('band');has('count','No selectable aim');
  go('narrow');has('count','25 of 401');has('coverage','S3 excluded');
  go('wide');has('count','No selectable aim');go('t3');has('count','15 of 401');has('outcome','fails');go('again');has('outcome','passes');
+ has('outputVerdict','fails');has('outputVerdict','13.9778');has('outputAims','3 of 15');has('outputAims','-6.7°, -6.6°, -6.5°');
+ go('forward');has('aimVal','-6.7');has('outputVerdict','passes');go('back');
  go('back');has('aimVal','-6.9');go('forward');has('aimVal','-6.8');
  go('openGrid');go('ground');has('gridMax','48 unknown');has('probeRead','Ground unknown');
  ui.grid.children.at(-1).onclick();has('probeRead','5.7561');go('adverse');has('yawVal','-3.8');go('vertical');has('gridMax','96 supported');
+ // Regression: the peak at -3.9° is exactly the upper endpoint.
+ go('back');has('aimVal','-6.9');has('yawVal','-3.9');has('snapshot','Inside');
+ for(const [yaw,expected] of [[-10,'Outside'],[-9.9,'Inside'],[-3.9,'Inside'],[-3.8,'Outside']]){
+  ui.yaw.value=yaw;ui.yaw.oninput();has('snapshot',expected);
+ }
+ go('forward');
  ui.yaw.value=9;ui.yaw.oninput();has('gridMax','17.2579');has('gridBound','17.2585');go('zero');has('probeRead','5.7561');
  go('leftLimit');has('count','No selectable aim');go('betweenLimit');has('next','dial skips');has('reviewText','202.55°');go('rightLimit');has('count','1 of 401');
  for(const key of ['missing','zero','fixed','other']){
   ui.objection.value=key;ui.objection.onchange();has('count','Hold');has('reviewText','HOLD');has('reviewText','Pause');
+  test(ui.outputCheck.hidden&&!ui.outputAims.textContent,'no output suggestion while held');
   test(ui.again.hidden&&ui.safe.hidden&&ui.choiceNote.hidden&&!ui.outcome.textContent.includes('passes'),'objection');
   go('r0');go('t3');has('count','Hold');has('reviewText','No site decision');
  }
@@ -167,7 +191,7 @@ function compareReference(html,source,log){
    if(a.pass.includes(i/10)!==expected)throw Error('Reference mismatch '+i);
   }
  }
- log('Frozen Aiming.html matched',802,ranges);
+ log('Aiming.html matches the original model for',802,ranges);
 }
 
 function mount(src){

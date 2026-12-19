@@ -1,11 +1,11 @@
-# Show a decision in under a minute
+# Try a lighting decision in Broll
 
 [Open the two-lamp simulator](https://krazzioso.github.io/tatweer-environment/Guide.html) · [Watch the 86-second demo](https://krazzioso.github.io/tatweer-environment/Film.html) · [Download English captions](Broll-EN.srt)
 
 ## You can check one record. Which one?
 
 1. In **1 Proposal**, the edge exceeds its limit if the two lamp labels there were reversed. The path record is assumed correct for the first three steps.
-2. In **2 Setting**, choose **Try the film setting** and then **Preferred**. The lower bound at the path point stays at 15.7528 lx. The upper bound at the edge point falls from 11.9686 to 10.7532 lx.
+2. In **2 Setting**, choose **Try the film setting** and then **Preferred**. Keep the path labels as listed and the edge labels unknown. The lower bound at the path point stays at 15.7528 lx. The upper bound at the edge point falls from 11.9686 to 10.7532 lx.
 3. In **4 Records**, both rows can now be wrong independently. Leave the path unknown. Set the edge to **As listed**, then **Reversed**. Neither answer makes a single setting work for all remaining orders.
 4. Press **Make both unknown**. Leave the edge unknown. Try each path order. Each gives 278 passing pairs out of 10,201. The preferred lamp switches. In this example the path record is worth requesting first, even though the original failure was at the edge.
 
@@ -17,8 +17,10 @@ The inputs are fictional contributions in lux. A and B each have 101 whole-perce
 
 1. At ±5°, try **Whole band** with a 205° start bearing. There are 25 selectable aims. The band extends to 215°.
 2. Choose **Include S3 · 200°**. The protected band now reaches about 61 cm farther at its 7 m inner radius. No selectable aim works. This is a change in the area protected. The original band did not include the extra point.
-3. Try **±3°**. There are 15 choices. The original −5° aim still fails. Try −6.8°. A real installer would have to establish whether the tighter tolerance is achievable.
-4. Reset, then open **Inspect the 96 locations** and choose **Ground**. At a 0° installed angle, 48 of the 96 ground positions lack supporting data. Unknown values cannot count as darkness. The separate upright readings use another plane.
+3. Choose **±3°**. There are 15 choices. The original −5° aim still fails. Choose **Try -6.8° in the model**. At fixed lamp output, the path minimum is 14.26 lux and peak spill is 12.07 lux. A real installer would have to verify the tighter tolerance.
+4. Choose **Check all aim ranges**. Look for **What if lamp output varies by ±2%?** Only three of those 15 aims remain. Try one step up to −6.7° and compare it with −6.8°. This is a separate, hypothetical check.
+5. Under **Challenge the example**, choose **I need zero direct spill**. Both the verdict and the printable summary switch to **Hold**. A 12.5 lux cap permits some light.
+6. Reset, then open **Inspect the 96 locations** and choose **Ground**. At a 0° installed angle, 48 of the 96 ground positions lack supporting data. Unknown values cannot count as darkness. The separate upright readings use another plane.
 
 The direct-light calculation and grid use preliminary fixture data. Neither represents measured camp conditions. A reviewer can record a missing route, fixed lamp or other mismatch and hold the decision. The summary stays on the device unless the reviewer copies or prints it.
 

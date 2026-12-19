@@ -10,15 +10,19 @@ We recruited adults with no lighting experience. We did not independently verify
 
 We counted all 12 completed, consented submissions in this snapshot of the four-case test. Five more starts contained no answers. A submission represents one anonymous session. We did not collect names and cannot verify unique identities or outside assistance. No one reported help. The 48 decisions are repeated observations within those sessions. The worksheet was prepared for the test. We tested only the two prepared views.
 
-| Result | Broll | Prepared worksheet |
+| Result | Earlier Broll | Prepared worksheet |
 |---|---:|---:|
 | Correct decision and selected reason | 4 of 24 | 4 of 24 |
 | Correct decision alone | 9 of 24 | 13 of 24 |
+| Decision alone in the power-cut case | 1 of 6 | 5 of 6 |
+| Decision alone in the other three cases | 8 of 18 | 8 of 18 |
 | Cleared a proposal that should be held | 3 of 12 | 3 of 12 |
 | Held a proposal that could be cleared | 6 of 12 | 5 of 12 |
 | Unsure | 6 of 24 | 3 of 24 |
 
-Within sessions, Broll scored higher twice, the worksheet scored higher once, and nine scores were tied. Each view had only two scored decisions per session. A tie here does not establish equal performance.
+The power-cut case and the other three cases split the 24 decisions in each view. They add no extra observations.
+
+When we counted answers with both the correct decision and reason in each session, Broll scored higher twice, the worksheet scored higher once and nine sessions ended in ties. Each view had only two scored decisions per session. A tie here does not establish equal performance.
 
 ## What we learned
 

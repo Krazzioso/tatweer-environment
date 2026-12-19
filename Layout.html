@@ -147,7 +147,7 @@ a{color:var(--mint)}.copy{white-space:pre-line;color:#ecf4eb;user-select:text}
 }
 @media(max-width:360px){#story{padding:9px}.pairChoices button{font-size:13px;padding:7px 5px}.knobs button{font-size:13px}}
 </style></head><body>
-<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#a2ebd3"/><path d="M8 26 15 9h6l7 17h-6l-4-11-4 11z" fill="#122c34"/><circle cx="18" cy="25" r="2.4" fill="#122c34"/></svg>Broll<span>Al Dhafra · Layout lab</span></div><button id="reset">Reset</button></header>
+<header><a href="index.html" class="brand" aria-label="Broll home" style="color:inherit;text-underline-offset:4px"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#a2ebd3"/><path d="M8 26 15 9h6l7 17h-6l-4-11-4 11z" fill="#122c34"/><circle cx="18" cy="25" r="2.4" fill="#122c34"/></svg>Broll<span>Al Dhafra · Layout lab</span></a><button id="reset">Reset</button></header>
 <main><noscript>This offline calculation needs JavaScript. No layout result is available.</noscript>
 <div class="hero">
 <div class="lead"><div class="k">Fictional camp · two poles</div><h1>Where does the <em>dark spot</em> move?</h1><p>Two lamps. One 24 m walk. A brighter average can hide a darker end.</p></div>
@@ -423,7 +423,7 @@ function shape(parent,tag,attrs,t){
 function draw(d,snap){
  const p=d.p,h=200-18*p.h,a=260-9*p.s,b=260+9*p.s;
  const poles=$('poles'),scale=$('measure'),heat=$('heat'),mark=$('marker');
- for(const node of [poles,scale,heat,mark])node.replaceChildren();
+ for(const node of [poles,scale,heat,mark])clearNode(node);
  for(const [x,sign] of [[a,1],[b,-1]]){
   const cx=x+sign*45*Math.sin(p.aim*RAD);
   const group=shape(poles,'g',{opacity:Math.min(1,Math.sqrt(p.lm/2500))});
@@ -452,6 +452,11 @@ function draw(d,snap){
  shape(mark,'circle',{cx:x,cy:y,r:2.7,fill:'#fff'});
 }
 'use strict';
+function clearNode(node){
+ if(node.replaceChildren)node.replaceChildren();
+ else node.textContent='';
+}
+
 const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s;
 const el=(tag,str,cls='')=>{const n=document.createElement(tag);n.textContent=str;n.className=cls;return n};
 const num=(v,n=2)=>Number.isFinite(v)?v.toFixed(n):'—',lx=v=>num(v)+' lx',pos=r=>Number((r.x+12).toFixed(3))+' m';
@@ -495,7 +500,7 @@ function reading(row){
  return num(row.v,close?5:n)+row.unit;
 }
 function board(f,d,k,c){
- const b=$('board');b.replaceChildren();
+ const b=$('board');clearNode(b);
  const a=rules(f,k,c,wallOn),r=rules(d,k,c,wallOn);
  b.append(el('b','Check'),el('b','12 m fixed'),el('b',d.p.s+' m trial'));
  r.forEach((m,i)=>{
@@ -547,7 +552,7 @@ $('print').onclick=()=>window.print();
 const objections={demo:'',fixed:'Keep pole positions fixed. Verify mounted heights, actual angles and which controls are available before testing a change.',optics:'Obtain the full installed photometry and measured output before any site decision.',line:'Agree the actual receptor line, orientation and protected areas first.',unknown:'Confirm access, land use and applicable lighting requirements first.'};
 let wallOn=false,search=null;
 function plot(d,s){
- const g=$('plot');g.replaceChildren();
+ const g=$('plot');clearNode(g);
  const lows=d.g.xs.map(([x])=>Math.min(...s.rows.filter(r=>r.x===x).map(r=>r.v)));
  const upper=d.g.boundary.map(r=>value(r,s.a,s.b));
  const max=10*Math.ceil(Math.max(10,...lows,...upper)/10);
@@ -573,11 +578,11 @@ function updateEvidence(d,ds,k,c,sets){
  put('pair','A / B errors '+pair(w)+' · minimum '+lx(s.dark.v)+', average '+lx(s.mean)+', U₀ '+num(s.u,4)+', spill peak '+lx(s.edge)+'.');
  plot(d,s);
  put('endRead','Worst maintained sample between poles '+lx(MF*d.mid.v)+' at '+pos(d.mid)+'. Worst end '+lx(MF*d.ends.v)+' at '+pos(d.ends)+'.');
- const ws=$('witnesses');ws.replaceChildren();
+ const ws=$('witnesses');clearNode(ws);
  for(const [label,z,v] of [['Minimum',d.low,lx(d.floor)],['Average',d.mean,lx(d.average)],['U₀',d.ratio,num(d.u,5)],['Upright peak',d.peak,lx(d.spill)]]){
   const box=el('div','');box.append(el('b',label+' · '+v),el('p',z?'A / B errors '+pair(z)+(z.x!=null?' · station '+pos(z)+', y '+z.y+' m':''):'Undefined at zero output.'));ws.append(box);
  }
- const report=$('gridReport');report.replaceChildren();
+ const report=$('gridReport');clearNode(report);
  ds.forEach((z,i)=>{
   const box=el('div',''),q=sets.states[i];
   box.append(el('b',['0.5 m grid','0.5 m shifted','0.25 m grid'][i]+' · '+grade(q)),el('p',z.g.ground.length+' path points · '+z.g.boundary.length+' spill points'),el('p','Minimum '+num(z.floor,5)+' lx · average '+num(z.average,5)+' lx · U₀ '+num(z.u,5)+' · upright '+num(z.spill,5)+' lx'),el('p',q.map(item=>item.label+' '+(item.ok===null?'unknown':item.ok?'meets':'misses')).join(' · ')));
@@ -585,7 +590,7 @@ function updateEvidence(d,ds,k,c,sets){
  });
 }
 function eyePlan(p){
- const node=$('eyePlan');node.replaceChildren();
+ const node=$('eyePlan');clearNode(node);
  const cx=34+18*p.x;
  shape(node,'rect',{x:34,y:34,width:432,height:36,fill:'#26505a',rx:4});
  for(const [id,x] of [['A',250-p.s*9],['B',250+p.s*9]]){
@@ -615,7 +620,7 @@ function setTrial(q){
 }
 function start13(){
  if($('challenge').value!=='demo')return;
- previous??=keepInputs();
+ if(previous==null)previous=keepInputs();
  setTrial({layout:sample13,limits:brief,profile:'walk',wall:false,dir,station:12,pick:'low'});
  $('evidence').open=true;$('byFloor').focus({preventScroll:true});$('story').scrollIntoView({block:'start'});
 }
@@ -642,7 +647,7 @@ function installation(d,id,which,title){
  const btn=$(id),w=d[which],s=state(d,w.a,w.b);
  const angle=x=>(x>0?'+':'')+Number(x.toFixed(2))+'°';
  const names='A '+angle(s.a)+' / B '+angle(s.b),ok=s.u>=brief.u;
- btn.replaceChildren();pressed(id,$('statePick').value===which);
+ clearNode(btn);pressed(id,$('statePick').value===which);
  btn.append(el('b',title),el('span',names));
  const strip=shape(btn,'svg',{viewBox:'0 0 256 34','aria-hidden':'true'});
  for(const r of s.rows){
@@ -664,7 +669,7 @@ function lesson(d,c,k,sets,block,invalid){
  $('load13').hidden=!!block||invalid;
  put('intro13',block|| (invalid?'Resolve the missing input or zero output before trying the example.':previous?'You edited the example. Keep working with the new values, reload it or restore your earlier inputs.':'Compare two installations, then raise both lamps at the same spacing. This loads the example limits with no building filter. You can restore your previous inputs.'));
  if(!active){
-  for(const id of ['byFloor','byRatio'])$(id).replaceChildren();
+  for(const id of ['byFloor','byRatio'])clearNode($(id));
   put('reason13','');put('result13','');return '';
  }
  for(const [id,key,x] of scenarios)pressed(id,p[key]===x);
@@ -705,13 +710,13 @@ function extra({p,d,ds,f,c,k,o,r,msg,why,block,invalid,sets}){
  put('stressRead',range?.possible?'Extra test · If both outputs can drift together by ±1%, the path needs a command of at least '+num(range.stressLow)+' lm and spill allows at most '+num(range.stressHigh)+' lm. '+(range.stress?(p.lm>=range.stressLow&&p.lm<=range.stressHigh?'Current output fits.':'Another 10 lm step fits. The current output misses.'):'No 10 lm step works.')+' This drift is separate from the main test.':'');
  $('sweep').disabled=!demo||!!block||invalid;
  $('sweep').onclick=()=>{search={key,...sweep(p,c,wallOn)};render()};
- const results=$('choices');results.replaceChildren();
+ const results=$('choices');clearNode(results);
  put('scanRead',block||(!demo?'Select the guest walk brief to compare spacings.':invalid?'Complete the inputs first.':!search?'Use the current limits and installation error.':(search.light.length+' of 33 meet the light limits at '+p.lm+' lm. '+(wallOn?search.both.length+' also meet the optional 5 m check. ':'')+(search.both.length?'Tap a spacing to inspect it.':'No spacing fits at this output on the tested grid of positions.'))));
  if(search)for(const n of search.both){
   const button=el('button',n+' m');button.setAttribute('aria-pressed',String(n===p.s));button.onclick=()=>{controls.s.i.value=n;render()};results.append(button);
  }
  $('joint').hidden=!search;
- const ranges=$('ranges');ranges.replaceChildren();
+ const ranges=$('ranges');clearNode(ranges);
  put('jointRead',search?search.bands.length+' of 33 spacings have an output that fits. With ±1% common drift, '+search.bands.filter(b=>b.robust).length+' still work.'+(wallOn?' Includes the end-wall check.':''):'');
  const band=(a,b)=>a===b?a+' lm':a+'–'+b+' lm';
  if(search)for(const v of search.bands){

@@ -4,11 +4,13 @@
 
 [**Start with Liwa**](https://krazzioso.github.io/tatweer-environment/Liwa.html) · [Watch the 86-second two-lamp film](https://krazzioso.github.io/tatweer-environment/Film.html) · [All exercises](https://krazzioso.github.io/tatweer-environment/)
 
+[Eight-slide pitch](Broll-Pitch.pdf) · [Existing tools and AI disclosure](Broll-Tools-and-Alternatives.md) · [All walkthroughs](DEMO.md)
+
 A Liwa camp operator wants guests to find their way between tents, dining and toilets while the dunes stay dark. With permission, we turned that problem into a simulation. An operator and a lighting reviewer can use it to agree on the area to check and the questions to ask an installer.
 
 [**Signed letter from a Liwa farm owner**](evidence/Broll-Liwa-Farm-Letter.pdf)
 
-On 18 December 2026, a farm owner in Mahdar Shah, Al Dhafra, gave us feedback on lighting access roads without illuminating nearby farmland. He recommended marking the areas to keep dark and comparing lamp angles. You can try both steps below in the fictional camp layout. The readings are simulated.
+On 18 December 2026, a farm owner in Mahdar Shah, Al Dhafra, gave us feedback on lighting access roads without illuminating nearby farmland. He recommended marking the areas to keep dark and comparing lamp angles. You can try both steps below in the fictional camp layout. The readings are simulated. The letter confirms feedback. The signature and signing date were white on white, so this reading copy places dark backgrounds behind the original marks.
 
 ## Two points pass. A third fails.
 
@@ -35,9 +37,13 @@ Return to the controls. Select **Whole band** with S3 included, then **±3°**. 
 
 Re-aiming reduces peak direct spill by **1.04 lux** at the same tolerance. The path loses **1.18 lux** and clears its minimum by just **0.26 lux**. The two extremes occur at different angles.
 
-**Why does the grid still show 14.27?** The fixed 0° view is now outside the possible range of −9.8° to −3.8°. Choose **Inspect the 96 locations → Peak spill angle** to see 12.07 lux at −3.8°. Switch back to **±5°**. At −6.8° the path can fall to 13.68 lux and spill can reach 13.23 lux. No aim on the dial passes.
+**Why does the grid still show 14.27?** The fixed 0° view is outside the new range of −9.8° to −3.8°. Choose **Inspect the 96 locations → Peak spill angle** to see 12.07 lux at −3.8°. The path reading at that instant differs from the minimum over the whole range.
 
-The Liwa model holds lamp output fixed. For the passing −6.8° aim at ±3°, a separate sensitivity check gives **14.2631 × 0.98 ≈ 13.98 lux**, below 14. A 2% loss is hypothetical. Ask how the installer would check both output and aim.
+**What would overturn the pass?** Keep the band at 200° to 215° and the aim at −6.8°. Change one assumption at a time.
+
+1. **Lamp output.** Choose **Check all aim ranges**. The main verdict assumes fixed output. A separate [sensitivity check](https://github.com/Krazzioso/tatweer-environment/blob/main/Liwa.html#L468-L485) lets all intensities vary together between 98% and 102%. The path minimum can fall to **13.98 lux** (14.2631 × 0.98). Just **3 of 15** aims survive both output extremes at ±3° error. Step up once to −6.7° to try one, then return to −6.8°. The 2% is hypothetical.
+2. **Zero direct spill.** Under **Challenge the example**, select **I need zero direct spill**. The verdict and printable summary switch to **Hold**. The lamp meets the example cap, but 12.07 lux still lights the boundary. Discuss shielding, lamp position or operating hours. Restore **Check the proposed boundary**.
+3. **Installation error.** Switch back to **±5°**. At −6.8° the path can fall to 13.68 lux and spill can reach 13.23 lux. No aim on the dial passes.
 
 ## What Broll adds to a lighting review
 
@@ -53,25 +59,28 @@ A lighting designer tried our one-lamp simulator and suggested checking multiple
 
 **Ask which lamp gave the 28-lux path reading.** The two lists of 278 have no setting in common. If they shared even one pair, it would also pass with both records unknown. Select **Make both unknown** to confirm zero. Guessing wrong at A 58% with B off can leave just 2.2504 lux on the path. A single shared wiring reversal would make either check sufficient.
 
-[Our source notes](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/SOURCES.md#L27) describe existing aiming and spill checks in DIALux. We did not run DIALux. A prepared worksheet can reproduce the numbers. Broll shows what each answer would let a reviewer do before they request a record. We have no evidence that people decide better with it.
+[Existing lighting tools](Broll-Tools-and-Alternatives.md) already support aiming and spill analysis. A prepared worksheet can reproduce these numbers. Broll compares what each possible answer would let the reviewer do **before anyone requests a record**. Here the edge record can settle the original proposal. The path record reveals a replacement when both labels are uncertain. We have no evidence of faster or better decisions.
 
-The **film** uses a separate two-lamp example. Choose **2 Setting → Try the film setting → Preferred**. The path lower bound stays at 15.7528 lux. The upper bound at one simulated edge point falls from 11.9686 to 10.7532 lux, a 10.2% drop. Both settings pass.
+The **film** uses the same two-lamp inputs as the Guide. For the 10.2% comparison, the path labels are known and the edge order stays unknown. Start at A 56% and B 14%, then try A 58% and B off. Choose **2 Setting → Try the film setting → Preferred**. The path lower bound stays at 15.7528 lux. The upper bound at one simulated edge point falls from 11.9686 to 10.7532 lux, a 10.2% drop. Both settings pass for either edge order. The percentage describes light at that point. It gives no estimate of energy savings.
 
 ## What people tried
 
-In [our account of the early trials](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/README.md#L32), two testers prompted clearer verdicts and a drawing. We recruited adults new to lighting for a [four-case comparison](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/Comparison.md). Twelve anonymous sessions used both views. Five more starts had no answers. Each completed session contributed four decisions. We cannot verify unique identities.
+In [our account of the early trials](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/README.md#L32), one tester struggled with technical language and the other asked for a drawing. We simplified the verdicts and added a diagram to the two-lamp exercise.
+
+We recruited adults new to lighting for a [four-case comparison](https://github.com/Krazzioso/tatweer-environment/blob/main/Comparison.md). Twelve anonymous sessions used both views. Five more starts had no answers. Each completed session contributed four decisions. We cannot verify unique identities.
 
 | Correct responses | Earlier Broll | Prepared worksheet |
 |---|---:|---:|
 | Decision and reason | 4/24 | 4/24 |
 | Decision alone | 9/24 | 13/24 |
 | Power-cut case, decision alone | 1/6 | 5/6 |
+| Other three cases, decision alone | 8/18 | 8/18 |
 
-The whole decision gap came from restart. We [redesigned the screen](https://krazzioso.github.io/tatweer-environment/Evidence.html) with new numbers and side-by-side readings. [Try 98%, then 99%](https://krazzioso.github.io/tatweer-environment/Restart.html). Only restart spill crosses the limit. The redesign awaits a fresh user test.
+The bottom two rows split the 24 decisions per view. They show where the gap arose. They cannot tell us why. We [redesigned the screen](https://krazzioso.github.io/tatweer-environment/Evidence.html) with new numbers and side-by-side readings. [Try 98%, then 99%](https://krazzioso.github.io/tatweer-environment/Restart.html). Restart spill rises from 12.4156 to 12.5423 lux, crossing 12.5. The night reading stays fixed. The redesign awaits a fresh user test.
 
 ## What runs and what is simulated
 
-The homepage shows preset comparisons. The exercises recalculate in JavaScript in the browser. These walkthroughs use fictional layouts and illustrative limits. Choosing a camp route changes the discussion prompt. The 8 m lamp calculation uses fixed geometry and no sensor feed.
+The map and homepage illustrations show the scenario. The homepage uses preset comparisons. The exercises recalculate in JavaScript in the browser. These walkthroughs use fictional layouts and illustrative limits. Choosing a camp route changes the discussion prompt. The 8 m lamp calculation uses fixed geometry and no sensor feed. The printed summary records the operator’s objection if one is selected. The code runs locally and sends no answers to a server.
 
 ### How the files and data fit together
 
@@ -108,11 +117,11 @@ flowchart TD
     L["Fixed or peak angle"] --> M
 ```
 
-- **Liwa inputs.** Each row of the [preliminary lamp table](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/examples/lighting-tolerance/input.json) gives one bearing and three intensity values in candela. The [model](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/Liwa.html#L255-L355) interpolates between the 69 values and accounts for distance and incidence angle. [Source and limitations](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/SOURCES.md#L21-L23).
-- **Liwa result.** The entire installation error interval must fit inside the passing range. In this example the [suggested aim](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/Liwa.html#L388-L395) is the middle choice on the passing dial. The [inspection grid](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/Liwa.html#L483-L526) shows one angle separately. **Installed 0° → Ground · 0 m** leaves 48 of 96 locations outside the extract. Unknown readings cannot establish darkness. The vertical cap applies only to upright receivers.
-- **Two lamps.** Each row holds full-output lux from A and B, plus a label order. [The solver](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/Guide.html#L195-L237) checks 101 × 101 whole-percent pairs against every remaining order and ±3% output variation. It prefers the pair with the largest clearance to the nearer limit. [The records panel](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/Guide.html#L289-L308) compares both possible answers for each unknown row. These readings are invented.
-- **Restart.** [The model](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/Restart.html#L33-L43) uses a different pair of invented lamp contributions. Both operating states must pass.
-- **Pole layout.** Open [the 24 m walk](https://krazzioso.github.io/tatweer-environment/Layout.html) and choose **Inspect → Try the 13 m example**. Compare **Lowest light** and **Least even**. At 4.5 m height, the darkest spot brightens as the average rises faster. Uniformity falls from 0.302 to 0.297, below 0.30. With the example’s building filter off, raising both lamps to **5 m** meets four illustrative limits on three sampled grids. [Calculations](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/Layout-checks.md#L15-L36).
+- **Liwa inputs.** Each row of the [preliminary lamp table](https://github.com/Krazzioso/tatweer-environment/blob/main/examples/lighting-tolerance/input.json) gives one bearing and three intensity values in candela. The [model](https://github.com/Krazzioso/tatweer-environment/blob/main/Liwa.html#L262-L361) interpolates between the 69 values and accounts for distance and incidence angle. [Source and limitations](https://github.com/Krazzioso/tatweer-environment/blob/main/SOURCES.md#L21-L23).
+- **Liwa result.** The entire installation error interval must fit inside the passing range. In this example the [suggested aim](https://github.com/Krazzioso/tatweer-environment/blob/main/Liwa.html#L397-L406) is the middle choice on the passing dial. The [inspection grid](https://github.com/Krazzioso/tatweer-environment/blob/main/Liwa.html#L509-L553) shows one angle separately. **Installed 0° → Ground · 0 m** leaves 48 of 96 locations outside the extract. Unknown readings cannot establish darkness. The vertical cap applies only to upright receivers.
+- **Two lamps.** Each row holds full-output lux from A and B, plus a label order. [The solver](https://github.com/Krazzioso/tatweer-environment/blob/main/Guide.html#L195-L237) checks 101 × 101 whole-percent pairs against every remaining order and ±3% output variation. It prefers the pair with the largest clearance to the nearer limit. [The records panel](https://github.com/Krazzioso/tatweer-environment/blob/main/Guide.html#L289-L308) compares both possible answers for each unknown row. These readings are invented.
+- **Restart.** [The model](https://github.com/Krazzioso/tatweer-environment/blob/main/Restart.html#L33-L43) uses a different pair of invented lamp contributions. Both operating states must pass.
+- **Pole layout.** Open [the 24 m walk](https://krazzioso.github.io/tatweer-environment/Layout.html) and choose **Inspect → Try the 13 m example**. Compare **Lowest light** and **Least even**. At 4.5 m height, the darkest spot brightens as the average rises faster. Uniformity falls from 0.302 to 0.297, below 0.30. With the example’s building filter off, raising both lamps to **5 m** meets four illustrative limits on three sampled grids. [Calculations](https://github.com/Krazzioso/tatweer-environment/blob/main/Layout-checks.md#L15-L36).
 
 ## Run it yourself
 
@@ -131,4 +140,10 @@ Expect 81,002 boundary checks, 10,201 dimmer pairs, 61 restart commands and 120 
 
 ## What would a real camp need?
 
-The operator marks the route and protected edge for a site visit. [Abu Dhabi’s Dark Sky Policy](https://github.com/Krazzioso/tatweer-environment/blob/011a80a656969b26f8df6bcd9b212c96e21b51d4/SOURCES.md#L27) gives local context. The limits above belong to these exercises alone. The facilities lead checks adjustability and restart settings. The exercises run in an existing browser. A site assessment still requires staff time, verified lamp records, site criteria, professional modelling and calibrated measurements. No deployment costs, savings, sky brightness changes or wildlife effects were measured. The model cannot certify safety, glare or compliance.
+[Abu Dhabi’s Dark Sky Policy](https://www.dmt.gov.ae/-/media/Project/DMT/DMT/E-Library/10-24/02/Abu-Dhabi-Dark-Sky-Policy_Version-10_GeoUpdate.pdf) covers Al Dhafra. The limits in Broll belong to the exercises alone.
+
+- **Operator.** Mark the route guests actually walk, the first area that should stay dark and the hours when both matter. Use the printable summary to brief the facilities lead. A missing route, a fixed lamp or a need for zero spill puts the example on hold.
+- **Facilities lead and lighting reviewer.** Verify which lamp produced each reading, the available aim adjustment and the restart settings. Agree on site criteria and model the actual layout. Measure the route and both sides of the proposed boundary with calibrated instruments, including background readings. Compare normal operation with restart.
+- **Cost and benefit.** The browser exercise has no software fee or server requirement on an existing device. A camp operator would budget for staff time, site access, professional review, instruments and any physical changes. The immediate benefit is a specific request the crew can investigate before changing lights. For guests and the surrounding desert, the intended outcome is a lit walk with less stray light.
+
+A field trial would compare the darkest point along the route and the highest vertical reading beyond it before and after any change, under comparable conditions. We have no measured deployment costs, savings, sky brightness changes or wildlife effects. The model cannot certify safety, glare or compliance.

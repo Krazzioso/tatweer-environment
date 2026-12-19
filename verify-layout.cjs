@@ -7,7 +7,7 @@ function run(src,log){
  const M=Function(impl+';return {base,brief,visible,sweep,outputRange,bundle,checkSet,metric,grade,rules,parse,solve,eye,state,point,value,axes,axis,worst,dot}')();
  function ok(v,n){if(!v)throw Error(n)}
  function near(x,y,n,eps=2e-9){ok(Number.isFinite(x+y)&&Math.abs(x-y)<eps,n+' '+x+' vs '+y)}
- ok(!/\bsrc=|href=(?!"#tent")|\bfetch\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|innerHTML|navigator\.|@import/i.test(src),'external asset or storage');
+ ok(!/\bsrc=|href=(?!"#tent"|"index\.html")|\bfetch\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|innerHTML|navigator\.|@import/i.test(src),'external asset or storage');
  const B=M.base,rad=Math.PI/180;
  // Independent distance, polar angle and azimuth reconstruction. Coordinates
  // here start at 0, and global origin translation is optional.
